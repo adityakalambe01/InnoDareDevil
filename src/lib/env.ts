@@ -1,0 +1,56 @@
+type ServerEnvironment = {
+  appUrl: URL;
+  mongodbUri?: string;
+};
+
+/** Parse and validate server-only configuration at the point it is needed. */
+export function getServerEnvironment(): ServerEnvironment {
+  const configuredUrl = process.env.APP_URL?.trim();
+  if (process.env.NODE_ENV === "production" && !configuredUrl) {
+    throw new Error("APP_URL must be configured in production.");
+  }
+
+  const rawUrl = configuredUrl || "http://localhost:3000";
+  let appUrl: URL;
+
+  try {
+    appUrl = new URL(rawUrl);
+  } catch {
+    throw new Error("APP_URL must be a valid absolute URL.");
+  }
+
+  if (
+    !["http:", "https:"].includes(appUrl.protocol) ||
+    appUrl.username ||
+    appUrl.password ||
+    (appUrl.pathname !== "/" && appUrl.pathname !== "") ||
+    appUrl.search ||
+    appUrl.hash
+  ) {
+    throw new Error("APP_URL must be an HTTP(S) origin without credentials, path, query, or fragment.");
+  }
+
+  if (process.env.NODE_ENV === "production" && appUrl.protocol !== "https:") {
+    throw new Error("APP_URL must use HTTPS in production.");
+  }
+
+  const mongodbUri = process.env.MONGODB_URI?.trim() || undefined;
+  if (mongodbUri && !/^mongodb(?:\+srv)?:\/\//i.test(mongodbUri)) {
+    throw new Error("MONGODB_URI must use the mongodb:// or mongodb+srv:// scheme.");
+  }
+
+  return { appUrl, mongodbUri };
+}
+
+/** Require a server secret without returning it in an error message. */
+export function requireSecret(name: string): string {
+  const value = process.env[name];
+  if (
+    !value ||
+    value.length < 32 ||
+    /replace[-_ ]?with|change[-_ ]?me|your[-_ ]/i.test(value)
+  ) {
+    throw new Error(`${name} must be set to a secret with at least 32 characters.`);
+  }
+  return value;
+}
