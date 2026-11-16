@@ -1,0 +1,56 @@
+import {
+  AdminUser,
+  AdminSession,
+  BlogCategory,
+  BlogPost,
+  Career,
+  ContactInquiry,
+  FAQ,
+  JobApplication,
+  MediaAsset,
+  NavigationItem,
+  NewsletterSubscriber,
+  LoginThrottle,
+  PortfolioProject,
+  Product,
+  ProductCategory,
+  ProjectCategory,
+  ProjectInquiry,
+  Role,
+  Service,
+  ServiceCategory,
+  SiteSetting,
+  Tag,
+  Testimonial,
+} from "../../models";
+
+const models: Array<{ createIndexes: () => Promise<unknown> }> = [
+  AdminUser,
+  AdminSession,
+  Role,
+  ServiceCategory,
+  Service,
+  ProductCategory,
+  Product,
+  ProjectCategory,
+  PortfolioProject,
+  BlogCategory,
+  Tag,
+  BlogPost,
+  Testimonial,
+  ContactInquiry,
+  ProjectInquiry,
+  Career,
+  JobApplication,
+  NewsletterSubscriber,
+  LoginThrottle,
+  MediaAsset,
+  SiteSetting,
+  NavigationItem,
+  FAQ,
+];
+
+/** Create declared indexes without dropping indexes absent from the current schema. */
+export async function createDeclaredIndexes(): Promise<void> {
+  for (const model of models) await model.createIndexes();
+}

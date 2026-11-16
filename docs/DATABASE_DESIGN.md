@@ -1,6 +1,6 @@
 # Database design
 
-MongoDB with Mongoose is the primary persistent data store. Schema implementation is deferred until Phase 3. All records should use timestamps, explicit validation, controlled status enums, and indexes justified by lookup and uniqueness needs. Define ownership/deletion behavior before adding relationships.
+MongoDB with Mongoose is the primary persistent data store. Phase 3 implements the collections below. All records use timestamps, explicit validation, controlled status enums, and indexes justified by lookup and uniqueness needs. Define ownership/deletion behavior before adding relationships.
 
 ## Planned collections
 
@@ -26,6 +26,8 @@ MongoDB with Mongoose is the primary persistent data store. Schema implementatio
 | SiteSetting | constrained key/value or typed setting groups | unique key; no arbitrary public secret fields. |
 | NavigationItem | label, href, target, parent ref/order/status | parent/order/status indexes; validate safe destinations. |
 | FAQ | question, answer, category/order/status | order/status/category indexes. |
+| AdminSession (auth infrastructure) | admin ref, token hash, expiry, last seen | unique token hash; TTL expiry and user/expiry indexes; raw cookie token is never stored. |
+| LoginThrottle (auth infrastructure) | hashed throttle key, attempt count, expiry | unique key; TTL expiry; key is never stored in readable form. |
 
 ## Modeling rules
 
@@ -34,3 +36,13 @@ Use references for independently managed categories, users, and content ownershi
 ## Integrity and operations
 
 Mongoose validation supplements database constraints. Handle duplicate-key and validation errors centrally. Provision indexes in a controlled deployment step. Seed only explicitly marked development data; never seed a production admin with a known password. No migrations are currently required; document schema evolution and backup/restore procedures before launch.
+
+## Implemented safeguards
+
+- Content slugs are generated from title/name when omitted and validated against a lowercase URL-safe format; unique indexes reject collisions.
+- Product lifecycle state is separate from publication state. External product URLs are HTTPS-only and allowed only for live products.
+- Portfolio client names require explicit publication approval. Testimonials require approval before becoming public.
+- Scheduled blog posts require a schedule date. Inquiries and applications hold private contact data and internal notes; public routes must never serialize these models.
+- Media and external navigation URLs require HTTPS without embedded credentials; local navigation paths reject protocol-relative URLs.
+- Production auto-indexing is disabled. `npm run db:indexes` creates declared indexes without dropping existing indexes. Review unique-index build failures against existing data before deployment.
+- `npm run db:seed` requires `ALLOW_DEMO_SEED=1`, rejects production, and only inserts idempotent category taxonomy. It never creates an admin user. Admin bootstrap is a separate explicit one-time operation.

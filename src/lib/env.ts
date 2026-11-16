@@ -34,12 +34,15 @@ export function getServerEnvironment(): ServerEnvironment {
     throw new Error("APP_URL must use HTTPS in production.");
   }
 
-  const mongodbUri = process.env.MONGODB_URI?.trim() || undefined;
-  if (mongodbUri && !/^mongodb(?:\+srv)?:\/\//i.test(mongodbUri)) {
-    throw new Error("MONGODB_URI must use the mongodb:// or mongodb+srv:// scheme.");
-  }
+  return { appUrl, mongodbUri: getMongoUri() };
+}
 
-  return { appUrl, mongodbUri };
+export function getMongoUri(): string | undefined {
+  const mongodbUri = process.env.MONGODB_URI?.trim() || undefined;
+  if (mongodbUri && !/^mongodb(?:\+srv)?:\/\/\S+$/i.test(mongodbUri)) {
+    throw new Error("MONGODB_URI must use a valid mongodb:// or mongodb+srv:// URI.");
+  }
+  return mongodbUri;
 }
 
 /** Require a server secret without returning it in an error message. */

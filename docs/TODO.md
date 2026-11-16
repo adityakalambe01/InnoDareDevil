@@ -1,6 +1,6 @@
 # Master progress tracker
 
-**Project progress:** Planning complete through Phase 1. Application implementation has not started. No task is marked complete unless inspected/documented or implemented and verified as stated.
+**Project progress:** Phase 6 public website and Phase 11 inquiry intake are in progress; live MongoDB verification for Phases 3–4 and 11 remains pending. Phases 0–2 are complete. No task is marked complete unless inspected/documented or implemented and verified as stated.
 
 ## Phase 0: Repository Analysis
 - [x] [Critical] Inspect workspace files, framework, dependencies, structure, and existing functionality. Acceptance: findings recorded in `EXISTING_CODEBASE_ANALYSIS.md`. Verified: empty workspace at inspection on 2026-11-17.
@@ -19,23 +19,26 @@
 - [ ] [High] Expand route/component/feature structure as each domain is implemented; current shell is intentionally minimal.
 
 ## Phase 3: Database Architecture
-- [ ] [Critical] Add cached Mongoose connection and centralized DB errors.
-- [ ] [Critical] Implement all 22 planned models, validation, timestamps, relationships, lifecycle fields, and query indexes.
-- [ ] [High] Add slug, pagination/query helpers and development-only safe seeds; verify against isolated MongoDB.
+- [x] [Critical] Add cached Mongoose connection and centralized DB errors. Verified by TypeScript and lint; actual MongoDB connection remains to be verified when a test database is available.
+- [x] [Critical] Implement all 21 requested domain models plus two auth infrastructure models, with validation, timestamps, relationships, lifecycle fields, and query indexes. Verified registry and timestamp settings without a DB connection.
+- [x] [High] Add slug, pagination/query helpers, opt-in development taxonomy seed, and non-destructive index provisioning command. Verified slug/pagination/allowlist rules and seed refusal without explicit opt-in.
+- [ ] [Critical] Verify connection caching, index creation, and seed idempotency against an isolated MongoDB instance. Local authenticated Docker MongoDB is running; `npm run db:indexes` succeeded on 2026-11-17. Connection caching and seed idempotency still need verification.
 
 ## Phase 4: Authentication and Authorization
-- [ ] [Critical] Implement admin login/logout, secure hashed passwords, cookie sessions, validation, and rate limits.
-- [ ] [Critical] Enforce role/permission checks on every protected server operation; test bypass attempts.
-- [ ] [High] Define bootstrap/recovery and optional password reset lifecycle; audit privileged events.
+- [x] [Critical] Define Super Admin, Admin, Content Manager, and Editor permission templates and server-side authorization helper.
+- [ ] [Critical] Implement and integration-test admin login/logout, bcrypt password hashing, HTTP-only sessions, origin checks, validation, and persistent rate limits. Routes/UI are implemented and compile/build verified; live MongoDB behavior remains unverified.
+- [ ] [Critical] Enforce role checks on every protected server operation and test bypass attempts. Dashboard is protected; remaining admin APIs will be protected as created.
+- [ ] [High] Run the one-time admin bootstrap against a controlled database and verify no default credentials; password reset remains intentionally disabled.
 
 ## Phase 5: Design System and UI Foundation
-- [ ] [High] Define tokens, typography, responsive layout and accessible navigation.
-- [ ] [High] Implement reusable controls, forms, tables, dialogs, toast/skeleton/empty/error states.
-- [ ] [Medium] Add reduced-motion-aware micro-interactions and document visual decisions.
+- [x] [High] Define initial dark-first tokens, typography, responsive shell, and focus styles.
+- [x] [High] Implement reusable buttons, fields, cards, badges, tables, dropdown, dialog, search, pagination, toast, skeleton, empty, and error states.
+- [x] [Medium] Add reduced-motion-aware interactions and document visual decisions.
+- [ ] [High] Complete manual keyboard, screen-size, and contrast review before release.
 
 ## Phase 6: Public Website
-- [ ] [High] Implement home/about/industries/contact and legal routes using approved content.
-- [ ] [High] Implement database-backed service/product/portfolio/blog/careers/FAQ public routes.
+- [ ] [High] Implement home/about/industries/contact and legal routes using approved content. Home/about/industries/contact routes exist; contact has a persisted project inquiry form. Legal routes await approved text.
+- [ ] [High] Implement database-backed service/product/portfolio/blog/careers/FAQ public routes. Listing/detail routes exist, are publication-filtered, and category filtering is wired to the list UI.
 - [ ] [High] Verify responsive navigation, privacy boundaries, accessibility, and page metadata.
 
 ## Phase 7: Services Management
@@ -55,8 +58,8 @@
 - [ ] [High] Verify publication timing and metadata.
 
 ## Phase 11: Contact and Inquiry Management
-- [ ] [Critical] Implement validated public intake, persistence, spam/rate defenses, and configurable email notifications.
-- [ ] [Critical] Build private admin inquiry workflows, statuses, notes, search/filter; verify no public exposure.
+- [ ] [Critical] Implement validated public intake, persistence, spam/rate defenses, and configurable email notifications. Project intake API/form persist to MongoDB, require same-origin and consent, bound body size, validate with Zod, use a honeypot and persistent throttling. Email notifications and live DB verification remain.
+- [ ] [Critical] Build private admin inquiry workflows, statuses, notes, search/filter; verify no public exposure. Permission-checked project inbox, API listing/filtering, status updates, internal-note writes, and note history are implemented; contact inbox UI, search/pagination UI, and live permission/privacy tests remain.
 
 ## Phase 12: Admin Dashboard
 - [ ] [High] Build responsive navigation, overview, search/notifications, permissioned CRUD for all requested modules.

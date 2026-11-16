@@ -1,0 +1,22 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+export function ContentCard({ href, eyebrow, title, children, badge }: {
+  href: string;
+  eyebrow?: string;
+  title: string;
+  children?: ReactNode;
+  badge?: ReactNode;
+}) {
+  return (
+    <Link className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[.025] p-5 transition-colors hover:border-violet-300/25 hover:bg-white/[.045]" href={href}>
+      <div className="flex items-start justify-between gap-3">
+        {eyebrow && <p className="text-xs uppercase tracking-wide text-white/40">{eyebrow}</p>}
+        {badge}
+      </div>
+      <h2 className="mt-4 text-lg font-medium tracking-tight text-white group-hover:text-violet-100">{title}</h2>
+      {children && <div className="mt-2 text-sm leading-6 text-white/55">{children}</div>}
+      <span aria-hidden="true" className="mt-auto pt-6 text-sm text-violet-200/70">Explore <span className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+    </Link>
+  );
+}

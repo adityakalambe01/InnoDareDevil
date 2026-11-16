@@ -4,23 +4,39 @@ InnoDareDevil builds digital products across software engineering, AI, SaaS, and
 
 ## Current status
 
-Phase 2 (project initialization) is complete. The current app provides a branded static landing shell and Next.js foundation. MongoDB models, authentication, public CMS pages, APIs, and admin features are planned and not implemented yet. Track work in [docs/TODO.md](docs/TODO.md).
+Public website and inquiry intake work is in progress. The app includes a branded public site with database-backed published content routes and filters, a MongoDB/Mongoose data layer, an initial admin login/session flow, reusable UI primitives, and a project inquiry form/API with a partial admin inbox. Local MongoDB runs through Docker Compose; deeper auth and persistence integration checks remain. Track work in [docs/TODO.md](docs/TODO.md).
 
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 20.19 or newer (required by Mongoose)
 - npm
-- MongoDB is needed once database functionality is implemented (not required for the current static shell)
+- MongoDB is required for public content queries, inquiry submission, authentication, and database tooling
 
 ## Local development
 
 ```bash
 npm install
 cp .env.example .env.local
+docker compose --env-file .env.local up -d mongo
 npm run dev
 ```
 
-Open `http://localhost:3000`. The current shell does not connect to MongoDB. `APP_URL` controls the canonical metadata origin; future phases will require database and session configuration.
+Open `http://localhost:3000`. The Compose service starts MongoDB on `127.0.0.1:27017`, waits for its authenticated health check, and stores data in the persistent `mongodb_data` volume. `.env.local` supplies both Compose and the app connection string; change the sample local password before starting the container and keep the URI credentials in sync. `APP_URL` controls the canonical metadata origin and same-origin mutation checks.
+
+Stop MongoDB with `docker compose --env-file .env.local down`. This preserves the database volume. To intentionally delete local database data too, use `docker compose --env-file .env.local down --volumes`.
+
+## Database tooling
+
+The development seed is opt-in and creates category taxonomy only. It refuses to run in production and creates no admin account or public product content.
+
+```bash
+ALLOW_DEMO_SEED=1 npm run db:seed
+npm run db:indexes
+```
+
+Run these only with an explicitly configured non-production MongoDB database. Index provisioning creates declared indexes and does not drop undeclared indexes.
+
+To create the first admin, configure `MONGODB_URI` and set the one-time email/password variables in your shell without saving the password in shell history, then run `ALLOW_ADMIN_BOOTSTRAP=1 npm run auth:bootstrap`. Bootstrap refuses to run unless explicitly enabled and no admin exists; remove the switch and credentials immediately afterward.
 
 ## Quality checks
 
@@ -30,7 +46,7 @@ npm run typecheck
 APP_URL=https://example.invalid npm run build
 ```
 
-The build command above uses a placeholder canonical origin for local verification; configure the real HTTPS `APP_URL` in deployment. The production build uses Webpack (`next build --webpack`) to avoid a Turbopack worker port restriction in the development environment. The app is otherwise a standard Vercel-compatible Next.js App Router project. Contact links will be added with the inquiry workflow so the site does not send visitors to an unimplemented route.
+The build command above uses a placeholder canonical origin for local verification; configure the real HTTPS `APP_URL` in deployment. The production build uses Webpack (`next build --webpack`) to avoid a Turbopack worker port restriction in the development environment. The app is otherwise a standard Vercel-compatible Next.js App Router project. The contact form stores project inquiries; admin inquiry management and notification delivery remain to be implemented.
 
 ## Documentation
 
