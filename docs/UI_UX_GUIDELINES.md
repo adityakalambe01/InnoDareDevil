@@ -1,10 +1,8 @@
 # UI/UX guidelines
 
-- Create a premium technology identity: dark-first charcoal/near-black foundation, electric purple and neon blue accents, restrained gradients and glass effects, clear typography, generous spacing, and purposeful abstract 3D imagery.
-- Avoid generic template layouts. Use the supplied brand name and tagline consistently; do not invent company-specific claims, client outcomes, or team credentials.
-- Provide responsive navigation and layouts across desktop, tablet, and mobile. Admin workflows prioritize scanability and efficient editing.
-- Every interactive control has a clear label, keyboard behavior, focus state, feedback, and working outcome. Include loading, empty, validation, success, and error states.
-- Use semantic structure, adequate contrast, visible focus, accessible form labels/errors, keyboard-operable menus/dialogs, and reduced-motion support.
-- Use motion sparingly for hierarchy and feedback; avoid blocking content or excessive animation.
-- Public editorial content is readable and scannable. Distinguish product lifecycle labels and explicitly label sample portfolio entries.
-- Protect private inquiry/application content in admin views and ensure confirmation before destructive operations.
+- **Original Architectural Identity:** Present **InnoDareDevil** (`Dare to Innovate. Build Beyond.`) through a **Bold Architectural Grid** language—monochrome high-contrast surfaces (`#FFFFFF` / `#FAFAFA` / `#09090B`), exposed `1px` structural seams, `JetBrains Mono` indices (`01 //`), **Electric Indigo** (`#4F46E5`) for client engineering capabilities, and **Emerald** (`#10B981` / `#34D399`) for flagship live product proof.
+- **Services-First, Proof-Backed Positioning:** Lead with what InnoDareDevil engineers for startups and enterprises (Custom Web/Mobile/SaaS, Applied AI & RAG, Cloud/DevOps/Telemetry, Real-Time/E2EE, Dedicated Squads & QA), then validate that craft with our four live shipped products.
+- **Flagship Product Highlight:** Feature **IndiChat for Organization** (`https://www.indichat.info/organization`) in a dedicated obsidian-emerald architectural spotlight showing its 5-in-1 E2EE team suite alongside **IndiChat** (`http://indichat.info/`), **ServerHeartbeat** (`https://server-heartbeat.innodaredevil.com/`), and **GitSQL** (`https://git-sql.innodaredevil.com/`).
+- **Factual Integrity & Honest Rollout Status:** Use verified company and product facts only. Clearly distinguish **Available Today (Live on Web / v1.0 / Self-Hosted)** from **In Active Development** and **Upcoming Roadmap**. Label sample client blueprints explicitly as `Sample`; never fabricate client logos, testimonials, awards, physical office addresses, or phone numbers.
+- **Interactive Clarity & Accessibility:** Mega drawers, hero blueprint tabs, IndiChat Org module tabs, stack filter buttons, architecture case tabs, and FAQ accordions must include accessible `aria-*` attributes, keyboard `Escape` handling, visible focus indicators, and clean mobile navigation fallbacks.
+- **Admin Ergonomics & Privacy Boundaries:** Admin views keep clear contrast, permission gating, pagination, loading/empty/error states, and destructive-action confirmations. Private inquiry and application data never appear in public queries.

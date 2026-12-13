@@ -1,8 +1,12 @@
 # SEO strategy
 
-- Use server-rendered public content with unique titles/descriptions, canonical URLs, Open Graph and Twitter metadata, and social images where available.
-- Provide sitemap and robots rules that include only published public content and exclude admin/private routes.
-- Add structured data only where content supports it accurately (Organization, WebSite, BreadcrumbList, Article, FAQ where eligible). Do not invent location, ratings, or company facts.
-- Use descriptive slugs, semantic headings, descriptive alt text, internal links, and crawlable pagination/filter strategy.
+- Use server-rendered public content with unique titles/descriptions, canonical URLs, Open Graph, and Twitter metadata across `/`, `/services`, `/products`, `/portfolio`, `/industries`, `/about`, `/blog`, `/careers`, `/faq`, and `/contact`.
+- Provide `sitemap.xml` and `robots.txt` rules that include only published public content and exclude `/admin/*`, `/api/*`, and `preview/index.html` (or ensure preview files are excluded from production indexing).
+- Add JSON-LD structured data only where content supports it accurately:
+  - `Organization` & `WebSite` for InnoDareDevil (`Dare to Innovate. Build Beyond.`).
+  - `SoftwareApplication` for live products (**IndiChat for Organization** at `https://www.indichat.info/organization`, **IndiChat** at `https://www.indichat.info/`, **ServerHeartbeat** at `https://server-heartbeat.innodaredevil.com/`, and **GitSQL** at `https://git-sql.innodaredevil.com/`).
+  - `FAQPage` and `Article` where eligible from published MongoDB records.
+  - Do not invent physical street addresses, aggregate star ratings, or unverified company metrics in structured data.
+- Use descriptive slugs, semantic headings (`h1` once per page), descriptive alt text, clear internal cross-links (e.g., connecting services to relevant flagship products), and crawlable pagination/filter strategy.
 - Prevent drafts, scheduled posts, unpublished projects, and private inquiry data from indexing. Define redirects for changed slugs.
-- Optimize image sizes/format and loading, fonts, and client bundles. Measure Core Web Vitals after implementation; targets are objectives, not yet measured.
+- Optimize fonts, SVG/image assets, and interactive client islands; measure Core Web Vitals and Lighthouse scores after Next.js redesign migration.

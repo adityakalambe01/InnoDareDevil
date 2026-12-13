@@ -1,16 +1,17 @@
 # Existing codebase analysis
 
-## Inspection result (2026-11-17)
+## Initial inspection result (2026-11-17)
 
-Inspected the workspace root and enumerated files up to depth two. The workspace contains no files or project configuration, and no application source, package manifest, documentation, tests, or existing functionality was found. There are no identified framework/dependency conflicts or components to reuse. The `.git` metadata is outside the enumerated source inventory and was not changed.
+Inspected the workspace root and enumerated files up to depth two. At initial inspection, the workspace contained no application source, package manifest, documentation, tests, or existing functionality (`.git` metadata was outside the enumerated inventory).
 
-## Consequences
+## Current baseline addendum (2026-12-14)
 
-- There is no app to preserve or migrate; project initialization will establish the structure.
-- No dependency versions or scripts can be assessed. Choose and pin compatible stable versions in Phase 2.
-- No product facts/assets are present; use supplied identity copy, configurable fields, and explicitly labeled sample content only.
-- The architecture below is a proposed initial design, to be revised if implementation constraints require it and recorded in DECISIONS.md.
+Since initial Phase 0 analysis, Phases 2–4, initial Phase 5–6, and initial Phase 11 have been scaffolded in `src/` (Next.js 16 App Router, strict TypeScript, Tailwind CSS 4, 23 Mongoose models, MongoDB-backed admin sessions and throttling, public DB-backed routes, and `POST /api/inquiries/project` with an admin inquiry inbox).
 
-## Verification boundary
+On 2026-12-14, after benchmarking `https://www.angularminds.com/` for scope and inspecting InnoDareDevil's four live product URLs (`https://www.indichat.info/organization`, `http://indichat.info/`, `https://server-heartbeat.innodaredevil.com/`, and `https://git-sql.innodaredevil.com/`), an original **Bold Architectural Grid** UI redesign prototype (`Engineering Services First, Live Products as Proof of Craft`) was added at `preview/index.html`.
 
-This is a point-in-time inventory, not a claim about external systems or unmounted files. Repeat inventory before initialization if the workspace changes.
+## Consequences for upcoming Next.js UI migration
+
+- **Preserve backend & security foundations:** Keep `src/models/*`, `src/lib/*`, `src/app/api/*`, `src/app/admin/*`, and `src/features/inquiries/*` intact when migrating the redesigned public UI from `preview/index.html` into `src/app/(website)/*` and `src/components/*`.
+- **Replace starter public styling:** Update `src/app/globals.css`, `PublicNav`, `PublicFooter`, `Home`, and public listing/detail pages to match the Bold Architectural Grid design approved in `preview/index.html`.
+- **Use verified product facts:** All 4 product URLs and feature sets are now verified; keep company street addresses, phone numbers, client testimonials, and legal copy unfabricated until explicitly supplied.

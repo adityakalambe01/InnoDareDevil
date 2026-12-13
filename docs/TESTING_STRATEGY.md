@@ -1,12 +1,12 @@
 # Testing strategy
 
-Testing is planned; no test suite currently exists. Per project instruction, checks should be added and executed at the appropriate implementation milestones.
+Testing is planned; no automated test suite currently executes in CI. Per project guidelines, checks must be added and run at the appropriate implementation milestones.
 
-- Unit: slug/pagination/query utilities, permission logic, validation schemas, domain rules, error mapping.
-- Integration: MongoDB/Mongoose behavior, auth/session lifecycle, authorization, CRUD, publication filtering, inquiry privacy, upload validation.
-- UI: accessible forms/components, loading/error/empty states, interactions with React Testing Library.
-- End to end: public navigation and browsing, inquiry submission, admin login, denied access, content CRUD/publish, role boundaries.
-- Quality gates: lint, TypeScript strict check, focused tests, full tests, production build; security/dependency review before release.
-- Use isolated test DB/configuration and deterministic fixtures. Never run destructive tests against production. Avoid brittle assertions on implementation details.
-
-Acceptance is based on behavior and security boundaries, not only code coverage. Record commands, environment, result, and unresolved failures in TODO/status documentation. Do not report tests as passed unless run.
+- **Unit:** Slug/pagination/query utilities, permission logic, Zod validation schemas, domain lifecycle rules (e.g., `productUrl` allowed only on `live` products), and error mapping.
+- **Integration (Isolated MongoDB):** Connection caching, index provisioning, seed idempotency, auth/session lifecycle, login throttling, RBAC enforcement, CRUD, publication filtering, and inquiry privacy.
+- **UI & Accessibility:** Contrast checks across both light (`#FFFFFF` / `#FAFAFA`) and obsidian (`#09090B`) architectural sections, accessible forms/buttons/dialogs, loading/error/empty states, `prefers-reduced-motion` behavior, and keyboard-operable mega drawers, tabs (`Client Services`/`Live Proof`, `IndiChat Org`, `Architecture Showcase`), stack filters, and FAQ accordions.
+- **End-to-End (Playwright):**
+  - Verification of `preview/index.html` (interactive mega drawers, hero blueprint tabs, IndiChat Organization 4-module preview, stack filter rail, 4-tab Architecture Showcase, FAQ accordion, responsive viewports `375px` and `1440px`, zero console errors, valid external HTTPS product links).
+  - Next.js app flows: public navigation and browsing, inquiry submission from `#inquiry` and `/contact`, admin login, denied access checks, content CRUD/publish, and role boundaries.
+- **Quality gates:** `npm run lint`, `npm run typecheck`, focused tests, full test suite, production build (`npm run build`), and security/dependency review before release.
+- Use isolated test DB/configuration and deterministic fixtures. Never run destructive tests against production. Do not report tests as passed unless run after the final edit.

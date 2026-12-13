@@ -1,18 +1,27 @@
 # InnoDareDevil
 
-InnoDareDevil builds digital products across software engineering, AI, SaaS, and emerging technologies.
+InnoDareDevil (`Dare to Innovate. Build Beyond.`) engineers custom software, multi-tenant SaaS, AI workflows, and cloud systems for startups and enterprises—backed by our own live production platforms: **IndiChat for Organization** (`https://www.indichat.info/organization`), **IndiChat** (`https://www.indichat.info/`), **ServerHeartbeat** (`https://server-heartbeat.innodaredevil.com/`), and **GitSQL** (`https://git-sql.innodaredevil.com/`).
 
 ## Current status
 
-Public website and inquiry intake work is in progress. The app includes a branded public site with database-backed published content routes and filters, a MongoDB/Mongoose data layer, an initial admin login/session flow, reusable UI primitives, and a project inquiry form/API with a partial admin inbox. Local MongoDB runs through Docker Compose; deeper auth and persistence integration checks remain. Track work in [docs/TODO.md](docs/TODO.md).
+- **Standalone UI Redesign Preview (`preview/index.html`):** Built as an original **Bold Architectural Grid** blueprint (monochrome `#FFFFFF` / `#FAFAFA` / `#09090B` contrast, exposed `1px` seams, Electric Indigo `#4F46E5`, and Emerald `#10B981`/`#34D399`), prioritizing custom engineering services first and presenting our 4 live products (with **IndiChat for Organization** spotlighted) as proof of craft.
+- **Next.js Application (`src/`):** Includes Next.js 16 App Router, MongoDB/Mongoose data layer (23 models), admin authentication/RBAC foundation, reusable UI primitives, public DB-backed routes, and `POST /api/inquiries/project` with an initial admin inquiry inbox. Next.js UI redesign migration follows preview approval. Track all tasks in [docs/TODO.md](docs/TODO.md).
+
+## Previewing the UI redesign
+
+Open `preview/index.html` directly in your browser:
+
+```bash
+open preview/index.html
+```
 
 ## Requirements
 
 - Node.js 20.19 or newer (required by Mongoose)
 - npm
-- MongoDB is required for public content queries, inquiry submission, authentication, and database tooling
+- MongoDB (Docker Compose or MongoDB Atlas) for public content queries, inquiry submission, authentication, and database tooling
 
-## Local development
+## Local development (Next.js app)
 
 ```bash
 npm install
@@ -46,8 +55,8 @@ npm run typecheck
 APP_URL=https://example.invalid npm run build
 ```
 
-The build command above uses a placeholder canonical origin for local verification; configure the real HTTPS `APP_URL` in deployment. The production build uses Webpack (`next build --webpack`) to avoid a Turbopack worker port restriction in the development environment. The app is otherwise a standard Vercel-compatible Next.js App Router project. The contact form stores project inquiries; admin inquiry management and notification delivery remain to be implemented.
+The build command above uses a placeholder canonical origin for local verification; configure the real HTTPS `APP_URL` in deployment. The production build uses Webpack (`next build --webpack`) to avoid a Turbopack worker port restriction in some development sandboxes.
 
 ## Documentation
 
-Start with [docs/README.md](docs/README.md) for the architecture and planning set, and [docs/DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md) for the continuation handoff. Never place real secrets in committed files; use environment-specific secret stores for deployment.
+Start with [docs/README.md](docs/README.md) for the complete documentation index, [docs/TODO.md](docs/TODO.md) for the master task tracker, and [docs/DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md) for the continuation handoff. Never place real secrets in committed files; use environment-specific secret stores for deployment.

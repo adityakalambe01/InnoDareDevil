@@ -6,13 +6,13 @@ Route Handlers are the API boundary. The table shows the planned resource surfac
 |---|---|---|
 | Auth | none | login, logout, current session; optional password reset |
 | Services/categories | list/detail published | CRUD, publish, reorder, category CRUD |
-| Products/categories | list/detail published, search/filter | CRUD/status/category management |
-| Portfolio/categories | list/detail published | CRUD/publish/category management |
+| Products/categories | list/detail published, search/filter (powers catalog & flagship spotlight) | CRUD/status/featured/category management |
+| Portfolio/categories | list/detail published (powers 5-tab showcase & `/portfolio`) | CRUD/publish/category management |
 | Blog/categories/tags | published listing/detail/search | CRUD, schedule/publish, taxonomy |
-| Inquiries | create validated contact/project request | list/detail/status/notes/search |
+| Inquiries | create validated contact/project request (`POST /api/inquiries/project` from `/contact` and `#inquiry`) | list/detail/status/notes/search |
 | Careers/applications | open jobs; submit application | CRUD jobs, review applications |
 | Newsletter | subscribe/unsubscribe flow | subscriber management/export under permission |
-| Testimonials, FAQs, navigation, settings | approved public subset | CRUD/configuration |
+| Testimonials, FAQs, navigation, settings | approved public subset (includes mega-menu & FAQ accordion items) | CRUD/configuration |
 | Media | none or signed upload handshake only | authorized media metadata/upload operations |
 | Admin users/roles/activity | none | role-gated management and audit events |
 
@@ -22,17 +22,17 @@ Route Handlers are the API boundary. The table shows the planned resource surfac
 - `POST /api/auth/logout`: same-origin `Origin` required; revokes the session and clears the cookie. Returns `{ ok: true }` when completed.
 - `GET /api/auth/session`: returns the minimal current admin principal and permissions, or `401`. Response is `no-store`.
 
-Live MongoDB integration for these contracts is still pending; see `DEVELOPMENT_STATUS.md`.
+Live MongoDB integration for these contracts is pending; see `DEVELOPMENT_STATUS.md`.
 
 ## Implemented public inquiry contract
 
-- `POST /api/inquiries/project`: requires same-origin `Origin` and JSON, caps the request body at 32 KiB, validates all fields and explicit consent, and throttles by inquiry identity plus a trusted client IP where available. Returns `201 { "accepted": true }` on persisted submissions. A filled honeypot gets the same response without persistence. MongoDB persistence is not yet integration-tested. Email notifications and attachments are not implemented.
+- `POST /api/inquiries/project`: requires same-origin `Origin` and JSON, caps the request body at 32 KiB, validates all fields (`fullName`, `email`, `phone`, `company`, `projectType`, `budget`, `timeline`, `message`, `source`, `consent`) and explicit consent, and throttles by inquiry identity plus a trusted client IP where available. Returns `201 { "accepted": true }` on persisted submissions. A filled honeypot gets the same response without persistence. When migrating the homepage `#inquiry` scoping form from `preview/index.html`, pass `source: "home-redesign"` (or equivalent) and optionally capture mutual NDA preference cleanly in validated fields. Email notifications and attachments remain pending.
 
 ## Implemented admin inquiry contracts
 
 - `GET /api/admin/inquiries`: requires `inquiries:read`; accepts `type=project|contact`, bounded page/limit, optional status, and literal search. Returns private inquiry data with `Cache-Control: no-store`.
 - `PATCH /api/admin/inquiries/{id}`: requires `inquiries:update` and same-origin JSON. Accepts the inquiry `type` plus a valid status, an internal note, or both. Body is capped at 8 KiB; IDs and fields are validated; missing records return `404`.
-- `/admin/inquiries` renders the latest 50 project inquiries and provides status and internal-note controls with note history. Contact inquiry rendering, full paging/search UI, and live authorization tests remain pending.
+- `/admin/inquiries` renders project inquiries and provides status and internal-note controls with note history. Contact inquiry rendering, full paging/search UI, and live authorization tests remain pending.
 
 ## Contract conventions
 
@@ -43,6 +43,6 @@ Live MongoDB integration for these contracts is still pending; see `DEVELOPMENT_
 - Mutation operations must define cache revalidation and audit behavior. Avoid leaking whether private emails/accounts exist.
 - Apply origin/CSRF policy to cookie-authenticated mutations; rate-limit login and public submissions.
 
-## Initial endpoint naming proposal
+## Endpoint roadmap
 
-Implemented: `/api/auth/{login,logout,session}`, `/api/inquiries/project`, and `/api/admin/inquiries`. Planned: remaining content APIs and protected admin resource APIs, with exact contracts to be recorded before implementation.
+Implemented: `/api/auth/{login,logout,session}`, `/api/inquiries/project`, and `/api/admin/inquiries`. Planned: remaining public/admin content resource APIs and mega-menu navigation configuration APIs, with exact contracts recorded before implementation.
