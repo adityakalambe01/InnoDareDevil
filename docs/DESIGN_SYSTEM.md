@@ -2,16 +2,16 @@
 
 ## Foundations & Monochrome Contrast Grammar
 
-InnoDareDevil's redesigned public UI follows an original **Bold Architectural Grid** aesthetic—stark monochrome contrast (`#FFFFFF` / `#FAFAFA` paper vs. `#09090B` obsidian blocks), exposed `1px` structural grid seams (`#E4E4E7` / `rgba(255,255,255,0.14)`), sharp `2px`–`4px` architectural geometry, Swiss-style monospace section indices (`01 //`, `02 //`), **Electric Indigo (`#4F46E5` / `#6366F1`)** for engineering services and primary actions, and **Emerald (`#059669` / `#10B981` / `#34D399`)** reserved to spotlight flagship live products—especially **IndiChat for Organization**.
+InnoDareDevil's redesigned public UI pairs architectural clarity with modern studio elevation—high-contrast light (`#FFFFFF` / `#F8FAFC`) and deep obsidian (`#07090F`) sections, subtle structural grids, refined `8px`–`26px` card depth and radial ambient lighting, `Space Grotesk` + `Inter` + `JetBrains Mono`, **Electric Indigo (`#4F46E5` / `#6366F1`)** for engineering services and CTAs, and **Emerald (`#059669` / `#10B981` / `#34D399`)** reserved to spotlight flagship live products—especially **IndiChat for Organization**.
 
 ### Color Tokens
 
 | Token | Value | Usage |
 |---|---|---|
-| `--bg-white` | `#ffffff` | Architectural hero canvas, Operating Domains, Live Products, Architecture Showcase, FAQ |
-| `--bg-paper` | `#fafafa` | Engineering Services grid band, Technology Stack Matrix |
-| `--bg-ink` | `#09090b` | Hero blueprint console, Delivery & Engagement matrix, IndiChat Org spotlight frame, Inquiry left panel, Footer |
-| `--bg-ink-2` | `#111115` | Secondary obsidian panels (engagement model cards, inquiry form surface) |
+| `--bg-white` | `#ffffff` | Architectural hero canvas, Live Products, Architecture Showcase, FAQ |
+| `--bg-paper` | `#f8fafc` | Engineering Services grid band, Technology Stack Matrix, soft card vignettes |
+| `--bg-ink` | `#07090f` | Hero blueprint stage, IndiChat Org spotlight frame, Dark showcase bands, Footer |
+| `--bg-ink-2` | `#0d111a` | Secondary obsidian glass surfaces (inquiry panel, product preview vignettes) |
 | `--line-light` | `#e4e4e7` | Exposed hairline architectural grid seams on light sections |
 | `--line-dark` | `rgba(255, 255, 255, 0.14)` | Structural borders inside obsidian contrast blocks |
 | `--ink-primary` | `#09090b` | Display headings and primary body copy on light sections |

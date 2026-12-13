@@ -1,5 +1,14 @@
 (function () {
-  // 1. Mega Drawers
+  // 1. Header Scroll Elevation
+  var header = document.getElementById("siteHeader");
+  function syncScroll() {
+    if (!header) return;
+    header.classList.toggle("scrolled", window.scrollY > 20);
+  }
+  window.addEventListener("scroll", syncScroll, { passive: true });
+  syncScroll();
+
+  // 2. Mega Drawers
   var triggers = document.querySelectorAll("[data-mega]");
   var drawers = document.querySelectorAll(".mega-drawer");
   var backdrop = document.getElementById("megaBackdrop");
@@ -26,10 +35,13 @@
 
   if (backdrop) backdrop.addEventListener("click", closeMegas);
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeMegas();
+    if (e.key === "Escape") {
+      closeMegas();
+      closeArticleModal();
+    }
   });
 
-  // 2. Mobile Drawer
+  // 3. Mobile Drawer
   var mobileToggle = document.getElementById("mobileToggle");
   var mobileDrawer = document.getElementById("mobileDrawer");
   if (mobileToggle && mobileDrawer) {
@@ -39,7 +51,7 @@
     });
   }
 
-  // 3. Generic Tab Groups ([data-tab-group] or explicit data attributes)
+  // 4. Generic Tab Groups
   function setupTabs(btnAttr, panePrefix, useDataPanel) {
     var btns = document.querySelectorAll("[" + btnAttr + "]");
     if (!btns.length) return;
@@ -69,9 +81,8 @@
   setupTabs("data-hero-tab", "hero-pane-");
   setupTabs("data-org-tab", "org-pane-");
   setupTabs("data-case", null, "data-case-panel");
-  setupTabs("data-svc-tab", "svc-pane-");
 
-  // 4. Filterable Grids (Stack / Products / Insights)
+  // 5. Filterable Grids
   document.querySelectorAll("[data-filter-group]").forEach(function (rail) {
     var gridId = rail.getAttribute("data-filter-group");
     var grid = document.getElementById(gridId);
@@ -91,7 +102,7 @@
     });
   });
 
-  // 5. FAQ Accordion
+  // 6. FAQ Accordion
   document.querySelectorAll(".faq-trigger").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var item = btn.closest(".faq-item");
@@ -101,7 +112,17 @@
     });
   });
 
-  // 6. Preview Inquiry Form Validation
+  // 7. Interactive Scope Selector Chips (Contact Page)
+  var scopeSelect = document.getElementById("inq-type");
+  document.querySelectorAll("[data-scope-pick]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      document.querySelectorAll("[data-scope-pick]").forEach(function (c) { c.classList.remove("active"); });
+      chip.classList.add("active");
+      if (scopeSelect) scopeSelect.value = chip.getAttribute("data-scope-pick") || "";
+    });
+  });
+
+  // 8. Inquiry Form Preview Validation
   var form = document.getElementById("inquiryForm");
   var status = document.getElementById("inquiryStatus");
   if (form && status) {
@@ -122,5 +143,56 @@
       status.classList.add("show", "ok");
       form.reset();
     });
+  }
+
+  // 9. Insights Article Reader Modal
+  var modal = document.getElementById("articleModal");
+  var modalTitle = document.getElementById("articleModalTitle");
+  var modalTag = document.getElementById("articleModalTag");
+  var modalBody = document.getElementById("articleModalBody");
+  var modalLink = document.getElementById("articleModalLink");
+
+  function closeArticleModal() {
+    if (modal) modal.classList.remove("open");
+  }
+
+  document.querySelectorAll("[data-read-article]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!modal) return;
+      if (modalTitle) modalTitle.textContent = btn.getAttribute("data-title") || "";
+      if (modalTag) modalTag.textContent = btn.getAttribute("data-tag") || "";
+      if (modalBody) modalBody.textContent = btn.getAttribute("data-body") || "";
+      if (modalLink) {
+        var href = btn.getAttribute("data-href") || "#";
+        modalLink.setAttribute("href", href);
+      }
+      modal.classList.add("open");
+    });
+  });
+
+  var closeModalBtn = document.getElementById("closeArticleModal");
+  if (closeModalBtn) closeModalBtn.addEventListener("click", closeArticleModal);
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeArticleModal();
+    });
+  }
+
+  // 10. Scroll Reveal (respects prefers-reduced-motion)
+  var reveals = document.querySelectorAll("[data-reveal]");
+  if (reveals.length) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      reveals.forEach(function (el) { el.classList.add("revealed"); });
+    } else {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach(function (el) { obs.observe(el); });
+    }
   }
 })();

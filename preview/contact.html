@@ -21,10 +21,10 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Home</a> <span>/</span> <span>Contact</span>
         </nav>
-        <span class="mono-index">01 // Project Scoping</span>
-        <h1 class="section-h1" style="margin-top: 12px;">What Are We<br /><span style="color: var(--indigo);">Building Next?</span></h1>
+        <span class="eyebrow">01 // Project Scoping</span>
+        <h1 class="section-h1" style="margin-top: 12px;">What Are We<br /><span class="gradient-indigo">Building Next?</span></h1>
         <p class="section-lead" style="margin-top: 18px;">
-          Share your technical objectives, target stack, or interest in IndiChat for Organization—our engineering team will review and respond with concrete next steps.
+          Share your technical goals, target stack, or interest in IndiChat for Organization—our engineering team will review and respond with concrete next steps.
         </p>
       </div>
     </section>
@@ -32,30 +32,40 @@
     <section class="dark-band">
       <div class="container">
         <div class="inquiry-frame">
-          <div class="inquiry-left">
-            <span class="mono-index">02 // What Happens Next</span>
-            <h2 class="section-h2">Transparent Technical Discovery.</h2>
-            <div style="margin-top: 26px; display: grid; gap: 14px; font-size: 0.9rem; color: var(--dark-secondary);">
-              <div style="padding: 14px; border: 1px solid var(--line-dark);">
-                <strong style="color: #fff; display: block;">01. Scope &amp; Mutual NDA</strong>
-                Optional NDA execution prior to deep architectural or business spec sharing.
-              </div>
-              <div style="padding: 14px; border: 1px solid var(--line-dark);">
-                <strong style="color: #fff; display: block;">02. Architecture &amp; Milestone Plan</strong>
-                Clear stack recommendations, data/security boundaries, and realistic delivery milestones.
-              </div>
-              <div style="padding: 14px; border: 1px solid var(--line-dark);">
-                <strong style="color: #fff; display: block;">03. Full Source IP Ownership</strong>
-                100% ownership of repositories, schemas, and cloud environments from day one.
+          <div style="display: grid; gap: 18px;">
+            <div>
+              <span class="eyebrow">02 // What Happens Next</span>
+              <h2 class="section-h2">Transparent Technical Discovery.</h2>
+            </div>
+
+            <div class="dark-card" style="padding: 20px;">
+              <strong style="color: #fff;">01. Scope &amp; Mutual NDA</strong>
+              <p style="font-size: 0.88rem; color: var(--dark-secondary);">Optional mutual NDA execution prior to deep architectural or business spec sharing.</p>
+            </div>
+            <div class="dark-card" style="padding: 20px;">
+              <strong style="color: #fff;">02. Architecture &amp; Milestone Plan</strong>
+              <p style="font-size: 0.88rem; color: var(--dark-secondary);">Clear stack recommendations, data/security boundaries, and realistic delivery milestones.</p>
+            </div>
+            <div class="dark-card" style="padding: 20px;">
+              <strong style="color: #fff;">03. Full Source IP Ownership</strong>
+              <p style="font-size: 0.88rem; color: var(--dark-secondary);">100% client ownership of repositories, schemas, and cloud environments from day one.</p>
+            </div>
+
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--dark-secondary);">QUICK SELECT FOCUS (AUTO-FILLS FORM)</div>
+              <div class="scope-chip-row">
+                <button type="button" class="scope-chip" data-scope-pick="Custom Software / SaaS">Custom SaaS</button>
+                <button type="button" class="scope-chip" data-scope-pick="Applied AI & RAG">Applied AI / RAG</button>
+                <button type="button" class="scope-chip" data-scope-pick="IndiChat for Organization">IndiChat Organization</button>
+                <button type="button" class="scope-chip" data-scope-pick="Dedicated Engineering Squad">Dedicated Squad</button>
               </div>
             </div>
-            <p style="margin-top: 24px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--dark-muted);">
-              Production Endpoint: POST /api/inquiries/project · MongoDB persisted with Zod validation &amp; rate limiting.
-            </p>
           </div>
 
-          <div class="inquiry-right">
-            <h3 class="section-h3">Project Inquiry Form</h3>
+          <div class="glass-panel">
+            <h3 class="section-h3" style="color: #fff;">Project Inquiry Form</h3>
+            <p style="font-size: 0.84rem; color: var(--dark-secondary); margin-top: 4px;">Production builds submit to <code style="font-family: var(--font-mono); color: #a5b4fc;">POST /api/inquiries/project</code> (MongoDB persisted).</p>
+
             <form id="inquiryForm" novalidate>
               <div class="form-grid">
                 <div class="field">
