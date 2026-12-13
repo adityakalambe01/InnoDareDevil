@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Insights | InnoDareDevil</title>
+  <meta name="description" content="Architectural perspectives and technical notes from InnoDareDevil across E2EE workspaces, Git-native relational SQL, self-hosted telemetry, and Next.js security." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+  <div id="siteMegas"></div>
+  <script src="assets/chrome.js"></script>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Insights</span>
+        </nav>
+        <span class="mono-index">01 // Engineering Insights</span>
+        <h1 class="section-h1" style="margin-top: 12px;">Architecture Notes &amp;<br /><span style="color: var(--indigo);">Product Deep-Dives.</span></h1>
+        <p class="section-lead" style="margin-top: 18px;">
+          Practical technical notes grounded in the engineering architecture of our live platforms and client delivery practices.
+        </p>
+      </div>
+    </section>
+
+    <section class="light-band">
+      <div class="container">
+        <div class="filter-rail" data-filter-group="insightsGrid" role="tablist" aria-label="Filter Insights">
+          <button class="filter-btn active" type="button" data-filter="all">All Topics (4)</button>
+          <button class="filter-btn" type="button" data-filter="privacy">E2EE &amp; Teams</button>
+          <button class="filter-btn" type="button" data-filter="infra">Data &amp; Telemetry</button>
+          <button class="filter-btn" type="button" data-filter="web">Next.js &amp; Security</button>
+        </div>
+
+        <div class="seam-grid-2" id="insightsGrid">
+          <article class="seam-card" data-tags="privacy">
+            <span class="tag-chip tag-emerald">INDICHAT ORGANIZATION // ARCHITECTURE NOTE</span>
+            <h2 class="section-h3" style="font-size: 1.4rem;">Eliminating Tool Sprawl: Designing a 5-in-1 E2EE Team Suite</h2>
+            <p>How combining channels, 1-click huddles, browser video meetings with waiting rooms, co-edited Kanban docs, and 12-digit consent-first IT help in one workspace removes context switching without sacrificing strict company privacy.</p>
+            <div style="margin-top: auto; padding-top: 12px; display: flex; gap: 10px;">
+              <a href="indichat-organization.html" class="btn btn-emerald btn-sm">Explore IndiChat Org →</a>
+              <a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">Live Site ↗</a>
+            </div>
+          </article>
+
+          <article class="seam-card" data-tags="infra">
+            <span class="tag-chip tag-indigo">GITSQL // DATABASE ARCHITECTURE</span>
+            <h2 class="section-h3" style="font-size: 1.4rem;">Branching Relational Schemas in GitHub Without Vendor Lock-In</h2>
+            <p>Inside deterministic SQL execution with zero external AI dependencies, PostgreSQL Wire v3.0 (:5432/:6432), three-way schema PR conflict detection, and SHA-256 tamper-evident audit chains.</p>
+            <div style="margin-top: auto; padding-top: 12px;">
+              <a href="https://git-sql.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">Explore GitSQL ↗</a>
+            </div>
+          </article>
+
+          <article class="seam-card" data-tags="infra">
+            <span class="tag-chip tag-indigo">SERVERHEARTBEAT // OBSERVABILITY</span>
+            <h2 class="section-h3" style="font-size: 1.4rem;">Unifying Deep Probes, DNS Zone Control &amp; Dead-Man's Switches</h2>
+            <p>Why modern self-hosted uptime requires HTTP/TCP/SSL assertions, nested /health JSON checks, multi-resolver DNS propagation drift detection, and cron watchdogs behind one audit ledger.</p>
+            <div style="margin-top: auto; padding-top: 12px;">
+              <a href="https://server-heartbeat.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">Explore ServerHeartbeat ↗</a>
+            </div>
+          </article>
+
+          <article class="seam-card" data-tags="web">
+            <span class="tag-chip">NEXT.JS + MONGODB // PLATFORM ENGINEERING</span>
+            <h2 class="section-h3" style="font-size: 1.4rem;">Enforcing Server-Side Trust Boundaries in CMS &amp; SaaS Backends</h2>
+            <p>Lessons from building strict Zod validation, persistent rate limiting, SHA-256 hashed HTTP-only sessions, and origin checks across public inquiry endpoints and RBAC admin APIs.</p>
+            <div style="margin-top: auto; padding-top: 12px;">
+              <a href="services.html#saas" class="btn btn-mono-outline btn-sm">Explore SaaS Engineering →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="assets/chrome.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

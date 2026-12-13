@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products Portfolio | InnoDareDevil</title>
+  <meta name="description" content="Explore InnoDareDevil's live product suite: IndiChat for Organization (flagship highlight), IndiChat, ServerHeartbeat, and GitSQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+  <div id="siteMegas"></div>
+  <script src="assets/chrome.js"></script>
+
+  <main id="top">
+    <section class="page-hero-dark">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Products</span>
+        </nav>
+        <span class="mono-index" style="color: var(--emerald-mint);">01 // In-House Product Suite</span>
+        <h1 class="section-h1" style="margin-top: 12px;">Platforms Engineered &amp;<br /><span style="color: var(--emerald-mint);">Shipped In-House.</span></h1>
+        <p class="section-lead" style="margin-top: 18px;">
+          Our live product ecosystem serves as our engineering proving ground—spanning unified company collaboration, private messaging, infrastructure monitoring, and Git-backed SQL databases.
+        </p>
+      </div>
+    </section>
+
+    <!-- Flagship Spotlight Card -->
+    <section class="white-band">
+      <div class="container">
+        <div class="org-feature-frame">
+          <div class="org-feature-left">
+            <span class="tag-chip tag-dark-emerald">FLAGSHIP HIGHLIGHT // LIVE ON WEB + ACTIVE ROADMAP</span>
+            <h2 class="section-h2" style="margin-top: 16px;">IndiChat for Organization</h2>
+            <p style="margin-top: 12px; color: var(--dark-secondary); line-height: 1.7;">
+              One private app combining five core organization tools: <strong>Channels &amp; 1-Click Voice Huddles</strong>, <strong>Browser Video Meetings &amp; Breakouts</strong>, <strong>Live Docs, Kanban Boards &amp; Calendars</strong>, <strong>Consent-First 12-Digit Remote Screen Help</strong>, and <strong>Company Sign-In &amp; Work/Personal Separation</strong>.
+            </p>
+            <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="indichat-organization.html" class="btn btn-emerald">Read Complete Organization Guide →</a>
+              <a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline">Open indichat.info/organization ↗</a>
+            </div>
+          </div>
+          <div style="padding: 36px; display: grid; gap: 12px; background: #06080b;">
+            <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--emerald-mint);">VERIFIED SUITE MODULES (6)</div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 0.85rem;">
+              <div style="padding: 12px; border: 1px solid var(--line-dark);"><strong>01. Channels &amp; Huddles</strong><div style="color: var(--dark-secondary); font-size: 0.78rem;">Topic rooms + audio</div></div>
+              <div style="padding: 12px; border: 1px solid var(--line-dark);"><strong>02. Video Meetings</strong><div style="color: var(--dark-secondary); font-size: 0.78rem;">Waiting rooms &amp; captions</div></div>
+              <div style="padding: 12px; border: 1px solid var(--line-dark);"><strong>03. Docs &amp; Boards</strong><div style="color: var(--dark-secondary); font-size: 0.78rem;">Live co-editing &amp; Kanban</div></div>
+              <div style="padding: 12px; border: 1px solid var(--line-dark);"><strong>04. Remote Help</strong><div style="color: var(--dark-secondary); font-size: 0.78rem;">12-digit consent codes</div></div>
+              <div style="padding: 12px; border: 1px solid var(--line-dark);"><strong>05. Company Safety</strong><div style="color: var(--dark-secondary); font-size: 0.78rem;">1-click device logout</div></div>
+              <div style="padding: 12px; border: 1px solid var(--line-dark);"><strong>06. Staged Roadmap</strong><div style="color: var(--dark-secondary); font-size: 0.78rem;">Desktop/Mobile + Recaps</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Product Catalog with Filter Rail -->
+    <section class="light-band">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="mono-index" style="color: var(--emerald);">02 // Catalog Filter</span>
+            <h2 class="section-h2">All Live InnoDareDevil Products.</h2>
+          </div>
+          <div class="filter-rail" data-filter-group="catalogGrid" role="tablist" aria-label="Filter Products by Category" style="margin-bottom: 0;">
+            <button class="filter-btn active" type="button" data-filter="all">All Products (4)</button>
+            <button class="filter-btn" type="button" data-filter="comms">Messaging &amp; Teams</button>
+            <button class="filter-btn" type="button" data-filter="infra">DevOps &amp; Databases</button>
+          </div>
+        </div>
+
+        <div class="seam-grid-2" id="catalogGrid">
+          <!-- IndiChat Org -->
+          <article class="seam-card" data-tags="comms">
+            <div class="seam-card-top">
+              <span class="tag-chip tag-emerald">FLAGSHIP // LIVE ON WEB</span>
+              <span class="mono-index" style="color: var(--emerald);">indichat.info/organization</span>
+            </div>
+            <h3 class="section-h3">IndiChat for Organization</h3>
+            <p>All-in-one private team hub combining Channels &amp; Huddles, Video Meetings with Waiting Rooms &amp; Breakouts, Shared Docs &amp; Kanban Boards, and 12-Digit Remote Screen Help.</p>
+            <div class="spec-tags"><span class="spec-tag">5-in-1 Consolidation</span><span class="spec-tag">Company Lock</span><span class="spec-tag">12-Digit IT Help</span></div>
+            <div style="margin-top: auto; padding-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="indichat-organization.html" class="btn btn-emerald btn-sm">Inspect Suite →</a>
+              <a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">Visit Live URL ↗</a>
+            </div>
+          </article>
+
+          <!-- IndiChat Consumer -->
+          <article class="seam-card" id="indichat" data-tags="comms">
+            <div class="seam-card-top">
+              <span class="tag-chip tag-emerald">v1.0 RELEASED // FREE PERSONAL</span>
+              <span class="mono-index" style="color: var(--emerald);">indichat.info</span>
+            </div>
+            <h3 class="section-h3">IndiChat</h3>
+            <p>Private real-time messaging &amp; calling with Liquid Glass UI, Sent/Delivered/Read live indicators, offline queue sync, P2P WebRTC HD calls with audio routing, 24h Moments, Circles, IndiChat ₹ Pay, biometric passkeys, and 60-digit safety verification.</p>
+            <div class="spec-tags"><span class="spec-tag">Windows / macOS / Linux</span><span class="spec-tag">Android / iOS Eval / Web</span><span class="spec-tag">Zero Ads</span></div>
+            <div style="margin-top: auto; padding-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="https://www.indichat.info/" target="_blank" rel="noopener noreferrer" class="btn btn-indigo btn-sm">Visit IndiChat ↗</a>
+              <a href="https://www.indichat.info/demo" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">Interactive Demo ↗</a>
+            </div>
+          </article>
+
+          <!-- ServerHeartbeat -->
+          <article class="seam-card" id="server-heartbeat" data-tags="infra">
+            <div class="seam-card-top">
+              <span class="tag-chip tag-emerald">LIVE // SELF-HOSTED HUB</span>
+              <span class="mono-index" style="color: var(--emerald);">server-heartbeat.innodaredevil.com</span>
+            </div>
+            <h3 class="section-h3">ServerHeartbeat</h3>
+            <p>Self-hosted uptime, DNS &amp; cron monitoring workspace: HTTP(S)/TCP/SSL &amp; JSON /health dependency probes, multi-resolver DNS propagation &amp; Cloudflare/DigitalOcean/Porkbun zone editing, Dead-Man's Switch /hb/&lt;token&gt; watchdogs, host/Docker probes, HMAC auto-remediation, declarative heartbeat.yaml, Prometheus /metrics, and iOS/APK OTA releases.</p>
+            <div class="spec-tags"><span class="spec-tag">4 Probe Types</span><span class="spec-tag">3 DNS APIs</span><span class="spec-tag">iOS &amp; APK OTA</span></div>
+            <div style="margin-top: auto; padding-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="https://server-heartbeat.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-indigo btn-sm">Visit ServerHeartbeat ↗</a>
+              <a href="https://server-heartbeat.innodaredevil.com/status" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">Public Status Demo ↗</a>
+            </div>
+          </article>
+
+          <!-- GitSQL -->
+          <article class="seam-card" id="git-sql" data-tags="infra">
+            <div class="seam-card-top">
+              <span class="tag-chip tag-emerald">LIVE // WIRE v3.0</span>
+              <span class="mono-index" style="color: var(--emerald);">git-sql.innodaredevil.com</span>
+            </div>
+            <h3 class="section-h3">GitSQL</h3>
+            <p>Relational SQL databases stored directly inside your own GitHub repositories. Exposes PostgreSQL Wire v3.0 (:5432 direct / :6432 pooled) for psql, Prisma &amp; Drizzle, full DDL/DML/CTE execution with 0 external AI dependencies, branch PR schema diffs, 8-tier RBAC, SHA-256 audit chain, official Node/Python/Go SDKs, and Managed, Self-Hosted, or Air-Gapped deployment.</p>
+            <div class="spec-tags"><span class="spec-tag">Wire :5432/:6432</span><span class="spec-tag">8-Tier RBAC</span><span class="spec-tag">SHA-256 Audit</span></div>
+            <div style="margin-top: auto; padding-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="https://git-sql.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-indigo btn-sm">Visit GitSQL ↗</a>
+              <a href="#gitsql-pricing" class="btn btn-mono-outline btn-sm">View Workspace Plans ↓</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitSQL Verified Workspace Plans Table -->
+    <section class="white-band" id="gitsql-pricing">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="mono-index">03 // GitSQL Workspace Tiers</span>
+            <h2 class="section-h2">GitSQL Published Plans (Activated Upon Verification).</h2>
+          </div>
+          <a href="https://git-sql.innodaredevil.com/#pricing" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">Open GitSQL Pricing ↗</a>
+        </div>
+
+        <div class="arch-table-wrap">
+          <table class="arch-table">
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>Monthly</th>
+                <th>Git-Backed DBs</th>
+                <th>GitHub Storage</th>
+                <th>Seats &amp; Key Governance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Developer Free</strong></td><td>$0/mo</td><td>Up to 3</td><td>5 GB</td><td>3 seats · Full SQL editor &amp; schema branching</td></tr>
+              <tr><td><strong>Pro Cloud</strong></td><td>$29/mo</td><td>Up to 15</td><td>100 GB + snapshots</td><td>15 seats · 8-tier RBAC, Wire bridge &amp; TLS</td></tr>
+              <tr><td><strong>Team Scale</strong></td><td>$99/mo</td><td>Up to 50</td><td>500 GB + SQL backups</td><td>50 seats · Custom RBAC, SHA-256 audit chain &amp; webhooks</td></tr>
+              <tr><td><strong>Enterprise Dedicated</strong></td><td>$499/mo</td><td>Up to 250</td><td>2 TB dedicated</td><td>250 seats · TOTP MFA, IP allowlist &amp; custom SLAs</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="assets/chrome.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Project Scoping | InnoDareDevil</title>
+  <meta name="description" content="Start a custom software, AI, or SaaS project with InnoDareDevil—or inquire about deploying IndiChat for Organization, ServerHeartbeat, or GitSQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+  <div id="siteMegas"></div>
+  <script src="assets/chrome.js"></script>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Contact</span>
+        </nav>
+        <span class="mono-index">01 // Project Scoping</span>
+        <h1 class="section-h1" style="margin-top: 12px;">What Are We<br /><span style="color: var(--indigo);">Building Next?</span></h1>
+        <p class="section-lead" style="margin-top: 18px;">
+          Share your technical objectives, target stack, or interest in IndiChat for Organization—our engineering team will review and respond with concrete next steps.
+        </p>
+      </div>
+    </section>
+
+    <section class="dark-band">
+      <div class="container">
+        <div class="inquiry-frame">
+          <div class="inquiry-left">
+            <span class="mono-index">02 // What Happens Next</span>
+            <h2 class="section-h2">Transparent Technical Discovery.</h2>
+            <div style="margin-top: 26px; display: grid; gap: 14px; font-size: 0.9rem; color: var(--dark-secondary);">
+              <div style="padding: 14px; border: 1px solid var(--line-dark);">
+                <strong style="color: #fff; display: block;">01. Scope &amp; Mutual NDA</strong>
+                Optional NDA execution prior to deep architectural or business spec sharing.
+              </div>
+              <div style="padding: 14px; border: 1px solid var(--line-dark);">
+                <strong style="color: #fff; display: block;">02. Architecture &amp; Milestone Plan</strong>
+                Clear stack recommendations, data/security boundaries, and realistic delivery milestones.
+              </div>
+              <div style="padding: 14px; border: 1px solid var(--line-dark);">
+                <strong style="color: #fff; display: block;">03. Full Source IP Ownership</strong>
+                100% ownership of repositories, schemas, and cloud environments from day one.
+              </div>
+            </div>
+            <p style="margin-top: 24px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--dark-muted);">
+              Production Endpoint: POST /api/inquiries/project · MongoDB persisted with Zod validation &amp; rate limiting.
+            </p>
+          </div>
+
+          <div class="inquiry-right">
+            <h3 class="section-h3">Project Inquiry Form</h3>
+            <form id="inquiryForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="inq-name">Full Name *</label>
+                  <input id="inq-name" name="fullName" type="text" autocomplete="name" required minlength="2" placeholder="Your name" />
+                </div>
+                <div class="field">
+                  <label for="inq-email">Work Email *</label>
+                  <input id="inq-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" />
+                </div>
+                <div class="field">
+                  <label for="inq-company">Company (Optional)</label>
+                  <input id="inq-company" name="company" type="text" autocomplete="organization" placeholder="Company or startup" />
+                </div>
+                <div class="field">
+                  <label for="inq-phone">Phone (Optional)</label>
+                  <input id="inq-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 / +91 ..." />
+                </div>
+                <div class="field">
+                  <label for="inq-type">Scope / Product Interest *</label>
+                  <select id="inq-type" name="projectType" required>
+                    <option value="">Select scope...</option>
+                    <option value="Custom Software / SaaS">Custom Software / SaaS</option>
+                    <option value="Applied AI & RAG">Applied AI &amp; RAG Systems</option>
+                    <option value="Dedicated Engineering Squad">Dedicated Engineering Squad</option>
+                    <option value="IndiChat for Organization">IndiChat for Organization</option>
+                    <option value="Cloud, DevOps & Observability">Cloud, DevOps &amp; Observability</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="inq-timeline">Timeline (Optional)</label>
+                  <input id="inq-timeline" name="timeline" type="text" placeholder="e.g. Immediate / Q1 2027" />
+                </div>
+                <div class="field field-full">
+                  <label for="inq-msg">Project Details *</label>
+                  <textarea id="inq-msg" name="message" rows="5" required minlength="20" placeholder="Describe your goals, stack, or team size (minimum 20 characters)..."></textarea>
+                </div>
+              </div>
+
+              <label class="form-check">
+                <input type="checkbox" name="nda" />
+                <span>Send me a mutual NDA before sharing detailed specs</span>
+              </label>
+              <label class="form-check">
+                <input type="checkbox" name="consent" required />
+                <span>I agree that InnoDareDevil may use these details to respond to my inquiry.</span>
+              </label>
+
+              <button type="submit" class="btn btn-indigo" style="width: 100%; margin-top: 20px;">Send Project Inquiry →</button>
+              <div id="inquiryStatus" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="assets/chrome.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

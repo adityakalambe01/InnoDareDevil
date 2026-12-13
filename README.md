@@ -4,7 +4,7 @@ InnoDareDevil (`Dare to Innovate. Build Beyond.`) engineers custom software, mul
 
 ## Current status
 
-- **Standalone UI Redesign Preview (`preview/index.html`):** Built as an original **Bold Architectural Grid** blueprint (monochrome `#FFFFFF` / `#FAFAFA` / `#09090B` contrast, exposed `1px` seams, Electric Indigo `#4F46E5`, and Emerald `#10B981`/`#34D399`), prioritizing custom engineering services first and presenting our 4 live products (with **IndiChat for Organization** spotlighted) as proof of craft.
+- **Multipage UI Redesign Preview (`preview/`):** Built as an original 8-page **Bold Architectural Grid** blueprint (`index.html`, `services.html`, `products.html`, `indichat-organization.html`, `work.html`, `about.html`, `insights.html`, `contact.html` + shared `preview/assets/`), prioritizing custom engineering services first and presenting our 4 live products (with a dedicated **IndiChat for Organization** page) as proof of craft.
 - **Next.js Application (`src/`):** Includes Next.js 16 App Router, MongoDB/Mongoose data layer (23 models), admin authentication/RBAC foundation, reusable UI primitives, public DB-backed routes, and `POST /api/inquiries/project` with an initial admin inquiry inbox. Next.js UI redesign migration follows preview approval. Track all tasks in [docs/TODO.md](docs/TODO.md).
 
 ## Previewing the UI redesign

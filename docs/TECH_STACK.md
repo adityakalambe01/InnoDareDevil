@@ -7,7 +7,7 @@
 | Web | Next.js App Router, React | Current app is Next.js 16; Mongoose 9 requires Node.js 20.19 or newer. |
 | Language | TypeScript, strict mode | Shared domain types; runtime validation remains necessary. |
 | Styling | Tailwind CSS + Design Tokens | Bold Architectural Grid design (monochrome `#FFFFFF`/`#FAFAFA`/`#09090B`, exposed `1px` seams, Electric Indigo + Emerald); prototyped in `preview/index.html`. |
-| UI Prototype | Self-contained HTML5 / CSS3 / JS (`preview/index.html`) | Zero-dependency interactive redesign blueprint for visual approval before Next.js migration. |
+| UI Prototype | Multipage HTML5 / CSS3 / JS (`preview/`) | 8 linked pages sharing `preview/assets/{styles.css,chrome.js,app.js}` for visual & navigation approval before Next.js migration. |
 | Motion/icons | Framer Motion, Lucide React | Motion respects `prefers-reduced-motion` across all interactive components. |
 | Server | Next.js Route Handlers and Server Actions where appropriate | Keep business logic reusable and authorization server-side. |
 | Data | MongoDB with Mongoose | Sole primary persistent datastore; Atlas-compatible. |

@@ -4,10 +4,10 @@
 
 Use one Next.js App Router application for public pages, server-side rendering, admin UI, Route Handlers, and selected Server Actions. Keep domain rules and validation in feature modules, persistence in Mongoose models/repositories, and cross-cutting database/auth/storage/SEO utilities in `src/lib`. MongoDB is the only primary persistent store. Public reads expose published content only; admin access is authenticated and permission-checked on the server.
 
-Alongside the Next.js codebase, `preview/index.html` provides a self-contained **Bold Architectural Grid** UI redesign blueprint (`Engineering Services First, Live Products as Proof of Craft`) so visual hierarchy, architectural seams, and flagship product highlighting can be approved before migrating `src/app/(website)/*` and `src/components/*`.
+Alongside the Next.js codebase, the `preview/` directory provides a self-contained **8-page Bold Architectural Grid** UI redesign blueprint (`Engineering Services First, Live Products as Proof of Craft`) so real multi-page navigation, architectural seams, and flagship product highlighting can be reviewed before migrating `src/app/(website)/*` and `src/components/*`.
 
 ```text
-preview/index.html (standalone Bold Architectural Grid prototype)
+preview/{index,services,products,indichat-organization,work,about,insights,contact}.html + assets/
         │
         ▼ (Next.js UI migration)
 Browser ── public pages / admin UI ── Next.js server
@@ -19,7 +19,7 @@ Browser ── public pages / admin UI ── Next.js server
 
 ## Current and target layout
 
-- `preview/index.html`: Standalone interactive UI redesign prototype (sticky architectural header + mega drawers, asymmetric split hero with `Client Services` / `Live Proof` console, services-first 3×2 grid, 12-cell operating domains table, obsidian 4-phase delivery matrix, highlighted **IndiChat for Organization** spotlight + **IndiChat** / **ServerHeartbeat** / **GitSQL**, filterable stack matrix, 4-tab architecture showcase, obsidian project scoping form, sticky FAQ, and footer).
+- `preview/`: Standalone multipage interactive UI redesign prototype (`index.html`, `services.html`, `products.html`, `indichat-organization.html`, `work.html`, `about.html`, `insights.html`, `contact.html`) powered by shared `preview/assets/{styles.css,chrome.js,app.js}`.
 - `src/app/(website)/...`: Public routes (`/`, `/about`, `/services`, `/products`, `/portfolio`, `/blog`, `/industries`, `/careers`, `/faq`, `/contact`, and planned `/privacy`, `/terms`).
 - `src/app/admin/...`: Protected admin login, dashboard, and inquiry/CMS management.
 - `src/app/api/...`: Route Handlers (`/api/auth/*`, `/api/inquiries/project`, `/api/admin/*`).

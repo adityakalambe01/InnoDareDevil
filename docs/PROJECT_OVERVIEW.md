@@ -26,7 +26,7 @@ InnoDareDevil is a software, AI, SaaS, and cloud engineering company website bac
 ## Design Direction & Prototype Gate
 
 - **Visual System:** Original **Bold Architectural Grid** (`#FFFFFF` / `#FAFAFA` / `#09090B` monochrome surfaces, exposed `1px` grid seams, `Space Grotesk` + `Inter` + `JetBrains Mono`, Electric Indigo `#4F46E5` for services/CTAs, Emerald `#10B981`/`#34D399` for flagship product highlights).
-- **Preview Prototype:** `preview/index.html` serves as the standalone interactive visual blueprint prior to migrating the Next.js `src/` routes and components.
+- **Preview Prototype:** `preview/` (`index.html`, `services.html`, `products.html`, `indichat-organization.html`, `work.html`, `about.html`, `insights.html`, `contact.html`) serves as the multipage interactive visual blueprint prior to migrating the Next.js `src/` routes and components.
 
 ## Goals
 

@@ -2,8 +2,8 @@
 
 ## Functional requirements
 
-1. **Original Public Website Redesign (`preview/index.html` → Next.js App Router):**
-   - Standalone interactive preview in `preview/index.html` built with a **Bold Architectural Grid** identity (monochrome `#FFFFFF` / `#FAFAFA` / `#09090B`, exposed `1px` seams, Electric Indigo `#4F46E5` + Emerald `#10B981`, `Space Grotesk` + `Inter` + `JetBrains Mono`) and an **Engineering Services First, Live Products as Proof of Craft** narrative.
+1. **Original Multipage Website Redesign (`preview/` → Next.js App Router):**
+   - Standalone multipage interactive preview under `preview/` (`index.html`, `services.html`, `products.html`, `indichat-organization.html`, `work.html`, `about.html`, `insights.html`, `contact.html` + shared `assets/{styles.css,chrome.js,app.js}`) built with a **Bold Architectural Grid** identity (monochrome `#FFFFFF` / `#FAFAFA` / `#09090B`, exposed `1px` seams, Electric Indigo `#4F46E5` + Emerald `#10B981`, `Space Grotesk` + `Inter` + `JetBrains Mono`) and **Engineering Services First, Live Products as Proof of Craft** navigation.
    - Sticky architectural header with full-width hairline-bordered mega drawers (`Services`, `Products`) and mobile navigation drawer.
    - Asymmetric split architectural hero with interactive `01 // Client Services` vs. `02 // Live Proof (4)` blueprint console and 4-cell bottom matrix.
    - Sequential body structure: `01 // Engineering Services` (6-cell seamless grid), `02 // Operating Domains` (12-cell domain table), `03 // Delivery & Engagement` (4-phase matrix + Milestone vs. Squad models), `04 // Proof of Craft — Live In-House Products` (prominent obsidian-emerald spotlight for **IndiChat for Organization** + 3-column sibling products grid), `05 // Technology Stack` filterable matrix, `06 // Architecture Showcase` 4-tab comparison, `07 // Start a Conversation` project scoping form, `08 // FAQ` sticky split accordion, and architectural footer.

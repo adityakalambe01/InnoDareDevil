@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work &amp; Architecture Showcase | InnoDareDevil</title>
+  <meta name="description" content="Explore InnoDareDevil live product architectures, sample engineering blueprints, industry domains, and our filterable production technology stack." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+  <div id="siteMegas"></div>
+  <script src="assets/chrome.js"></script>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Work &amp; Architecture</span>
+        </nav>
+        <span class="mono-index">01 // Architecture &amp; Selected Work</span>
+        <h1 class="section-h1" style="margin-top: 12px;">System Design<br /><span style="color: var(--indigo);">In Production.</span></h1>
+        <p class="section-lead" style="margin-top: 18px;">
+          Inspect technical breakdowns of our deployed platforms alongside explicitly labeled sample reference architectures—plus our full engineering stack and operating domains.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4-Tab Interactive Architecture Case Showcase -->
+    <section class="white-band">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="mono-index">02 // Architecture Case Studies</span>
+            <h2 class="section-h2">Live Platforms &amp; Sample Blueprints.</h2>
+          </div>
+          <p class="section-lead">Approved client case studies publish dynamically via CMS; sample client architectures below are clearly marked.</p>
+        </div>
+
+        <div class="case-frame">
+          <div class="case-tabs" role="tablist" aria-label="Architecture Case Studies">
+            <button class="case-tab active" type="button" data-case="org">01 // IndiChat Org</button>
+            <button class="case-tab" type="button" data-case="hb">02 // ServerHeartbeat</button>
+            <button class="case-tab" type="button" data-case="sql">03 // GitSQL</button>
+            <button class="case-tab" type="button" data-case="sample">04 // Sample AI SaaS</button>
+          </div>
+
+          <div class="case-pane active" data-case-panel="org">
+            <div class="case-left">
+              <span class="tag-chip tag-emerald">LIVE PRODUCT // FLAGSHIP</span>
+              <h3 class="section-h3" style="font-size: 1.55rem; margin-top: 14px;">Unifying 5 Organization Tools Under One Private App</h3>
+              <p style="margin-top: 12px; color: var(--ink-secondary); line-height: 1.7;">
+                Teams typically fragment communication across separate chat, audio drop-ins, video conferencing, docs/Kanban tools, and third-party IT screen support. IndiChat for Organization unifies all five inside a company-private E2EE workspace while isolating work from personal contacts.
+              </p>
+              <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px;">
+                <a href="indichat-organization.html" class="btn btn-emerald btn-sm">Inspect Suite Page →</a>
+                <a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">Live URL ↗</a>
+              </div>
+            </div>
+            <div class="case-right">
+              <div class="mono-index" style="color: var(--emerald-mint);">ARCHITECTURE NOTES</div>
+              <ul style="display: grid; gap: 10px; margin-top: 16px; font-size: 0.9rem; color: var(--dark-secondary);">
+                <li>→ Browser-joinable guest meetings via host-admitted waiting rooms</li>
+                <li>→ One-time 12-digit IT remote help requiring explicit Approve click</li>
+                <li>→ Staged rollout: Web Live now, Native Desktop/Mobile in active dev</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="case-pane" data-case-panel="hb">
+            <div class="case-left">
+              <span class="tag-chip tag-emerald">LIVE PRODUCT // OBSERVABILITY</span>
+              <h3 class="section-h3" style="font-size: 1.55rem; margin-top: 14px;">Self-Hosted Uptime, DNS Zones &amp; Cron Watchdogs</h3>
+              <p style="margin-top: 12px; color: var(--ink-secondary); line-height: 1.7;">
+                Combines HTTP(S)/TCP/SSL phase timing, nested JSON /health dependency parsing, multi-resolver DNS propagation &amp; Cloudflare/DO/Porkbun zone editing, /hb/&lt;token&gt; cron watchdogs, Docker probes, and signed HMAC auto-remediation.
+              </p>
+              <a href="https://server-heartbeat.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm" style="margin-top: 22px;">Open ServerHeartbeat ↗</a>
+            </div>
+            <div class="case-right">
+              <div class="mono-index">ARCHITECTURE NOTES</div>
+              <ul style="display: grid; gap: 10px; margin-top: 16px; font-size: 0.9rem; color: var(--dark-secondary);">
+                <li>→ Flap suppression via consecutive-failure thresholds</li>
+                <li>→ Declarative heartbeat.yaml sync &amp; Prometheus /metrics scraping</li>
+                <li>→ Self-hosted APK / IPA mobile OTA bundle distribution</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="case-pane" data-case-panel="sql">
+            <div class="case-left">
+              <span class="tag-chip tag-emerald">LIVE PRODUCT // DATA INFRA</span>
+              <h3 class="section-h3" style="font-size: 1.55rem; margin-top: 14px;">PostgreSQL-Compatible Databases Backed by GitHub</h3>
+              <p style="margin-top: 12px; color: var(--ink-secondary); line-height: 1.7;">
+                Stores schemas, partitioned JSON table pages, and B-tree indexes inside repositories customers own—exposing Wire Protocol v3.0 (:5432/:6432) for psql, Prisma, and Drizzle with branch PR schema diffs and zero external AI dependencies.
+              </p>
+              <a href="https://git-sql.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm" style="margin-top: 22px;">Open GitSQL ↗</a>
+            </div>
+            <div class="case-right">
+              <div class="mono-index">ARCHITECTURE NOTES</div>
+              <ul style="display: grid; gap: 10px; margin-top: 16px; font-size: 0.9rem; color: var(--dark-secondary);">
+                <li>→ 8-tier RBAC + SHA-256 tamper-evident audit chain</li>
+                <li>→ Three-way schema PR conflict detection before merge</li>
+                <li>→ Air-gapped on-premise deploy option with local scrypt/MFA</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="case-pane" data-case-panel="sample">
+            <div class="case-left">
+              <span class="tag-chip tag-amber">SAMPLE BLUEPRINT</span>
+              <h3 class="section-h3" style="font-size: 1.55rem; margin-top: 14px;">Multi-Tenant B2B AI &amp; SaaS Reference Architecture</h3>
+              <p style="margin-top: 12px; color: var(--ink-secondary); line-height: 1.7;">
+                <em>Explicitly labeled sample architecture:</em> demonstrates how we pair Next.js App Router, MongoDB/Mongoose, server-enforced RBAC, citation-backed RAG retrieval, and Playwright E2E regression for custom client SaaS engagements.
+              </p>
+              <a href="contact.html" class="btn btn-indigo btn-sm" style="margin-top: 22px;">Scope a Similar Build →</a>
+            </div>
+            <div class="case-right">
+              <div class="mono-index" style="color: #fbbf24;">SAMPLE REFERENCE STACK</div>
+              <ul style="display: grid; gap: 10px; margin-top: 16px; font-size: 0.9rem; color: var(--dark-secondary);">
+                <li>→ Zod trust-boundary validation + persistent rate limiting</li>
+                <li>→ HTTP-only Strict cookies + origin CSRF enforcement</li>
+                <li>→ Dynamic CMS publishing via MongoDB</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Stack Matrix -->
+    <section class="light-band" id="stack">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="mono-index">03 // Production Stack</span>
+            <h2 class="section-h2">Tools Chosen for Longevity.</h2>
+          </div>
+          <div class="filter-rail" data-filter-group="stackGrid" role="tablist" aria-label="Filter Technology Stack" style="margin-bottom: 0;">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="frontend">Frontend</button>
+            <button class="filter-btn" type="button" data-filter="backend">Backend</button>
+            <button class="filter-btn" type="button" data-filter="ai">AI &amp; RAG</button>
+            <button class="filter-btn" type="button" data-filter="data">Databases</button>
+            <button class="filter-btn" type="button" data-filter="infra">Infra &amp; QA</button>
+          </div>
+        </div>
+
+        <div class="grid-4" id="stackGrid">
+          <div data-tags="frontend"><div class="mono-index">Frontend</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">Next.js App Router</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">SSR, server actions &amp; route handlers</div></div>
+          <div data-tags="frontend"><div class="mono-index">Frontend</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">React &amp; TypeScript</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Strict type-safe component systems</div></div>
+          <div data-tags="frontend"><div class="mono-index">Frontend</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">Angular &amp; Vue.js</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Enterprise SPAs &amp; internal portals</div></div>
+          <div data-tags="frontend"><div class="mono-index">Desktop/Mobile</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">React Native &amp; Electron</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Cross-platform mobile &amp; desktop apps</div></div>
+          <div data-tags="backend"><div class="mono-index">Backend</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">Node.js &amp; Python</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">High-throughput APIs &amp; AI pipelines</div></div>
+          <div data-tags="backend"><div class="mono-index">Backend</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">Go &amp; WebRTC</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Low-latency real-time &amp; P2P media</div></div>
+          <div data-tags="backend"><div class="mono-index">Backend</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">Zod &amp; OpenAPI 3.1</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Strict runtime schema validation</div></div>
+          <div data-tags="backend"><div class="mono-index">Backend</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">PostgreSQL Wire v3.0</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Direct :5432 &amp; pooled :6432 engines</div></div>
+          <div data-tags="ai"><div class="mono-index">AI &amp; Agents</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">OpenAI / Claude / Gemini</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Copilots, reasoning &amp; structured tools</div></div>
+          <div data-tags="ai"><div class="mono-index">AI &amp; Agents</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">RAG &amp; Vector Search</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Cited private knowledge retrieval</div></div>
+          <div data-tags="data"><div class="mono-index">Databases</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">MongoDB &amp; Mongoose</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Indexed CMS &amp; document persistence</div></div>
+          <div data-tags="data"><div class="mono-index">Databases</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">PostgreSQL &amp; GitSQL</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Relational ledgers &amp; Git-native DB</div></div>
+          <div data-tags="infra"><div class="mono-index">Infra &amp; QA</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">Docker &amp; Kubernetes</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Reproducible &amp; air-gapped deployments</div></div>
+          <div data-tags="infra"><div class="mono-index">Infra &amp; QA</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">Playwright &amp; Vitest</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Automated E2E &amp; unit verification</div></div>
+          <div data-tags="infra"><div class="mono-index">Infra &amp; QA</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">Prometheus &amp; Cloudflare</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Telemetry &amp; programmable DNS</div></div>
+          <div data-tags="data"><div class="mono-index">Databases</div><div class="section-h3" style="font-size: 1rem; margin-top: 4px;">Redis</div><div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 4px;">Queues, sessions &amp; presence state</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Operating Domains -->
+    <section class="white-band" id="industries">
+      <div class="container">
+        <div class="split-grid">
+          <div class="sticky-col">
+            <span class="mono-index">04 // Domain Expertise</span>
+            <h2 class="section-h2">Software Shaped Around Real Needs.</h2>
+            <p class="section-lead" style="margin-top: 14px;">Every vertical brings distinct regulatory, scale, and workflow requirements.</p>
+          </div>
+          <div class="domain-table">
+            <div class="domain-cell"><span class="mono-index">01</span><strong>SaaS &amp; Dev Tools</strong></div>
+            <div class="domain-cell"><span class="mono-index">02</span><strong>Enterprise Comms</strong></div>
+            <div class="domain-cell"><span class="mono-index">03</span><strong>AI &amp; Automation</strong></div>
+            <div class="domain-cell"><span class="mono-index">04</span><strong>Fintech &amp; FinOps</strong></div>
+            <div class="domain-cell"><span class="mono-index">05</span><strong>Real Estate Tech</strong></div>
+            <div class="domain-cell"><span class="mono-index">06</span><strong>Healthcare</strong></div>
+            <div class="domain-cell"><span class="mono-index">07</span><strong>E-Commerce</strong></div>
+            <div class="domain-cell"><span class="mono-index">08</span><strong>Education &amp; EdTech</strong></div>
+            <div class="domain-cell"><span class="mono-index">09</span><strong>Cloud Telemetry</strong></div>
+            <div class="domain-cell"><span class="mono-index">10</span><strong>Manufacturing</strong></div>
+            <div class="domain-cell"><span class="mono-index">11</span><strong>Legal &amp; Compliance</strong></div>
+            <div class="domain-cell"><span class="mono-index">12</span><strong>Venture Startups</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="assets/chrome.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

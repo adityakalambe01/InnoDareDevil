@@ -8,1487 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-white: #ffffff;
-      --bg-paper: #fafafa;
-      --bg-subtle: #f4f4f5;
-      --bg-ink: #09090b;
-      --bg-ink-2: #111115;
-
-      --line-light: #e4e4e7;
-      --line-strong: #d4d4d8;
-      --line-dark: rgba(255, 255, 255, 0.14);
-
-      --ink-primary: #09090b;
-      --ink-secondary: #52525b;
-      --ink-muted: #71717a;
-
-      --dark-primary: #fafafa;
-      --dark-secondary: #a1a1aa;
-      --dark-muted: #71717a;
-
-      --indigo: #4f46e5;
-      --indigo-bright: #6366f1;
-      --indigo-soft: #eef2ff;
-      --emerald: #059669;
-      --emerald-bright: #10b981;
-      --emerald-mint: #34d399;
-      --emerald-soft: #ecfdf5;
-
-      --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-      --container: 1280px;
-      --radius: 4px;
-      --radius-md: 8px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      color: var(--ink-primary);
-      background: var(--bg-white);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    ul, ol {
-      list-style: none;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--indigo);
-      outline-offset: 2px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--container);
-      margin-inline: auto;
-      padding-inline: 24px;
-    }
-
-    .mono-index {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--indigo);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dark-band .mono-index {
-      color: #818cf8;
-    }
-
-    .section-h2 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.6vw, 2.85rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.035em;
-      margin-top: 12px;
-    }
-
-    .section-lead {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: var(--ink-secondary);
-      max-width: 620px;
-    }
-
-    .dark-band .section-lead {
-      color: var(--dark-secondary);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 20px;
-      border-radius: var(--radius);
-      font-size: 0.875rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease;
-      white-space: nowrap;
-    }
-
-    .btn-indigo {
-      background: var(--indigo);
-      color: #ffffff;
-      border: 1px solid var(--indigo);
-    }
-
-    .btn-indigo:hover {
-      background: #4338ca;
-      border-color: #4338ca;
-      transform: translateY(-1px);
-    }
-
-    .btn-mono-outline {
-      background: var(--bg-white);
-      color: var(--ink-primary);
-      border: 1px solid var(--line-strong);
-    }
-
-    .btn-mono-outline:hover {
-      border-color: var(--ink-primary);
-      background: var(--bg-paper);
-    }
-
-    .btn-dark-outline {
-      background: transparent;
-      color: var(--dark-primary);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .btn-dark-outline:hover {
-      border-color: #ffffff;
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .btn-emerald {
-      background: var(--emerald-bright);
-      color: #022c22;
-      border: 1px solid var(--emerald-bright);
-      font-weight: 700;
-    }
-
-    .btn-emerald:hover {
-      background: var(--emerald-mint);
-      border-color: var(--emerald-mint);
-      transform: translateY(-1px);
-    }
-
-    /* Architectural Top Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .header-inner {
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-square {
-      width: 32px;
-      height: 32px;
-      background: var(--bg-ink);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      border-radius: 3px;
-      position: relative;
-    }
-
-    .brand-square::after {
-      content: "";
-      position: absolute;
-      bottom: -2px;
-      right: -2px;
-      width: 8px;
-      height: 8px;
-      background: var(--indigo);
-    }
-
-    .header-nav {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .nav-btn {
-      padding: 8px 13px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      border-radius: var(--radius);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: color 140ms ease, background-color 140ms ease;
-    }
-
-    .nav-btn:hover,
-    .nav-btn[aria-expanded="true"] {
-      color: var(--ink-primary);
-      background: var(--bg-subtle);
-    }
-
-    .nav-btn[aria-expanded="true"] svg {
-      transform: rotate(180deg);
-    }
-
-    .nav-btn svg {
-      transition: transform 160ms ease;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .mobile-toggle {
-      display: none;
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Mega Menus */
-    .mega-backdrop {
-      position: fixed;
-      inset-block-start: 73px;
-      inset-inline: 0;
-      bottom: 0;
-      background: rgba(9, 9, 11, 0.4);
-      backdrop-filter: blur(3px);
-      z-index: 54;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 160ms ease;
-    }
-
-    .mega-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .mega-drawer {
-      position: fixed;
-      inset-block-start: 73px;
-      inset-inline: 0;
-      z-index: 58;
-      background: var(--bg-white);
-      border-bottom: 1px solid var(--line-light);
-      box-shadow: 0 24px 48px rgba(9, 9, 11, 0.1);
-      opacity: 0;
-      transform: translateY(-6px);
-      pointer-events: none;
-      transition: opacity 160ms ease, transform 160ms ease;
-    }
-
-    .mega-drawer.open {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .mega-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-inline: 1px solid var(--line-light);
-    }
-
-    .mega-cell {
-      padding: 22px;
-      border-right: 1px solid var(--line-light);
-      border-bottom: 1px solid var(--line-light);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: background-color 140ms ease;
-    }
-
-    .mega-cell:hover {
-      background: var(--bg-paper);
-    }
-
-    .mega-cell:nth-child(3n) {
-      border-right: none;
-    }
-
-    .mega-cell h4 {
-      font-family: var(--font-display);
-      font-size: 0.96rem;
-      font-weight: 700;
-    }
-
-    .mega-cell p {
-      font-size: 0.83rem;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-
-    .mega-products-split {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      border-inline: 1px solid var(--line-light);
-    }
-
-    .mega-org-panel {
-      padding: 28px;
-      background: var(--bg-ink);
-      color: var(--dark-primary);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .mobile-drawer {
-      display: none;
-      position: fixed;
-      inset-block-start: 73px;
-      inset-inline: 0;
-      bottom: 0;
-      background: var(--bg-white);
-      z-index: 59;
-      padding: 24px;
-      overflow-y: auto;
-    }
-
-    .mobile-drawer.open {
-      display: block;
-    }
-
-    /* Section 00: Asymmetric Architectural Hero */
-    .arch-hero {
-      background:
-        linear-gradient(to right, rgba(9, 9, 11, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(9, 9, 11, 0.03) 1px, transparent 1px),
-        var(--bg-white);
-      background-size: 64px 64px;
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .hero-frame {
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      border-inline: 1px solid var(--line-light);
-      background: rgba(255, 255, 255, 0.82);
-    }
-
-    .hero-left {
-      padding: 64px 44px 56px;
-      border-right: 1px solid var(--line-light);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .hero-tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .tag-chip {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border: 1px solid var(--line-strong);
-      border-radius: 2px;
-      background: var(--bg-white);
-      color: var(--ink-primary);
-    }
-
-    .tag-chip-emerald {
-      border-color: rgba(5, 150, 105, 0.35);
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      transition: background-color 140ms ease;
-    }
-
-    .tag-chip-emerald:hover {
-      background: #d1fae5;
-    }
-
-    .hero-left h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 4.9vw, 4.15rem);
-      font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: -0.04em;
-      color: var(--ink-primary);
-    }
-
-    .hero-left h1 span {
-      color: var(--indigo);
-    }
-
-    .hero-sub {
-      margin-top: 22px;
-      font-size: 1.08rem;
-      line-height: 1.65;
-      color: var(--ink-secondary);
-      max-width: 600px;
-    }
-
-    .hero-actions {
-      margin-top: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Right Dark Architectural Blueprint Console */
-    .hero-right {
-      background: var(--bg-ink);
-      color: var(--dark-primary);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .console-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .console-tab {
-      padding: 15px 18px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--dark-secondary);
-      border-right: 1px solid var(--line-dark);
-      text-align: left;
-      transition: background-color 150ms ease, color 150ms ease;
-    }
-
-    .console-tab:last-child {
-      border-right: none;
-    }
-
-    .console-tab.active {
-      background: var(--bg-ink-2);
-      color: #ffffff;
-      box-shadow: inset 0 -2px 0 var(--indigo-bright);
-    }
-
-    .console-body {
-      padding: 28px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .console-pane {
-      display: none;
-    }
-
-    .console-pane.active {
-      display: block;
-    }
-
-    .arch-list {
-      display: grid;
-      gap: 1px;
-      background: var(--line-dark);
-      border: 1px solid var(--line-dark);
-    }
-
-    .arch-row {
-      background: var(--bg-ink);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      transition: background-color 140ms ease;
-    }
-
-    .arch-row:hover {
-      background: #14141a;
-    }
-
-    .arch-row-label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    .arch-row-sub {
-      font-size: 0.78rem;
-      color: var(--dark-secondary);
-      margin-top: 2px;
-    }
-
-    /* Bottom 4-Cell Hero Matrix */
-    .hero-matrix {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-inline: 1px solid var(--line-light);
-      border-top: 1px solid var(--line-light);
-      background: var(--bg-white);
-    }
-
-    .matrix-cell {
-      padding: 22px 24px;
-      border-right: 1px solid var(--line-light);
-    }
-
-    .matrix-cell:last-child {
-      border-right: none;
-    }
-
-    .matrix-k {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .matrix-v {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 6px;
-      color: var(--ink-primary);
-    }
-
-    /* Band Layout */
-    .light-band {
-      background: var(--bg-paper);
-      border-bottom: 1px solid var(--line-light);
-      padding-block: 88px;
-    }
-
-    .white-band {
-      background: var(--bg-white);
-      border-bottom: 1px solid var(--line-light);
-      padding-block: 88px;
-    }
-
-    .dark-band {
-      background: var(--bg-ink);
-      color: var(--dark-primary);
-      border-bottom: 1px solid var(--line-dark);
-      padding-block: 88px;
-    }
-
-    .band-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 44px;
-    }
-
-    /* Section 01: Services 3x2 Structural Grid */
-    .seam-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--line-light);
-      border-left: 1px solid var(--line-light);
-      background: var(--bg-white);
-    }
-
-    .seam-card {
-      padding: 32px 28px;
-      border-right: 1px solid var(--line-light);
-      border-bottom: 1px solid var(--line-light);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: relative;
-      transition: background-color 150ms ease;
-    }
-
-    .seam-card::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: var(--indigo);
-      opacity: 0;
-      transition: opacity 150ms ease;
-    }
-
-    .seam-card:hover {
-      background: var(--bg-paper);
-    }
-
-    .seam-card:hover::before {
-      opacity: 1;
-    }
-
-    .seam-num {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--indigo);
-    }
-
-    .seam-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .seam-card p {
-      font-size: 0.93rem;
-      color: var(--ink-secondary);
-      line-height: 1.65;
-    }
-
-    .spec-tags {
-      margin-top: auto;
-      padding-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .spec-tag {
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      padding: 3px 8px;
-      border: 1px solid var(--line-light);
-      background: var(--bg-paper);
-      color: var(--ink-secondary);
-      border-radius: 2px;
-    }
-
-    /* Section 02: Domains Split */
-    .split-grid {
-      display: grid;
-      grid-template-columns: 0.82fr 1.18fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    .sticky-col {
-      position: sticky;
-      top: 96px;
-    }
-
-    .domain-table {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--line-light);
-      border-left: 1px solid var(--line-light);
-    }
-
-    .domain-cell {
-      padding: 20px 18px;
-      border-right: 1px solid var(--line-light);
-      border-bottom: 1px solid var(--line-light);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: background-color 140ms ease, border-color 140ms ease;
-    }
-
-    .domain-cell:hover {
-      background: var(--indigo-soft);
-    }
-
-    .domain-cell span {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--ink-muted);
-    }
-
-    .domain-cell strong {
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
-
-    /* Section 03: Engineering Rigor (Dark Architectural Matrix) */
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 1px solid var(--line-dark);
-      border-left: 1px solid var(--line-dark);
-    }
-
-    .process-cell {
-      padding: 28px 24px;
-      border-right: 1px solid var(--line-dark);
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .process-step {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #818cf8;
-      margin-bottom: 14px;
-    }
-
-    .process-cell h3 {
-      font-family: var(--font-display);
-      font-size: 1.12rem;
-      font-weight: 700;
-    }
-
-    .process-cell p {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--dark-secondary);
-      line-height: 1.6;
-    }
-
-    .engagement-row {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .engagement-box {
-      padding: 28px;
-      border: 1px solid var(--line-dark);
-      background: var(--bg-ink-2);
-    }
-
-    /* Section 04: Proof of Craft — Live Products & Highlighted IndiChat Organization */
-    .org-feature-frame {
-      border: 1px solid rgba(5, 150, 105, 0.35);
-      background: var(--bg-ink);
-      color: var(--dark-primary);
-      display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      margin-bottom: 28px;
-    }
-
-    .org-feature-left {
-      padding: 38px 36px;
-      border-right: 1px solid var(--line-dark);
-    }
-
-    .org-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: var(--emerald-mint);
-    }
-
-    .org-5-list {
-      margin-top: 22px;
-      border-top: 1px solid var(--line-dark);
-    }
-
-    .org-5-item {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line-dark);
-      display: grid;
-      grid-template-columns: 36px 1fr;
-      gap: 8px;
-      align-items: baseline;
-    }
-
-    .org-5-item code {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--emerald-mint);
-    }
-
-    .org-feature-right {
-      display: flex;
-      flex-direction: column;
-      background: #060709;
-    }
-
-    .org-tab-bar {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .org-tab-btn {
-      padding: 13px 10px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--dark-secondary);
-      border-right: 1px solid var(--line-dark);
-      transition: background-color 140ms ease, color 140ms ease;
-    }
-
-    .org-tab-btn:last-child {
-      border-right: none;
-    }
-
-    .org-tab-btn.active {
-      background: #0d1614;
-      color: var(--emerald-mint);
-      box-shadow: inset 0 -2px 0 var(--emerald-mint);
-    }
-
-    .org-sim-body {
-      padding: 26px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .org-pane {
-      display: none;
-    }
-
-    .org-pane.active {
-      display: block;
-    }
-
-    .org-waves {
-      border-top: 1px solid var(--line-dark);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .org-wave {
-      padding: 14px 16px;
-      border-right: 1px solid var(--line-dark);
-      font-size: 0.78rem;
-      color: var(--dark-secondary);
-    }
-
-    .org-wave:last-child {
-      border-right: none;
-    }
-
-    .products-3-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--line-light);
-      border-left: 1px solid var(--line-light);
-      background: var(--bg-white);
-    }
-
-    .prod-cell {
-      padding: 30px 26px;
-      border-right: 1px solid var(--line-light);
-      border-bottom: 1px solid var(--line-light);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .prod-badge {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border: 1px solid var(--line-light);
-      background: var(--bg-paper);
-      color: var(--ink-primary);
-      display: inline-block;
-    }
-
-    .prod-specs {
-      display: grid;
-      gap: 8px;
-      font-size: 0.87rem;
-      color: var(--ink-secondary);
-    }
-
-    .prod-specs li {
-      display: flex;
-      gap: 8px;
-    }
-
-    /* Section 05: Stack Matrix */
-    .filter-rail {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    .filter-btn {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border: 1px solid var(--line-light);
-      background: var(--bg-white);
-      color: var(--ink-secondary);
-      border-radius: 2px;
-      transition: all 140ms ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--ink-primary);
-      color: var(--ink-primary);
-    }
-
-    .filter-btn.active {
-      background: var(--bg-ink);
-      border-color: var(--bg-ink);
-      color: #ffffff;
-    }
-
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 1px solid var(--line-light);
-      border-left: 1px solid var(--line-light);
-    }
-
-    .stack-cell {
-      padding: 18px;
-      border-right: 1px solid var(--line-light);
-      border-bottom: 1px solid var(--line-light);
-      background: var(--bg-white);
-    }
-
-    .stack-cell.hidden {
-      display: none;
-    }
-
-    .stack-cat {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--indigo);
-      text-transform: uppercase;
-    }
-
-    .stack-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      margin-top: 4px;
-    }
-
-    .stack-use {
-      font-size: 0.81rem;
-      color: var(--ink-secondary);
-      margin-top: 4px;
-    }
-
-    /* Section 06: Architecture Case Showcase */
-    .case-frame {
-      border: 1px solid var(--line-light);
-      background: var(--bg-white);
-    }
-
-    .case-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-bottom: 1px solid var(--line-light);
-      background: var(--bg-paper);
-    }
-
-    .case-tab {
-      padding: 16px 18px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-align: left;
-      color: var(--ink-secondary);
-      border-right: 1px solid var(--line-light);
-    }
-
-    .case-tab:last-child {
-      border-right: none;
-    }
-
-    .case-tab.active {
-      background: var(--bg-white);
-      color: var(--indigo);
-      box-shadow: inset 0 2px 0 var(--indigo);
-    }
-
-    .case-pane {
-      display: none;
-      grid-template-columns: 1.1fr 0.9fr;
-    }
-
-    .case-pane.active {
-      display: grid;
-    }
-
-    .case-left {
-      padding: 36px;
-      border-right: 1px solid var(--line-light);
-    }
-
-    .case-right {
-      padding: 36px;
-      background: var(--bg-ink);
-      color: var(--dark-primary);
-    }
-
-    /* Section 07: Inquiry Split */
-    .inquiry-frame {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      border: 1px solid var(--line-dark);
-    }
-
-    .inquiry-left {
-      padding: 40px 36px;
-      border-right: 1px solid var(--line-dark);
-      background: var(--bg-ink);
-    }
-
-    .inquiry-right {
-      padding: 40px 36px;
-      background: var(--bg-ink-2);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 20px;
-    }
-
-    .field-full {
-      grid-column: 1 / -1;
-    }
-
-    .field label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--dark-secondary);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: #09090b;
-      color: #ffffff;
-      border-radius: 2px;
-      font: inherit;
-      font-size: 0.9rem;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--indigo-bright);
-    }
-
-    .form-check {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin-top: 14px;
-      font-size: 0.85rem;
-      color: var(--dark-secondary);
-      cursor: pointer;
-    }
-
-    .form-check input {
-      margin-top: 4px;
-      accent-color: var(--indigo-bright);
-    }
-
-    .form-status {
-      margin-top: 14px;
-      padding: 12px;
-      font-size: 0.86rem;
-      border-radius: 2px;
-      display: none;
-    }
-
-    .form-status.show {
-      display: block;
-    }
-
-    .form-status.ok {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #6ee7b7;
-    }
-
-    .form-status.err {
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      color: #fda4af;
-    }
-
-    /* Section 08: FAQ */
-    .faq-list {
-      border-top: 1px solid var(--line-light);
-    }
-
-    .faq-item {
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .faq-trigger {
-      width: 100%;
-      padding: 20px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      text-align: left;
-      font-weight: 600;
-      font-size: 1rem;
-    }
-
-    .faq-body {
-      display: none;
-      padding-bottom: 20px;
-      font-size: 0.94rem;
-      color: var(--ink-secondary);
-      line-height: 1.7;
-    }
-
-    .faq-item.open .faq-body {
-      display: block;
-    }
-
-    .faq-item.open .faq-plus {
-      transform: rotate(45deg);
-      color: var(--indigo);
-    }
-
-    .faq-plus {
-      font-family: var(--font-mono);
-      font-size: 1.2rem;
-      transition: transform 150ms ease;
-    }
-
-    /* Footer */
-    .site-footer {
-      background: var(--bg-ink);
-      color: var(--dark-secondary);
-      padding-top: 68px;
-      padding-bottom: 28px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 36px;
-      padding-bottom: 44px;
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .footer-col h4 {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #ffffff;
-      margin-bottom: 14px;
-    }
-
-    .footer-links {
-      display: grid;
-      gap: 9px;
-      font-size: 0.88rem;
-    }
-
-    .footer-links a:hover {
-      color: #ffffff;
-    }
-
-    .footer-meta {
-      padding-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      font-size: 0.8rem;
-      color: var(--dark-muted);
-    }
-
-    /* Responsive */
-    @media (max-width: 1080px) {
-      .hero-frame,
-      .org-feature-frame,
-      .split-grid,
-      .inquiry-frame,
-      .case-pane.active {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-left,
-      .org-feature-left,
-      .case-left,
-      .inquiry-left {
-        border-right: none;
-        border-bottom: 1px solid var(--line-light);
-      }
-
-      .org-feature-left,
-      .inquiry-left {
-        border-bottom-color: var(--line-dark);
-      }
-
-      .hero-matrix,
-      .process-grid,
-      .stack-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .seam-grid-3,
-      .products-3-grid,
-      .domain-table {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .sticky-col {
-        position: static;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .header-nav,
-      .header-cta {
-        display: none;
-      }
-
-      .mobile-toggle {
-        display: inline-flex;
-      }
-
-      .engagement-row,
-      .org-waves,
-      .case-tabs,
-      .org-tab-bar {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .hero-left {
-        padding: 40px 22px;
-      }
-
-      .hero-matrix,
-      .seam-grid-3,
-      .domain-table,
-      .process-grid,
-      .engagement-row,
-      .products-3-grid,
-      .stack-grid,
-      .case-tabs,
-      .org-tab-bar,
-      .org-waves,
-      .form-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .light-band,
-      .white-band,
-      .dark-band {
-        padding-block: 60px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
-
-  <!-- Architectural Sticky Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-lockup" aria-label="InnoDareDevil Home">
-        <span class="brand-square" aria-hidden="true">ID</span>
-        <span>InnoDareDevil</span>
-      </a>
-
-      <nav class="header-nav" aria-label="Primary Navigation">
-        <button class="nav-btn" type="button" data-mega="services" aria-expanded="false">
-          Services
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <button class="nav-btn" type="button" data-mega="products" aria-expanded="false">
-          Products
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <a class="nav-btn" href="#industries">Industries</a>
-        <a class="nav-btn" href="#process">How We Engineer</a>
-        <a class="nav-btn" href="#stack">Stack</a>
-        <a class="nav-btn" href="#faq">FAQ</a>
-      </nav>
-
-      <div class="header-right">
-        <a href="#inquiry" class="btn btn-indigo header-cta" style="min-height: 38px; padding: 8px 16px;">Start a Project →</a>
-        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div class="mega-backdrop" id="megaBackdrop"></div>
-
-  <!-- Services Mega Drawer -->
-  <div class="mega-drawer" id="mega-services" role="region" aria-label="Engineering Services">
-    <div class="container">
-      <div class="mega-grid">
-        <a href="#services" class="mega-cell" data-close-mega>
-          <span class="mono-index">01</span>
-          <h4>Product &amp; MVP Engineering</h4>
-          <p>Full-stack Next.js, TypeScript, Node.js &amp; Python web and mobile platforms built for scale.</p>
-        </a>
-        <a href="#services" class="mega-cell" data-close-mega>
-          <span class="mono-index">02</span>
-          <h4>Multi-Tenant SaaS Platforms</h4>
-          <p>RBAC permission boundaries, tenant onboarding, billing controls, and audit trails.</p>
-        </a>
-        <a href="#services" class="mega-cell" data-close-mega>
-          <span class="mono-index">03</span>
-          <h4>Applied AI, RAG &amp; Agents</h4>
-          <p>Citation-backed enterprise retrieval, LLM copilots, and bounded workflow automation.</p>
-        </a>
-        <a href="#services" class="mega-cell" data-close-mega>
-          <span class="mono-index">04</span>
-          <h4>Cloud, DevOps &amp; Telemetry</h4>
-          <p>Docker/Kubernetes deployments, DNS/SSL hygiene, uptime probing, and CI/CD pipelines.</p>
-        </a>
-        <a href="#services" class="mega-cell" data-close-mega>
-          <span class="mono-index">05</span>
-          <h4>Real-Time &amp; E2EE Architecture</h4>
-          <p>WebSockets, P2P WebRTC video/audio, co-editing canvases, and device-side privacy.</p>
-        </a>
-        <a href="#services" class="mega-cell" data-close-mega>
-          <span class="mono-index">06</span>
-          <h4>Dedicated Squads &amp; QA</h4>
-          <p>Senior engineering squads under NDA with Playwright/Vitest testing and 100% IP transfer.</p>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Products Mega Drawer -->
-  <div class="mega-drawer" id="mega-products" role="region" aria-label="InnoDareDevil Products">
-    <div class="container">
-      <div class="mega-products-split">
-        <div class="mega-org-panel">
-          <div>
-            <span class="org-pill">Flagship Product Highlight · indichat.info/organization</span>
-            <h3 style="font-family: var(--font-display); font-size: 1.45rem; margin-top: 14px;">IndiChat for Organization</h3>
-            <p style="margin-top: 8px; font-size: 0.9rem; color: var(--dark-secondary); line-height: 1.6;">
-              5-in-1 private workspace combining Team Channels &amp; Huddles, Browser Video Meetings &amp; Breakouts, Co-Edited Docs &amp; Kanban Boards, and Consent-First 12-Digit Remote IT Screen Help.
-            </p>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Visit Organization Suite ↗</a>
-            <a href="#indichat-org" class="btn btn-dark-outline" data-close-mega>Inspect Architecture ↓</a>
-          </div>
-        </div>
-
-        <div style="display: grid;">
-          <a href="https://www.indichat.info/" target="_blank" rel="noopener noreferrer" class="mega-cell" style="border-right: none;">
-            <span class="mono-index" style="color: var(--emerald);">LIVE // v1.0</span>
-            <h4>IndiChat Messaging &amp; Calling ↗</h4>
-            <p>Liquid Glass E2EE messaging, 24h Moments, Circles, P2P WebRTC calls &amp; ₹ Pay across 6+ platforms.</p>
-          </a>
-          <a href="https://server-heartbeat.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="mega-cell" style="border-right: none;">
-            <span class="mono-index" style="color: var(--emerald);">LIVE // SELF-HOSTED</span>
-            <h4>ServerHeartbeat ↗</h4>
-            <p>HTTP/TCP/SSL &amp; /health probes, DNS propagation &amp; zone APIs, and Dead-Man's Switch cron watchdogs.</p>
-          </a>
-          <a href="https://git-sql.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="mega-cell" style="border-right: none; border-bottom: none;">
-            <span class="mono-index" style="color: var(--emerald);">LIVE // WIRE v3.0</span>
-            <h4>GitSQL ↗</h4>
-            <p>Relational SQL databases stored inside your own GitHub repos with PostgreSQL Wire :5432/:6432 &amp; RBAC.</p>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer">
-    <div style="display: grid; gap: 14px;">
-      <a href="#services" style="padding: 10px 0; border-bottom: 1px solid var(--line-light); font-weight: 600;" data-close-mobile>01 // Engineering Services</a>
-      <a href="#industries" style="padding: 10px 0; border-bottom: 1px solid var(--line-light); font-weight: 600;" data-close-mobile>02 // Operating Domains</a>
-      <a href="#process" style="padding: 10px 0; border-bottom: 1px solid var(--line-light); font-weight: 600;" data-close-mobile>03 // Delivery &amp; Engagement</a>
-      <a href="#indichat-org" class="btn btn-emerald" data-close-mobile>04 // Highlight: IndiChat Organization ↗</a>
-      <a href="#products" style="padding: 10px 0; border-bottom: 1px solid var(--line-light); font-weight: 600;" data-close-mobile>All 4 Live Products</a>
-      <a href="#stack" style="padding: 10px 0; border-bottom: 1px solid var(--line-light); font-weight: 600;" data-close-mobile>05 // Technology Matrix</a>
-      <a href="#inquiry" class="btn btn-indigo" data-close-mobile>Start a Project →</a>
-    </div>
-  </div>
+  <header id="siteHeader"></header>
+  <div id="siteMegas"></div>
+  <script src="assets/chrome.js"></script>
 
   <main id="top">
     <!-- SECTION 00: ASYMMETRIC ARCHITECTURAL HERO -->
@@ -1496,33 +21,32 @@
       <div class="container">
         <div class="hero-frame">
           <div class="hero-left">
-            <div class="hero-tag-row">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 24px;">
               <span class="tag-chip">INNODAREDEVIL // DARE TO INNOVATE. BUILD BEYOND.</span>
-              <a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" class="tag-chip tag-chip-emerald">
-                Featured Product: IndiChat Organization ↗
+              <a href="indichat-organization.html" class="tag-chip tag-emerald">
+                Flagship Highlight: IndiChat Organization →
               </a>
             </div>
 
-            <h1>
+            <h1 class="section-h1">
               Software &amp; AI<br />
               Engineered to<br />
-              <span>Scale Beyond.</span>
+              <span style="color: var(--indigo);">Scale Beyond.</span>
             </h1>
 
-            <p class="hero-sub">
+            <p class="section-lead" style="margin-top: 22px;">
               InnoDareDevil partners with startups and enterprises to build resilient custom software, multi-tenant SaaS, AI workflows, and cloud systems—backed by the real-world engineering craft of our own live products.
             </p>
 
-            <div class="hero-actions">
-              <a href="#inquiry" class="btn btn-indigo">Scope Your Project →</a>
-              <a href="#services" class="btn btn-mono-outline">Explore Services ↓</a>
-              <a href="#indichat-org" class="btn btn-emerald">Highlight: IndiChat Org</a>
+            <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="contact.html" class="btn btn-indigo">Scope Your Project →</a>
+              <a href="services.html" class="btn btn-mono-outline">Explore All Services →</a>
+              <a href="indichat-organization.html" class="btn btn-emerald">Highlight: IndiChat Org →</a>
             </div>
           </div>
 
-          <!-- Stark Obsidian Engineering Blueprint Console -->
           <div class="hero-right">
-            <div class="console-tabs" role="tablist" aria-label="Engineering Overview">
+            <div class="console-tabs" role="tablist" aria-label="Company Overview Switcher">
               <button class="console-tab active" type="button" data-hero-tab="services" role="tab" aria-selected="true">01 // Client Services</button>
               <button class="console-tab" type="button" data-hero-tab="proof" role="tab" aria-selected="false">02 // Live Proof (4)</button>
             </div>
@@ -1533,34 +57,34 @@
                   CUSTOM PLATFORM ARCHITECTURE // FULL IP TRANSFER
                 </div>
                 <div class="arch-list">
-                  <div class="arch-row">
+                  <a href="services.html#product-engineering" class="arch-row">
                     <div>
-                      <div class="arch-row-label">Custom Web, Mobile &amp; SaaS Builds</div>
-                      <div class="arch-row-sub">Next.js 16 · TypeScript · Multi-tenant RBAC · Audit Trails</div>
+                      <div style="font-size: 0.9rem; font-weight: 600; color: #fff;">Custom Web, Mobile &amp; SaaS Builds</div>
+                      <div style="font-size: 0.78rem; color: var(--dark-secondary); margin-top: 2px;">Next.js 16 · TypeScript · Multi-tenant RBAC · Audit Trails</div>
                     </div>
-                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #818cf8;">01</span>
-                  </div>
-                  <div class="arch-row">
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--indigo-light);">01 →</span>
+                  </a>
+                  <a href="services.html#ai" class="arch-row">
                     <div>
-                      <div class="arch-row-label">Applied AI, RAG &amp; Workflow Agents</div>
-                      <div class="arch-row-sub">OpenAI · Claude · Gemini · Cited Retrieval · Guardrails</div>
+                      <div style="font-size: 0.9rem; font-weight: 600; color: #fff;">Applied AI, RAG &amp; Workflow Agents</div>
+                      <div style="font-size: 0.78rem; color: var(--dark-secondary); margin-top: 2px;">OpenAI · Claude · Gemini · Cited Retrieval · Guardrails</div>
                     </div>
-                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #818cf8;">02</span>
-                  </div>
-                  <div class="arch-row">
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--indigo-light);">02 →</span>
+                  </a>
+                  <a href="services.html#realtime" class="arch-row">
                     <div>
-                      <div class="arch-row-label">Real-Time E2EE &amp; WebRTC Systems</div>
-                      <div class="arch-row-sub">Channels · HD Calls · Co-Editing · Device-Side Lock</div>
+                      <div style="font-size: 0.9rem; font-weight: 600; color: #fff;">Real-Time E2EE &amp; WebRTC Systems</div>
+                      <div style="font-size: 0.78rem; color: var(--dark-secondary); margin-top: 2px;">Channels · HD Calls · Co-Editing · Device-Side Lock</div>
                     </div>
-                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #818cf8;">03</span>
-                  </div>
-                  <div class="arch-row">
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--indigo-light);">03 →</span>
+                  </a>
+                  <a href="services.html#cloud" class="arch-row">
                     <div>
-                      <div class="arch-row-label">Cloud, DevOps &amp; Automated QA</div>
-                      <div class="arch-row-sub">Docker · Kubernetes · Prometheus · Playwright E2E</div>
+                      <div style="font-size: 0.9rem; font-weight: 600; color: #fff;">Cloud, DevOps &amp; Automated QA</div>
+                      <div style="font-size: 0.78rem; color: var(--dark-secondary); margin-top: 2px;">Docker · Kubernetes · Prometheus · Playwright E2E</div>
                     </div>
-                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #818cf8;">04</span>
-                  </div>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--indigo-light);">04 →</span>
+                  </a>
                 </div>
               </div>
 
@@ -1569,31 +93,31 @@
                   LIVE IN-HOUSE PLATFORMS // VERIFIED DEPLOYMENTS
                 </div>
                 <div class="arch-list">
-                  <a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" class="arch-row" style="background: #0b1613;">
+                  <a href="indichat-organization.html" class="arch-row" style="background: #0b1613;">
                     <div>
-                      <div class="arch-row-label" style="color: var(--emerald-mint);">IndiChat for Organization ↗</div>
-                      <div class="arch-row-sub">Flagship 5-in-1 E2EE Team Suite (Live on Web + Roadmap)</div>
+                      <div style="font-size: 0.9rem; font-weight: 600; color: var(--emerald-mint);">IndiChat for Organization →</div>
+                      <div style="font-size: 0.78rem; color: var(--dark-secondary); margin-top: 2px;">Flagship 5-in-1 E2EE Team Suite (Live on Web + Roadmap)</div>
                     </div>
                     <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--emerald-mint);">FLAGSHIP</span>
                   </a>
-                  <a href="https://www.indichat.info/" target="_blank" rel="noopener noreferrer" class="arch-row">
+                  <a href="products.html#indichat" class="arch-row">
                     <div>
-                      <div class="arch-row-label">IndiChat ↗</div>
-                      <div class="arch-row-sub">E2EE Messaging, Moments, Circles &amp; WebRTC (v1.0)</div>
+                      <div style="font-size: 0.9rem; font-weight: 600; color: #fff;">IndiChat →</div>
+                      <div style="font-size: 0.78rem; color: var(--dark-secondary); margin-top: 2px;">E2EE Messaging, Moments, Circles &amp; WebRTC (v1.0)</div>
                     </div>
                     <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--dark-secondary);">6+ OS</span>
                   </a>
-                  <a href="https://server-heartbeat.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="arch-row">
+                  <a href="products.html#server-heartbeat" class="arch-row">
                     <div>
-                      <div class="arch-row-label">ServerHeartbeat ↗</div>
-                      <div class="arch-row-sub">Self-Hosted Monitoring, DNS Zones &amp; Cron Hub</div>
+                      <div style="font-size: 0.9rem; font-weight: 600; color: #fff;">ServerHeartbeat →</div>
+                      <div style="font-size: 0.78rem; color: var(--dark-secondary); margin-top: 2px;">Self-Hosted Monitoring, DNS Zones &amp; Cron Hub</div>
                     </div>
                     <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--dark-secondary);">PROBES</span>
                   </a>
-                  <a href="https://git-sql.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="arch-row">
+                  <a href="products.html#git-sql" class="arch-row">
                     <div>
-                      <div class="arch-row-label">GitSQL ↗</div>
-                      <div class="arch-row-sub">GitHub-Native Relational DB · PostgreSQL Wire :5432</div>
+                      <div style="font-size: 0.9rem; font-weight: 600; color: #fff;">GitSQL →</div>
+                      <div style="font-size: 0.78rem; color: var(--dark-secondary); margin-top: 2px;">GitHub-Native Relational DB · PostgreSQL Wire :5432</div>
                     </div>
                     <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--dark-secondary);">SQL/GIT</span>
                   </a>
@@ -1602,7 +126,7 @@
 
               <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.72rem; color: var(--dark-muted); padding-top: 12px; border-top: 1px solid var(--line-dark);">
                 <span>NDA-READY // 100% IP OWNERSHIP</span>
-                <a href="#products" style="color: var(--emerald-mint);">VIEW ALL 4 PRODUCTS ↓</a>
+                <a href="products.html" style="color: var(--emerald-mint);">OPEN PRODUCT CATALOG →</a>
               </div>
             </div>
           </div>
@@ -1610,20 +134,20 @@
 
         <div class="hero-matrix">
           <div class="matrix-cell">
-            <div class="matrix-k">01 // Primary Focus</div>
-            <div class="matrix-v">Custom Software &amp; AI</div>
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase;">01 // Primary Focus</div>
+            <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-top: 6px;">Custom Software &amp; AI</div>
           </div>
           <div class="matrix-cell">
-            <div class="matrix-k">02 // Flagship Highlight</div>
-            <div class="matrix-v" style="color: var(--emerald);">IndiChat Org (5-in-1)</div>
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase;">02 // Flagship Highlight</div>
+            <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-top: 6px; color: var(--emerald);">IndiChat Org (5-in-1)</div>
           </div>
           <div class="matrix-cell">
-            <div class="matrix-k">03 // Live Product Proof</div>
-            <div class="matrix-v">4 Shipped Platforms</div>
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase;">03 // Live Product Proof</div>
+            <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-top: 6px;">4 Shipped Platforms</div>
           </div>
           <div class="matrix-cell">
-            <div class="matrix-k">04 // Client Guarantee</div>
-            <div class="matrix-v">NDA &amp; Full Source IP</div>
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase;">04 // Client Guarantee</div>
+            <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-top: 6px;">NDA &amp; Full Source IP</div>
           </div>
         </div>
       </div>
@@ -1637,211 +161,162 @@
             <span class="mono-index">01 // Engineering Services</span>
             <h2 class="section-h2">Core Capabilities Built for<br />Production Workloads.</h2>
           </div>
-          <p class="section-lead">
-            From zero-to-one startup architectures to enterprise modernization, we design, engineer, and secure software that holds up under real traffic and strict compliance.
-          </p>
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px;">
+            <p class="section-lead">From zero-to-one startup launches to enterprise modernization, we architect and build software engineered to outlast hype.</p>
+            <a href="services.html" class="btn btn-mono-outline btn-sm">Deep-Dive Services &amp; Engagement Models →</a>
+          </div>
         </div>
 
         <div class="seam-grid-3">
-          <article class="seam-card">
-            <span class="seam-num">01 //</span>
-            <h3>Product &amp; MVP Engineering</h3>
-            <p>Architecture, UX engineering, and rapid iteration to take products from validated specification to reliable launch without accumulating technical debt.</p>
-            <div class="spec-tags">
-              <span class="spec-tag">Next.js</span>
-              <span class="spec-tag">TypeScript</span>
-              <span class="spec-tag">React</span>
-              <span class="spec-tag">Node.js</span>
+          <a href="services.html#product-engineering" class="seam-card">
+            <div class="seam-card-top">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4m8.5-12-5 16"/></svg>
+              </div>
+              <span class="mono-index">01 //</span>
             </div>
-          </article>
+            <h3 class="section-h3">Product &amp; MVP Engineering</h3>
+            <p>Architecture, UI systems, and rapid iteration from validated spec to resilient web and mobile launches.</p>
+            <div class="spec-tags"><span class="spec-tag">Next.js</span><span class="spec-tag">TypeScript</span><span class="spec-tag">Node.js</span></div>
+          </a>
 
-          <article class="seam-card">
-            <span class="seam-num">02 //</span>
-            <h3>Multi-Tenant SaaS Systems</h3>
-            <p>Isolated organization workspaces, granular RBAC permission matrices, onboarding gates, subscription control planes, and tamper-evident audit trails.</p>
-            <div class="spec-tags">
-              <span class="spec-tag">Multi-Tenant</span>
-              <span class="spec-tag">RBAC</span>
-              <span class="spec-tag">MongoDB</span>
-              <span class="spec-tag">PostgreSQL</span>
+          <a href="services.html#saas" class="seam-card">
+            <div class="seam-card-top">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+              </div>
+              <span class="mono-index">02 //</span>
             </div>
-          </article>
+            <h3 class="section-h3">Multi-Tenant SaaS Systems</h3>
+            <p>Isolated workspaces, granular RBAC permissions, subscription controls, and tamper-evident audit chains.</p>
+            <div class="spec-tags"><span class="spec-tag">Multi-Tenant</span><span class="spec-tag">RBAC</span><span class="spec-tag">MongoDB / SQL</span></div>
+          </a>
 
-          <article class="seam-card">
-            <span class="seam-num">03 //</span>
-            <h3>Applied AI, RAG &amp; Agents</h3>
-            <p>Document retrieval pipelines, custom LLM copilots, structured extraction, and agentic workflows backed by deterministic validation and evaluation.</p>
-            <div class="spec-tags">
-              <span class="spec-tag">RAG</span>
-              <span class="spec-tag">OpenAI / Claude</span>
-              <span class="spec-tag">Gemini</span>
-              <span class="spec-tag">LangChain</span>
+          <a href="services.html#ai" class="seam-card">
+            <div class="seam-card-top">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v2h2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-2v2a4 4 0 0 1-8 0v-2H6a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h2V6a4 4 0 0 1 4-4Z"/></svg>
+              </div>
+              <span class="mono-index">03 //</span>
             </div>
-          </article>
+            <h3 class="section-h3">Applied AI, RAG &amp; Agents</h3>
+            <p>Citation-backed enterprise search, LLM copilots, and structured agent workflows with strict guardrails.</p>
+            <div class="spec-tags"><span class="spec-tag">RAG</span><span class="spec-tag">OpenAI / Claude</span><span class="spec-tag">Gemini</span></div>
+          </a>
 
-          <article class="seam-card">
-            <span class="seam-num">04 //</span>
-            <h3>Cloud, DevOps &amp; Telemetry</h3>
-            <p>Infrastructure-as-code, Docker and Kubernetes orchestration, multi-resolver DNS automation, uptime probing, and automated incident remediation.</p>
-            <div class="spec-tags">
-              <span class="spec-tag">Docker</span>
-              <span class="spec-tag">Kubernetes</span>
-              <span class="spec-tag">Prometheus</span>
-              <span class="spec-tag">CI/CD</span>
+          <a href="services.html#cloud" class="seam-card">
+            <div class="seam-card-top">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </div>
+              <span class="mono-index">04 //</span>
             </div>
-          </article>
+            <h3 class="section-h3">Cloud, DevOps &amp; Telemetry</h3>
+            <p>Docker/Kubernetes deployments, programmable DNS automation, uptime probing, and CI/CD pipelines.</p>
+            <div class="spec-tags"><span class="spec-tag">Docker</span><span class="spec-tag">Kubernetes</span><span class="spec-tag">Prometheus</span></div>
+          </a>
 
-          <article class="seam-card">
-            <span class="seam-num">05 //</span>
-            <h3>Real-Time &amp; Privacy Engineering</h3>
-            <p>Low-latency messaging, WebSockets, peer-to-peer WebRTC voice/video, live document co-editing, and device-side encryption architectures.</p>
-            <div class="spec-tags">
-              <span class="spec-tag">WebRTC</span>
-              <span class="spec-tag">E2EE</span>
-              <span class="spec-tag">WebSockets</span>
-              <span class="spec-tag">Cross-Platform</span>
+          <a href="services.html#realtime" class="seam-card">
+            <div class="seam-card-top">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="mono-index">05 //</span>
             </div>
-          </article>
+            <h3 class="section-h3">Real-Time &amp; Privacy Engineering</h3>
+            <p>Low-latency messaging, WebRTC voice/video, collaborative workspaces, and device-side encryption.</p>
+            <div class="spec-tags"><span class="spec-tag">WebRTC</span><span class="spec-tag">E2EE</span><span class="spec-tag">WebSockets</span></div>
+          </a>
 
-          <article class="seam-card">
-            <span class="seam-num">06 //</span>
-            <h3>Dedicated Engineering &amp; QA</h3>
-            <p>Focused senior engineers integrated directly with your team, supported by Playwright E2E regression suites, security reviews, and clean documentation.</p>
-            <div class="spec-tags">
-              <span class="spec-tag">Playwright</span>
-              <span class="spec-tag">Vitest</span>
-              <span class="spec-tag">OWASP</span>
-              <span class="spec-tag">Full IP Rights</span>
+          <a href="services.html#squads" class="seam-card">
+            <div class="seam-card-top">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <span class="mono-index">06 //</span>
             </div>
-          </article>
+            <h3 class="section-h3">Dedicated Squads &amp; QA</h3>
+            <p>Senior engineering capacity embedded into your roadmap with Playwright verification and full IP ownership.</p>
+            <div class="spec-tags"><span class="spec-tag">Playwright</span><span class="spec-tag">Vitest</span><span class="spec-tag">NDA</span></div>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 02: OPERATING DOMAINS -->
-    <section class="white-band" id="industries">
-      <div class="container">
-        <div class="split-grid">
-          <div class="sticky-col">
-            <span class="mono-index">02 // Domain Expertise</span>
-            <h2 class="section-h2">Software Shaped Around Real Workflows.</h2>
-            <p class="section-lead" style="margin-top: 16px;">
-              Generic templates fail when compliance, latency, or multi-role approvals matter. We adapt system architecture to the operational realities of your industry.
-            </p>
-            <a href="#inquiry" class="btn btn-mono-outline" style="margin-top: 26px;">Discuss Your Domain →</a>
-          </div>
-
-          <div class="domain-table">
-            <div class="domain-cell"><span>01</span><strong>SaaS &amp; Developer Tools</strong></div>
-            <div class="domain-cell"><span>02</span><strong>Enterprise Messaging</strong></div>
-            <div class="domain-cell"><span>03</span><strong>AI &amp; Workflow Automation</strong></div>
-            <div class="domain-cell"><span>04</span><strong>Fintech &amp; Financial Ops</strong></div>
-            <div class="domain-cell"><span>05</span><strong>Real Estate Technology</strong></div>
-            <div class="domain-cell"><span>06</span><strong>Healthcare Systems</strong></div>
-            <div class="domain-cell"><span>07</span><strong>E-Commerce &amp; Retail</strong></div>
-            <div class="domain-cell"><span>08</span><strong>Education &amp; EdTech</strong></div>
-            <div class="domain-cell"><span>09</span><strong>Cloud &amp; Observability</strong></div>
-            <div class="domain-cell"><span>10</span><strong>Manufacturing</strong></div>
-            <div class="domain-cell"><span>11</span><strong>Legal &amp; Compliance</strong></div>
-            <div class="domain-cell"><span>12</span><strong>Venture Startups</strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 03: HOW WE ENGINEER & ENGAGEMENT MODELS (DARK CONTRAST BLOCK) -->
+    <!-- SECTION 02: OPERATING DOMAINS & DELIVERY -->
     <section class="dark-band" id="process">
       <div class="container">
         <div class="band-header">
           <div>
-            <span class="mono-index">03 // Delivery &amp; Engagement</span>
+            <span class="mono-index">02 // Delivery Rigor</span>
             <h2 class="section-h2">Structured Execution.<br />Zero Black Boxes.</h2>
           </div>
-          <p class="section-lead">
-            Every engagement runs on clear technical milestones, mutual NDA protection, verified automated checks, and direct access to the engineers writing your code.
-          </p>
+          <a href="services.html#engagement" class="btn btn-dark-outline btn-sm">Compare Engagement Models →</a>
         </div>
 
         <div class="process-grid">
           <div class="process-cell">
-            <div class="process-step">PHASE 01</div>
-            <h3>Discovery &amp; Mutual NDA</h3>
-            <p>Align on scope, compliance boundaries, data models, and target architecture before committing to code.</p>
+            <div class="mono-index">PHASE 01</div>
+            <h3 class="section-h3" style="margin-top: 12px;">Discovery &amp; Mutual NDA</h3>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--dark-secondary);">Scope boundaries, compliance targets, and architecture review before writing code.</p>
           </div>
           <div class="process-cell">
-            <div class="process-step">PHASE 02</div>
-            <h3>System &amp; Schema Design</h3>
-            <p>Define API contracts, Zod trust boundaries, database indexes, and security controls upfront.</p>
+            <div class="mono-index">PHASE 02</div>
+            <h3 class="section-h3" style="margin-top: 12px;">System &amp; Schema Design</h3>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--dark-secondary);">Typed API boundaries, database indexing, RBAC controls, and UI blueprints.</p>
           </div>
           <div class="process-cell">
-            <div class="process-step">PHASE 03</div>
-            <h3>Iterative Engineering</h3>
-            <p>Deliver working slices in tight loops with strict TypeScript, code reviews, and live staging previews.</p>
+            <div class="mono-index">PHASE 03</div>
+            <h3 class="section-h3" style="margin-top: 12px;">Iterative Engineering</h3>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--dark-secondary);">Continuous working previews with strict TypeScript, code reviews, and CI checks.</p>
           </div>
           <div class="process-cell">
-            <div class="process-step">PHASE 04</div>
-            <h3>QA, Launch &amp; Handover</h3>
-            <p>Ship with Playwright/unit verification, observability hooks, deployment runbooks, and 100% source ownership.</p>
-          </div>
-        </div>
-
-        <div class="engagement-row">
-          <div class="engagement-box">
-            <span class="mono-index">MODEL A // MILESTONE BUILD</span>
-            <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-top: 10px;">End-to-End Platform &amp; MVP Delivery</h3>
-            <p style="margin-top: 8px; font-size: 0.92rem; color: var(--dark-secondary);">Ideal for fixed-scope launches, new SaaS products, AI integrations, or legacy system rebuilds with defined deliverables.</p>
-          </div>
-          <div class="engagement-box">
-            <span class="mono-index">MODEL B // DEDICATED SQUAD</span>
-            <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-top: 10px;">Embedded Full-Stack &amp; AI Capacity</h3>
-            <p style="margin-top: 8px; font-size: 0.92rem; color: var(--dark-secondary);">Ideal for growing product teams scaling velocity with senior TypeScript, Python, cloud, and QA engineers inside your workflow.</p>
+            <div class="mono-index">PHASE 04</div>
+            <h3 class="section-h3" style="margin-top: 12px;">QA, Launch &amp; Handover</h3>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--dark-secondary);">Playwright E2E validation, telemetry setup, and 100% source repository ownership.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 04: PROOF OF CRAFT — OUR LIVE PRODUCTS (HIGHLIGHTING INDICHAT ORGANIZATION) -->
+    <!-- SECTION 03: PROOF OF CRAFT — LIVE PRODUCTS + FLAGSHIP INDICHAT ORG HIGHLIGHT -->
     <section class="white-band" id="products">
       <div class="container">
         <div class="band-header">
           <div>
-            <span class="mono-index" style="color: var(--emerald);">04 // Proof of Craft — Live In-House Products</span>
-            <h2 class="section-h2">Built &amp; Operated by InnoDareDevil.</h2>
+            <span class="mono-index" style="color: var(--emerald);">03 // Proof of Craft — Live Products</span>
+            <h2 class="section-h2">We Ship &amp; Operate Our Own Platforms.</h2>
           </div>
-          <p class="section-lead">
-            Our client work draws directly from engineering and operating our own production platforms—headlined by <strong>IndiChat for Organization</strong> alongside <strong>IndiChat</strong>, <strong>ServerHeartbeat</strong>, and <strong>GitSQL</strong>.
-          </p>
+          <a href="products.html" class="btn btn-mono-outline btn-sm">View Full Product Catalog →</a>
         </div>
 
         <!-- HIGHLIGHTED FLAGSHIP: IndiChat for Organization -->
         <div class="org-feature-frame" id="indichat-org">
           <div class="org-feature-left">
-            <span class="org-pill">Flagship Highlight // indichat.info/organization</span>
-            <h3 style="font-family: var(--font-display); font-size: clamp(1.65rem, 2.8vw, 2.25rem); font-weight: 700; line-height: 1.15; margin-top: 16px;">
+            <span class="tag-chip tag-dark-emerald">Flagship Highlight // indichat.info/organization</span>
+            <h3 style="font-family: var(--font-display); font-size: clamp(1.65rem, 2.8vw, 2.2rem); font-weight: 700; line-height: 1.15; margin-top: 16px;">
               IndiChat for Organization:<br />
               <span style="color: var(--emerald-mint);">5 Tools Unified in One Private App.</span>
             </h3>
             <p style="margin-top: 14px; font-size: 0.95rem; color: var(--dark-secondary); line-height: 1.68;">
-              Replaces separate chat, drop-in audio, video conferencing, shared docs/task boards, and third-party IT screen support inside one company-private E2EE hub—while isolating work workspaces from personal chats.
+              Replaces separate chat, audio huddles, video meetings, shared docs/task boards, and remote IT screen help inside one company-private E2EE workspace—keeping work separated from personal chats.
             </p>
 
             <ul class="org-5-list">
-              <li class="org-5-item"><code>01</code><span><strong>Team Channels &amp; 1-Click Huddles:</strong> Department rooms with threads, pinned notes &amp; instant voice drop-ins.</span></li>
-              <li class="org-5-item"><code>02</code><span><strong>Browser Video Meetings &amp; Breakouts:</strong> Host waiting rooms, automatic live captions &amp; breakout groups.</span></li>
-              <li class="org-5-item"><code>03</code><span><strong>Live Docs, Kanban Boards &amp; Calendars:</strong> Real-time document co-editing and status tracking beside chat.</span></li>
-              <li class="org-5-item"><code>04</code><span><strong>Consent-First 12-Digit Screen Help:</strong> Temporary code + explicit Approve prompt, zero silent background access.</span></li>
-              <li class="org-5-item" style="border-bottom: none;"><code>05</code><span><strong>Company Sign-In &amp; Remote Logout:</strong> Strict work/personal split, zero ads, and 1-click lost-device sign-out.</span></li>
+              <li class="org-5-item"><code>01</code><span><strong>Channels &amp; 1-Click Huddles:</strong> Organized rooms, threads &amp; instant drop-in audio.</span></li>
+              <li class="org-5-item"><code>02</code><span><strong>Browser Video &amp; Breakouts:</strong> Host waiting rooms, live captions &amp; breakout groups.</span></li>
+              <li class="org-5-item"><code>03</code><span><strong>Live Docs, Boards &amp; Calendars:</strong> Real-time co-editing and Kanban workflows beside chat.</span></li>
+              <li class="org-5-item" style="border-bottom: none;"><code>04</code><span><strong>12-Digit Consent-First Screen Help:</strong> Temporary session codes with explicit employee approval.</span></li>
             </ul>
 
             <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
-              <a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Explore IndiChat Organization ↗</a>
-              <a href="https://www.indichat.info/demo" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline">Try Interactive Demo ↗</a>
+              <a href="indichat-organization.html" class="btn btn-emerald">Full Organization Spotlight →</a>
+              <a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline">Visit Live Site ↗</a>
             </div>
           </div>
 
-          <!-- Interactive Console -->
           <div class="org-feature-right">
-            <div class="org-tab-bar" role="tablist" aria-label="IndiChat Organization Modules">
+            <div class="org-tab-bar" role="tablist" aria-label="IndiChat Organization Interactive Preview">
               <button class="org-tab-btn active" type="button" data-org-tab="channels" role="tab" aria-selected="true">Channels</button>
               <button class="org-tab-btn" type="button" data-org-tab="meetings" role="tab" aria-selected="false">Meetings</button>
               <button class="org-tab-btn" type="button" data-org-tab="docs" role="tab" aria-selected="false">Docs/Boards</button>
@@ -1853,21 +328,19 @@
                 <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--emerald-mint);">WORKSPACE // #product-launch</div>
                 <div style="margin-top: 16px; display: grid; gap: 10px;">
                   <div style="padding: 12px; border: 1px solid var(--line-dark); background: #0d1211;">
-                    <div style="font-size: 0.85rem;"><strong>Design Lead:</strong> Release notes pinned. Huddle active in channel (4 members).</div>
+                    <div style="font-size: 0.85rem;"><strong>Design Lead:</strong> Release notes pinned. Huddle active in channel (4 speaking).</div>
                   </div>
                   <div style="padding: 12px; border: 1px solid var(--line-dark); background: #0d1211;">
-                    <div style="font-size: 0.85rem;"><strong>Security Ops:</strong> Company-private lock active. Work workspace isolated from personal contacts.</div>
+                    <div style="font-size: 0.85rem;"><strong>Company Safety:</strong> Strict personal/work split active. Zero ads or cross-workspace leakage.</div>
                   </div>
                 </div>
               </div>
 
               <div class="org-pane" id="org-pane-meetings">
-                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--emerald-mint);">MEETINGS HUB // WAITING ROOM + BREAKOUTS</div>
-                <div style="margin-top: 16px; display: grid; gap: 10px;">
-                  <div style="padding: 14px; border: 1px solid rgba(52,211,153,0.3); background: #0c1714;">
-                    <div style="font-weight: 700; font-size: 0.9rem;">Browser-Joinable Video Call + 2 Breakout Rooms</div>
-                    <div style="font-size: 0.8rem; color: var(--dark-secondary); margin-top: 4px;">External guests join via link with zero installs; host admits from Waiting Room with live captions active.</div>
-                  </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--emerald-mint);">MEETINGS HUB // WAITING ROOM + CAPTIONS</div>
+                <div style="margin-top: 16px; padding: 14px; border: 1px solid rgba(52,211,153,0.3); background: #0c1714;">
+                  <div style="font-weight: 700; font-size: 0.9rem;">Browser-Joinable Video Call + 2 Breakout Rooms</div>
+                  <div style="font-size: 0.8rem; color: var(--dark-secondary); margin-top: 6px;">External guests join via link with zero client downloads; host admits from Waiting Room with live captions.</div>
                 </div>
               </div>
 
@@ -1891,516 +364,104 @@
               <div class="org-waves" style="margin-top: 22px;">
                 <div class="org-wave"><strong style="color: var(--emerald-mint); display: block;">Available Today</strong>Live on Web</div>
                 <div class="org-wave"><strong style="color: #38bdf8; display: block;">In Active Dev</strong>Desktop &amp; Mobile Apps</div>
-                <div class="org-wave"><strong style="color: #818cf8; display: block;">Upcoming Roadmap</strong>Recaps &amp; Partner Rooms</div>
+                <div class="org-wave"><strong style="color: var(--indigo-light); display: block;">Upcoming Roadmap</strong>Recaps &amp; Partner Rooms</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 3-Column Live Sibling Products Grid -->
-        <div class="products-3-grid">
-          <article class="prod-cell">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="prod-badge">v1.0 RELEASED // FREE PERSONAL</span>
-              <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);">E2EE</span>
-            </div>
-            <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;">IndiChat</h3>
-            <p style="font-size: 0.9rem; color: var(--ink-secondary);">Private Liquid Glass messaging, calling &amp; social Circles across Windows, macOS, Linux, Android, iOS &amp; Web.</p>
-            <ul class="prod-specs">
-              <li><span>→</span>Sent / Delivered / Read ticks + offline reconciliation</li>
-              <li><span>→</span>P2P WebRTC HD calls with smart audio routing</li>
-              <li><span>→</span>24h Moments, Circles, IndiChat ₹ Pay &amp; 60-digit checks</li>
-            </ul>
-            <a href="https://www.indichat.info/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline" style="margin-top: auto;">Visit indichat.info ↗</a>
-          </article>
-
-          <article class="prod-cell">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="prod-badge">LIVE // SELF-HOSTED HUB</span>
-              <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);">DEVOPS</span>
-            </div>
-            <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;">ServerHeartbeat</h3>
-            <p style="font-size: 0.9rem; color: var(--ink-secondary);">Full-stack monitoring, multi-resolver DNS propagation/zone editing, and Dead-Man's Switch cron watchdogs you own.</p>
-            <ul class="prod-specs">
-              <li><span>→</span>HTTP(S), TCP, SSL &amp; nested JSON /health probes</li>
-              <li><span>→</span>Cloudflare, DigitalOcean &amp; Porkbun DNS APIs + WHOIS</li>
-              <li><span>→</span>HMAC auto-remediation, heartbeat.yaml, iOS &amp; APK OTA</li>
-            </ul>
-            <a href="https://server-heartbeat.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline" style="margin-top: auto;">Visit server-heartbeat ↗</a>
-          </article>
-
-          <article class="prod-cell">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="prod-badge">LIVE // WIRE v3.0</span>
-              <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);">DATA</span>
-            </div>
-            <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;">GitSQL</h3>
-            <p style="font-size: 0.9rem; color: var(--ink-secondary);">Enterprise relational databases stored inside your GitHub repos with PostgreSQL Wire :5432/:6432 &amp; branch PR diffs.</p>
-            <ul class="prod-specs">
-              <li><span>→</span>Full SQL (JOIN/CTE/MERGE) with 0 external AI keys</li>
-              <li><span>→</span>8-tier RBAC, SHA-256 audit chain &amp; Node/Python/Go SDKs</li>
-              <li><span>→</span>Managed, Self-Hosted Docker/K8s &amp; Air-Gapped ($0–$499/mo)</li>
-            </ul>
-            <a href="https://git-sql.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline" style="margin-top: auto;">Visit git-sql ↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 05: INTERACTIVE TECHNOLOGY MATRIX -->
-    <section class="light-band" id="stack">
-      <div class="container">
-        <div class="band-header">
-          <div>
-            <span class="mono-index">05 // Technology Stack</span>
-            <h2 class="section-h2">Tools Selected for Reliability.</h2>
-          </div>
-          <p class="section-lead">Filter our production engineering stack across application layers, AI orchestration, databases, and verification tooling.</p>
-        </div>
-
-        <div class="filter-rail" role="tablist" aria-label="Filter Technology Stack">
-          <button class="filter-btn active" type="button" data-stack="all">All Layers</button>
-          <button class="filter-btn" type="button" data-stack="frontend">Frontend &amp; Desktop</button>
-          <button class="filter-btn" type="button" data-stack="backend">Backend &amp; Real-Time</button>
-          <button class="filter-btn" type="button" data-stack="ai">AI &amp; Agents</button>
-          <button class="filter-btn" type="button" data-stack="data">Databases</button>
-          <button class="filter-btn" type="button" data-stack="infra">Infra &amp; QA</button>
-        </div>
-
-        <div class="stack-grid" id="stackGrid">
-          <div class="stack-cell" data-cat="frontend"><div class="stack-cat">Frontend</div><div class="stack-name">Next.js App Router</div><div class="stack-use">SSR, server actions &amp; route handlers</div></div>
-          <div class="stack-cell" data-cat="frontend"><div class="stack-cat">Frontend</div><div class="stack-name">React &amp; TypeScript</div><div class="stack-use">Strict type-safe component systems</div></div>
-          <div class="stack-cell" data-cat="frontend"><div class="stack-cat">Frontend</div><div class="stack-name">Angular &amp; Vue.js</div><div class="stack-use">Enterprise SPAs &amp; internal portals</div></div>
-          <div class="stack-cell" data-cat="frontend"><div class="stack-cat">Desktop/Mobile</div><div class="stack-name">React Native &amp; Electron</div><div class="stack-use">Cross-platform mobile &amp; desktop apps</div></div>
-          <div class="stack-cell" data-cat="backend"><div class="stack-cat">Backend</div><div class="stack-name">Node.js &amp; Python</div><div class="stack-use">High-throughput APIs &amp; AI services</div></div>
-          <div class="stack-cell" data-cat="backend"><div class="stack-cat">Backend</div><div class="stack-name">Go &amp; WebRTC</div><div class="stack-use">Low-latency real-time &amp; P2P media</div></div>
-          <div class="stack-cell" data-cat="backend"><div class="stack-cat">Backend</div><div class="stack-name">Zod &amp; OpenAPI 3.1</div><div class="stack-use">Strict runtime schema validation</div></div>
-          <div class="stack-cell" data-cat="backend"><div class="stack-cat">Backend</div><div class="stack-name">PostgreSQL Wire v3.0</div><div class="stack-use">Direct :5432 &amp; pooled :6432 engines</div></div>
-          <div class="stack-cell" data-cat="ai"><div class="stack-cat">AI &amp; Agents</div><div class="stack-name">OpenAI / Claude / Gemini</div><div class="stack-use">Copilots, reasoning &amp; structured tools</div></div>
-          <div class="stack-cell" data-cat="ai"><div class="stack-cat">AI &amp; Agents</div><div class="stack-name">RAG &amp; Vector Search</div><div class="stack-use">Cited private knowledge retrieval</div></div>
-          <div class="stack-cell" data-cat="data"><div class="stack-cat">Databases</div><div class="stack-name">MongoDB &amp; Mongoose</div><div class="stack-use">Indexed CMS &amp; document persistence</div></div>
-          <div class="stack-cell" data-cat="data"><div class="stack-cat">Databases</div><div class="stack-name">PostgreSQL &amp; Redis</div><div class="stack-use">Relational ledgers, queues &amp; caching</div></div>
-          <div class="stack-cell" data-cat="data"><div class="stack-cat">Databases</div><div class="stack-name">GitSQL</div><div class="stack-use">GitHub-native branched relational DB</div></div>
-          <div class="stack-cell" data-cat="infra"><div class="stack-cat">Infra &amp; QA</div><div class="stack-name">Docker &amp; Kubernetes</div><div class="stack-use">Reproducible &amp; air-gapped deployments</div></div>
-          <div class="stack-cell" data-cat="infra"><div class="stack-cat">Infra &amp; QA</div><div class="stack-name">Playwright &amp; Vitest</div><div class="stack-use">Automated E2E &amp; unit verification</div></div>
-          <div class="stack-cell" data-cat="infra"><div class="stack-cat">Infra &amp; QA</div><div class="stack-name">Prometheus &amp; Cloudflare</div><div class="stack-use">Observability &amp; programmable DNS</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 06: ARCHITECTURE CASE STUDIES -->
-    <section class="white-band" id="work">
-      <div class="container">
-        <div class="band-header">
-          <div>
-            <span class="mono-index">06 // Architecture Showcase</span>
-            <h2 class="section-h2">System Design in Practice.</h2>
-          </div>
-          <p class="section-lead">Inspect how our systems solve concurrency, privacy, observability, and data versioning—plus a labeled sample client blueprint.</p>
-        </div>
-
-        <div class="case-frame">
-          <div class="case-tabs" role="tablist" aria-label="Architecture Blueprints">
-            <button class="case-tab active" type="button" data-case="org">01 // IndiChat Org</button>
-            <button class="case-tab" type="button" data-case="hb">02 // ServerHeartbeat</button>
-            <button class="case-tab" type="button" data-case="sql">03 // GitSQL</button>
-            <button class="case-tab" type="button" data-case="sample">04 // Sample AI SaaS</button>
-          </div>
-
-          <div class="case-pane active" data-case-panel="org">
-            <div class="case-left">
-              <span class="prod-badge" style="border-color: rgba(5,150,105,0.4); color: var(--emerald); background: var(--emerald-soft);">LIVE PRODUCT // FLAGSHIP</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.55rem; margin-top: 14px;">Unifying 5 Organization Tools Under One E2EE Roof</h3>
-              <p style="margin-top: 12px; color: var(--ink-secondary); line-height: 1.7;">
-                Teams often juggle five disconnected vendors for channels, huddles, video meetings, docs/tasks, and remote IT help. IndiChat for Organization unifies all five inside a company-private workspace with strict separation from personal chats.
-              </p>
-              <a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="margin-top: 22px;">Open IndiChat Organization ↗</a>
-            </div>
-            <div class="case-right">
-              <div class="mono-index" style="color: var(--emerald-mint);">KEY ARCHITECTURAL DECISIONS</div>
-              <ul class="prod-specs" style="color: var(--dark-secondary); margin-top: 16px;">
-                <li><span style="color: var(--emerald-mint);">→</span>Browser-joinable guest meetings via host-admitted waiting rooms</li>
-                <li><span style="color: var(--emerald-mint);">→</span>12-digit ephemeral IT codes requiring explicit Approve click</li>
-                <li><span style="color: var(--emerald-mint);">→</span>Honest staged rollout: Web Live now, Native Desktop/Mobile in active dev</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="case-pane" data-case-panel="hb">
-            <div class="case-left">
-              <span class="prod-badge">LIVE PRODUCT // OBSERVABILITY</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.55rem; margin-top: 14px;">Self-Hosted Uptime, DNS Zones &amp; Cron Watchdogs</h3>
-              <p style="margin-top: 12px; color: var(--ink-secondary); line-height: 1.7;">
-                Unifies HTTP(S)/TCP/SSL phase timing, `/health` dependency JSON parsing, multi-resolver DNS drift checks, zone editing via Cloudflare/DO/Porkbun, `/hb/&lt;token&gt;` cron watchdogs, and signed HMAC auto-remediation behind one audit ledger.
-              </p>
-              <a href="https://server-heartbeat.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline" style="margin-top: 22px;">Open ServerHeartbeat ↗</a>
-            </div>
-            <div class="case-right">
-              <div class="mono-index">KEY ARCHITECTURAL DECISIONS</div>
-              <ul class="prod-specs" style="color: var(--dark-secondary); margin-top: 16px;">
-                <li><span style="color: #818cf8;">→</span>Consecutive-failure flap suppression &amp; maintenance silencing</li>
-                <li><span style="color: #818cf8;">→</span>Declarative heartbeat.yaml sync &amp; Prometheus /metrics scraping</li>
-                <li><span style="color: #818cf8;">→</span>Self-hosted APK / IPA mobile OTA bundle distribution</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="case-pane" data-case-panel="sql">
-            <div class="case-left">
-              <span class="prod-badge">LIVE PRODUCT // DATA INFRA</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.55rem; margin-top: 14px;">PostgreSQL-Compatible Databases Backed by GitHub</h3>
-              <p style="margin-top: 12px; color: var(--ink-secondary); line-height: 1.7;">
-                Stores schemas, partitioned JSON table pages, and B-tree indexes inside repositories customers own—exposing Wire Protocol v3.0 (`:5432/:6432`) for `psql`, Prisma, and Drizzle with branch PR schema diffs and zero external AI dependencies.
-              </p>
-              <a href="https://git-sql.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline" style="margin-top: 22px;">Open GitSQL ↗</a>
-            </div>
-            <div class="case-right">
-              <div class="mono-index">KEY ARCHITECTURAL DECISIONS</div>
-              <ul class="prod-specs" style="color: var(--dark-secondary); margin-top: 16px;">
-                <li><span style="color: #818cf8;">→</span>8-tier RBAC + SHA-256 tamper-evident audit chain</li>
-                <li><span style="color: #818cf8;">→</span>Three-way schema PR conflict detection before merge</li>
-                <li><span style="color: #818cf8;">→</span>Air-gapped on-premise deploy option with local scrypt/MFA</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="case-pane" data-case-panel="sample">
-            <div class="case-left">
-              <span class="prod-badge" style="border-color: #f59e0b; color: #b45309; background: #fffbeb;">SAMPLE BLUEPRINT</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.55rem; margin-top: 14px;">Multi-Tenant B2B AI &amp; SaaS Reference Architecture</h3>
-              <p style="margin-top: 12px; color: var(--ink-secondary); line-height: 1.7;">
-                <em>Labeled sample architecture:</em> illustrates how we combine Next.js App Router, MongoDB/Mongoose, server-enforced RBAC, citation-backed RAG pipelines, and Playwright end-to-end verification for custom client SaaS engagements.
-              </p>
-              <a href="#inquiry" class="btn btn-indigo" style="margin-top: 22px;">Scope a Custom Build →</a>
-            </div>
-            <div class="case-right">
-              <div class="mono-index">SAMPLE REFERENCE STACK</div>
-              <ul class="prod-specs" style="color: var(--dark-secondary); margin-top: 16px;">
-                <li><span style="color: #fbbf24;">→</span>Zod request validation + persistent rate limiting</li>
-                <li><span style="color: #fbbf24;">→</span>HTTP-only Strict cookies + origin CSRF enforcement</li>
-                <li><span style="color: #fbbf24;">→</span>Approved client case studies publish dynamically via CMS</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 07: PROJECT INQUIRY (DARK) -->
-    <section class="dark-band" id="inquiry">
-      <div class="container">
-        <div class="inquiry-frame">
-          <div class="inquiry-left">
-            <span class="mono-index">07 // Start a Conversation</span>
-            <h2 class="section-h2">Tell Us What You Want to Engineer Next.</h2>
-            <p class="section-lead" style="margin-top: 16px;">
-              Share your custom software, AI, or SaaS roadmap—or ask about deploying <strong>IndiChat for Organization</strong>, <strong>ServerHeartbeat</strong>, or <strong>GitSQL</strong>.
-            </p>
-            <div style="margin-top: 30px; display: grid; gap: 12px; font-size: 0.88rem; color: var(--dark-secondary);">
-              <div style="padding: 12px 14px; border: 1px solid var(--line-dark);">✓ Mutual NDA available before technical discovery</div>
-              <div style="padding: 12px 14px; border: 1px solid var(--line-dark);">✓ 100% client ownership of code, schemas &amp; cloud assets</div>
-              <div style="padding: 12px 14px; border: 1px solid var(--line-dark);">✓ Backed in production by MongoDB persistence (`POST /api/inquiries/project`)</div>
-            </div>
-          </div>
-
-          <div class="inquiry-right">
-            <h3 style="font-family: var(--font-display); font-size: 1.35rem;">Project Scoping Form</h3>
-            <form id="inquiryForm" novalidate>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="inq-name">Full Name *</label>
-                  <input id="inq-name" name="fullName" type="text" autocomplete="name" required minlength="2" placeholder="Your name" />
-                </div>
-                <div class="field">
-                  <label for="inq-email">Work Email *</label>
-                  <input id="inq-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" />
-                </div>
-                <div class="field">
-                  <label for="inq-company">Company (Optional)</label>
-                  <input id="inq-company" name="company" type="text" autocomplete="organization" placeholder="Company or startup" />
-                </div>
-                <div class="field">
-                  <label for="inq-phone">Phone (Optional)</label>
-                  <input id="inq-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 / +91 ..." />
-                </div>
-                <div class="field">
-                  <label for="inq-type">Scope / Product Interest *</label>
-                  <select id="inq-type" name="projectType" required>
-                    <option value="">Select focus...</option>
-                    <option value="Custom Software / SaaS">Custom Software / SaaS</option>
-                    <option value="Applied AI & RAG">Applied AI &amp; RAG Systems</option>
-                    <option value="Dedicated Engineering Squad">Dedicated Engineering Squad</option>
-                    <option value="IndiChat for Organization">IndiChat for Organization</option>
-                    <option value="Cloud, DevOps & Observability">Cloud, DevOps &amp; Observability</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="inq-timeline">Timeline (Optional)</label>
-                  <input id="inq-timeline" name="timeline" type="text" placeholder="e.g. Immediate / Q1 2027" />
-                </div>
-                <div class="field field-full">
-                  <label for="inq-msg">Project Details *</label>
-                  <textarea id="inq-msg" name="message" rows="4" required minlength="20" placeholder="Describe goals, stack, or constraints (min 20 characters)..."></textarea>
-                </div>
+        <!-- 3-Column Live Sibling Products -->
+        <div class="seam-grid-3" style="margin-top: 24px;">
+          <article class="seam-card">
+            <div class="seam-card-top">
+              <div class="icon-box icon-box-emerald">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </div>
+              <span class="tag-chip tag-emerald">v1.0 LIVE</span>
+            </div>
+            <h3 class="section-h3">IndiChat</h3>
+            <p>Liquid Glass E2EE messaging, Sent/Delivered/Read live receipts, P2P WebRTC HD calls, 24h Moments, Circles &amp; IndiChat ₹ Pay across 6+ OS.</p>
+            <div style="margin-top: auto; padding-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="products.html#indichat" class="btn btn-mono-outline btn-sm">Details →</a>
+              <a href="https://www.indichat.info/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">indichat.info ↗</a>
+            </div>
+          </article>
 
-              <label class="form-check">
-                <input type="checkbox" name="nda" />
-                <span>Request mutual NDA before sharing detailed specs</span>
-              </label>
-              <label class="form-check">
-                <input type="checkbox" name="consent" required />
-                <span>I agree that InnoDareDevil may use these details to respond to my inquiry.</span>
-              </label>
+          <article class="seam-card">
+            <div class="seam-card-top">
+              <div class="icon-box icon-box-emerald">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <span class="tag-chip tag-emerald">SELF-HOSTED</span>
+            </div>
+            <h3 class="section-h3">ServerHeartbeat</h3>
+            <p>HTTP/TCP/SSL &amp; /health probes, multi-resolver DNS propagation &amp; zone editing, Dead-Man's Switch cron watchdogs, Docker metrics &amp; OTA apps.</p>
+            <div style="margin-top: auto; padding-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="products.html#server-heartbeat" class="btn btn-mono-outline btn-sm">Details →</a>
+              <a href="https://server-heartbeat.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">Live Site ↗</a>
+            </div>
+          </article>
 
-              <button type="submit" class="btn btn-indigo" style="width: 100%; margin-top: 20px;">Send Project Inquiry →</button>
-              <div id="inquiryStatus" class="form-status" role="status" aria-live="polite"></div>
-            </form>
+          <article class="seam-card">
+            <div class="seam-card-top">
+              <div class="icon-box icon-box-emerald">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+              </div>
+              <span class="tag-chip tag-emerald">WIRE v3.0</span>
+            </div>
+            <h3 class="section-h3">GitSQL</h3>
+            <p>Relational SQL databases stored inside your own GitHub repositories with PostgreSQL Wire :5432/:6432, PR schema diffs, 8-tier RBAC &amp; SDKs.</p>
+            <div style="margin-top: auto; padding-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="products.html#git-sql" class="btn btn-mono-outline btn-sm">Details →</a>
+              <a href="https://git-sql.innodaredevil.com/" target="_blank" rel="noopener noreferrer" class="btn btn-mono-outline btn-sm">Live Site ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: SELECTED WORK & INSIGHTS TEASER -->
+    <section class="light-band">
+      <div class="container">
+        <div class="seam-grid-2">
+          <div class="seam-card">
+            <span class="mono-index">04 // Architecture Case Studies</span>
+            <h3 class="section-h3">Inspect Real Systems &amp; Sample Blueprints</h3>
+            <p>Review architectural breakdowns of IndiChat Organization, ServerHeartbeat, GitSQL, and labeled client SaaS reference builds.</p>
+            <div style="margin-top: auto; padding-top: 12px;">
+              <a href="work.html" class="btn btn-mono-outline btn-sm">Browse Work &amp; Stack →</a>
+            </div>
+          </div>
+          <div class="seam-card">
+            <span class="mono-index">05 // Engineering Insights</span>
+            <h3 class="section-h3">Technical Notes from Our Build Team</h3>
+            <p>Deep dives into 5-in-1 E2EE collaboration, Git-backed SQL execution, self-hosted telemetry, and Next.js + MongoDB security.</p>
+            <div style="margin-top: auto; padding-top: 12px;">
+              <a href="insights.html" class="btn btn-mono-outline btn-sm">Read Engineering Insights →</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 08: FAQ -->
-    <section class="white-band" id="faq">
-      <div class="container">
-        <div class="split-grid">
-          <div class="sticky-col">
-            <span class="mono-index">08 // FAQ</span>
-            <h2 class="section-h2">Common Questions.</h2>
-            <p class="section-lead" style="margin-top: 14px;">Answers on our custom engineering model, IP rights, and live product suite.</p>
-          </div>
-
-          <div class="faq-list">
-            <div class="faq-item open">
-              <button class="faq-trigger" type="button" aria-expanded="true">
-                <span>What services does InnoDareDevil prioritize?</span>
-                <span class="faq-plus">+</span>
-              </button>
-              <div class="faq-body">We focus on custom web and mobile product engineering, multi-tenant SaaS platforms, applied AI/RAG systems, cloud/DevOps telemetry, and dedicated full-stack squads—grounded in the lessons of operating our own live platforms.</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="false">
-                <span>Who owns source code, schemas, and IP in client engagements?</span>
-                <span class="faq-plus">+</span>
-              </button>
-              <div class="faq-body">Clients own 100% of custom source code, repositories, designs, database schemas, and cloud configurations, protected by mutual NDA from initial scoping.</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="false">
-                <span>Why is IndiChat for Organization highlighted among your products?</span>
-                <span class="faq-plus">+</span>
-              </button>
-              <div class="faq-body">IndiChat for Organization consolidates five essential company tools—channels/huddles, browser video meetings with breakouts, live docs/Kanban boards, 12-digit consent-first remote IT help, and company-private isolation—inside one ad-free E2EE app.</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="false">
-                <span>What is the current rollout status of IndiChat for Organization?</span>
-                <span class="faq-plus">+</span>
-              </button>
-              <div class="faq-body">Core channels, huddles, browser video meetings with waiting rooms &amp; captions, shared docs/boards, and 12-digit remote help are live on Web today. Native desktop/mobile organization apps and file vaults are in active development, with meeting recaps and no-code approvals on the upcoming roadmap.</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="false">
-                <span>What do ServerHeartbeat and GitSQL solve?</span>
-                <span class="faq-plus">+</span>
-              </button>
-              <div class="faq-body">ServerHeartbeat provides self-hosted HTTP/TCP/SSL probes, DNS zone APIs, cron dead-man switches, and HMAC auto-remediation. GitSQL stores PostgreSQL Wire v3.0 relational databases inside your own GitHub repositories with PR schema diffs and 8-tier RBAC.</div>
-            </div>
-          </div>
+    <!-- SECTION 05: CONVERSION CTA -->
+    <section class="dark-band">
+      <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px;">
+        <div>
+          <span class="mono-index">06 // Start a Conversation</span>
+          <h2 class="section-h2">Ready to Engineer What’s Next?</h2>
+          <p class="section-lead" style="margin-top: 12px;">Scope a custom product build, AI integration, or IndiChat for Organization deployment with our engineering team.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="contact.html" class="btn btn-indigo">Open Project Scoping Form →</a>
+          <a href="about.html" class="btn btn-dark-outline">About InnoDareDevil →</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#top" class="brand-lockup" style="color: #fff;">
-            <span class="brand-square" aria-hidden="true" style="background: #18181b; border: 1px solid rgba(255,255,255,0.2);">ID</span>
-            <span>InnoDareDevil</span>
-          </a>
-          <p style="margin-top: 14px; font-size: 0.9rem; max-width: 320px; line-height: 1.65;">
-            Dare to Innovate. Build Beyond. Custom software &amp; AI engineering proven by live production platforms.
-          </p>
-          <p style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--dark-muted);">
-            Official contact email, office details &amp; legal routes render from Admin Site Settings once confirmed.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Services</h4>
-          <ul class="footer-links">
-            <li><a href="#services">Product &amp; MVP Engineering</a></li>
-            <li><a href="#services">Multi-Tenant SaaS</a></li>
-            <li><a href="#services">Applied AI &amp; RAG</a></li>
-            <li><a href="#services">Cloud &amp; Telemetry</a></li>
-            <li><a href="#services">Dedicated Squads &amp; QA</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Live Products</h4>
-          <ul class="footer-links">
-            <li><a href="https://www.indichat.info/organization" target="_blank" rel="noopener noreferrer" style="color: var(--emerald-mint); font-weight: 600;">IndiChat Organization ↗</a></li>
-            <li><a href="https://www.indichat.info/" target="_blank" rel="noopener noreferrer">IndiChat Messaging ↗</a></li>
-            <li><a href="https://server-heartbeat.innodaredevil.com/" target="_blank" rel="noopener noreferrer">ServerHeartbeat ↗</a></li>
-            <li><a href="https://git-sql.innodaredevil.com/" target="_blank" rel="noopener noreferrer">GitSQL ↗</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul class="footer-links">
-            <li><a href="#industries">Operating Domains</a></li>
-            <li><a href="#process">How We Engineer</a></li>
-            <li><a href="#stack">Technology Stack</a></li>
-            <li><a href="#work">Architecture Showcase</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#inquiry">Start a Project</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-meta">
-        <span>© 2026 InnoDareDevil · Dare to Innovate. Build Beyond.</span>
-        <span>UI Blueprint Preview (<code>preview/index.html</code>) · <a href="#top" style="color: #fff;">Back to top ↑</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      // 1. Mega Menus
-      const triggers = document.querySelectorAll("[data-mega]");
-      const drawers = document.querySelectorAll(".mega-drawer");
-      const backdrop = document.getElementById("megaBackdrop");
-
-      function closeMegas() {
-        triggers.forEach((b) => b.setAttribute("aria-expanded", "false"));
-        drawers.forEach((d) => d.classList.remove("open"));
-        backdrop.classList.remove("open");
-      }
-
-      triggers.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = document.getElementById("mega-" + btn.dataset.mega);
-          const isOpen = target.classList.contains("open");
-          closeMegas();
-          if (!isOpen) {
-            btn.setAttribute("aria-expanded", "true");
-            target.classList.add("open");
-            backdrop.classList.add("open");
-          }
-        });
-      });
-
-      backdrop.addEventListener("click", closeMegas);
-      document.querySelectorAll("[data-close-mega]").forEach((el) => el.addEventListener("click", closeMegas));
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeMegas();
-      });
-
-      // 2. Mobile Menu
-      const mobileToggle = document.getElementById("mobileToggle");
-      const mobileDrawer = document.getElementById("mobileDrawer");
-      mobileToggle.addEventListener("click", () => {
-        const open = mobileDrawer.classList.toggle("open");
-        mobileToggle.setAttribute("aria-expanded", String(open));
-      });
-      document.querySelectorAll("[data-close-mobile]").forEach((el) => {
-        el.addEventListener("click", () => {
-          mobileDrawer.classList.remove("open");
-          mobileToggle.setAttribute("aria-expanded", "false");
-        });
-      });
-
-      // 3. Hero Blueprint Console Switcher
-      document.querySelectorAll("[data-hero-tab]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.heroTab;
-          document.querySelectorAll("[data-hero-tab]").forEach((b) => {
-            b.classList.remove("active");
-            b.setAttribute("aria-selected", "false");
-          });
-          document.querySelectorAll(".console-pane").forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          document.getElementById("hero-pane-" + key).classList.add("active");
-        });
-      });
-
-      // 4. IndiChat Org Tabs
-      document.querySelectorAll("[data-org-tab]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.orgTab;
-          document.querySelectorAll("[data-org-tab]").forEach((b) => {
-            b.classList.remove("active");
-            b.setAttribute("aria-selected", "false");
-          });
-          document.querySelectorAll(".org-pane").forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          document.getElementById("org-pane-" + key).classList.add("active");
-        });
-      });
-
-      // 5. Stack Filter Rail
-      document.querySelectorAll("[data-stack]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const cat = btn.dataset.stack;
-          document.querySelectorAll("[data-stack]").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          document.querySelectorAll("#stackGrid .stack-cell").forEach((cell) => {
-            if (cat === "all" || cell.dataset.cat === cat) cell.classList.remove("hidden");
-            else cell.classList.add("hidden");
-          });
-        });
-      });
-
-      // 6. Architecture Case Tabs
-      document.querySelectorAll("[data-case]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.case;
-          document.querySelectorAll("[data-case]").forEach((b) => b.classList.remove("active"));
-          document.querySelectorAll(".case-pane").forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          document.querySelector('[data-case-panel="' + key + '"]').classList.add("active");
-        });
-      });
-
-      // 7. FAQ Accordion
-      document.querySelectorAll(".faq-trigger").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = btn.closest(".faq-item");
-          const open = item.classList.toggle("open");
-          btn.setAttribute("aria-expanded", String(open));
-        });
-      });
-
-      // 8. Inquiry Form Preview Validation
-      const form = document.getElementById("inquiryForm");
-      const status = document.getElementById("inquiryStatus");
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        status.className = "form-status";
-        const name = form.fullName.value.trim();
-        const email = form.email.value.trim();
-        const type = form.projectType.value.trim();
-        const msg = form.message.value.trim();
-        const consent = form.consent.checked;
-        if (name.length < 2 || !email.includes("@") || !type || msg.length < 20 || !consent) {
-          status.textContent = "Please complete name, valid email, scope, a 20+ character project note, and consent.";
-          status.classList.add("show", "err");
-          return;
-        }
-        status.textContent = "Preview validated! In Next.js production this submits directly to POST /api/inquiries/project.";
-        status.classList.add("show", "ok");
-        form.reset();
-      });
-    })();
-  </script>
+  <footer id="siteFooter"></footer>
+  <script src="assets/chrome.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>

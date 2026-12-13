@@ -8,7 +8,7 @@ Inspected the workspace root and enumerated files up to depth two. At initial in
 
 Since initial Phase 0 analysis, Phases 2–4, initial Phase 5–6, and initial Phase 11 have been scaffolded in `src/` (Next.js 16 App Router, strict TypeScript, Tailwind CSS 4, 23 Mongoose models, MongoDB-backed admin sessions and throttling, public DB-backed routes, and `POST /api/inquiries/project` with an admin inquiry inbox).
 
-On 2026-12-14, after benchmarking `https://www.angularminds.com/` for scope and inspecting InnoDareDevil's four live product URLs (`https://www.indichat.info/organization`, `http://indichat.info/`, `https://server-heartbeat.innodaredevil.com/`, and `https://git-sql.innodaredevil.com/`), an original **Bold Architectural Grid** UI redesign prototype (`Engineering Services First, Live Products as Proof of Craft`) was added at `preview/index.html`.
+On 2026-12-14, after benchmarking `https://www.angularminds.com/` for scope and inspecting InnoDareDevil's four live product URLs (`https://www.indichat.info/organization`, `http://indichat.info/`, `https://server-heartbeat.innodaredevil.com/`, and `https://git-sql.innodaredevil.com/`), a standalone **8-page Bold Architectural Grid** UI redesign prototype (`Engineering Services First, Live Products as Proof of Craft`) was added under `preview/`.
 
 ## Consequences for upcoming Next.js UI migration
 

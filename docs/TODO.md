@@ -1,6 +1,6 @@
 # Master progress tracker
 
-**Project progress:** Original **Bold Architectural Grid** UI redesign preview (`preview/index.html`) following an **Engineering Services First, Live Products as Proof of Craft** positioning—and highlighting **IndiChat for Organization**, **IndiChat**, **ServerHeartbeat**, and **GitSQL**—is built and documented on 2026-12-14. Phases 0–2 are complete; Phases 3–4 and 11 code paths await live MongoDB verification; Phase 5–6 Next.js UI migration follows preview approval.
+**Project progress:** Original **Bold Architectural Grid** multipage UI redesign preview (`preview/` — 8 linked HTML pages + shared `assets/`) following **Engineering Services First, Live Products as Proof of Craft** positioning—and highlighting **IndiChat for Organization**, **IndiChat**, **ServerHeartbeat**, and **GitSQL**—is built and documented on 2026-12-14. Phases 0–2 are complete; Phases 3–4 and 11 code paths await live MongoDB verification; Phase 5–6 Next.js UI migration follows preview approval.
 
 ## Phase 0: Repository Analysis
 - [x] [Critical] Inspect workspace files, framework, dependencies, structure, and existing functionality. Acceptance: findings recorded in `EXISTING_CODEBASE_ANALYSIS.md`. Verified: empty workspace at initial inspection on 2026-11-17.
@@ -34,8 +34,8 @@
 
 ## Phase 5: Design System, Preview & UI Redesign
 - [x] [High] Inspect `https://www.angularminds.com/` for company-website scope benchmarks and all 4 live InnoDareDevil/IndiChat URLs; establish original **Bold Architectural Grid** design tokens (`DESIGN_SYSTEM.md`, `UI_UX_GUIDELINES.md`).
-- [x] [Critical] Build original interactive redesign prototype in `preview/index.html` featuring sticky architectural header + mega drawers (`Services`, `Products`), asymmetric split hero with `Client Services` / `Live Proof` console, services-first 3×2 seamless grid, 12-cell operating domains table, obsidian 4-phase delivery matrix, flagship **IndiChat for Organization** spotlight + sibling live products grid (`IndiChat`, `ServerHeartbeat`, `GitSQL`), filterable stack matrix, 4-tab architecture showcase, obsidian project scoping form, sticky 2-col FAQ, and monochrome footer.
-- [ ] [High] Obtain user sign-off on `preview/index.html` visual design and content structure.
+- [x] [Critical] Build original multipage interactive redesign prototype under `preview/` (`index.html`, `services.html`, `products.html`, `indichat-organization.html`, `work.html`, `about.html`, `insights.html`, `contact.html`, plus shared `assets/{styles.css,chrome.js,app.js}`) featuring sticky architectural header + mega drawers (`Services`, `Products`), true page-to-page navigation, asymmetric split hero, services-first 3×2 grid & comparison table, dedicated **IndiChat for Organization** flagship page & interactive simulator, full products catalog with GitSQL pricing, filterable architecture/stack/insights grids, FAQ accordion, and dedicated project scoping page.
+- [ ] [High] Obtain user sign-off on the multipage `preview/` visual design and navigation structure.
 - [ ] [High] Migrate `src/app/globals.css`, `src/components/ui/*`, `src/components/layout/public-nav.tsx`, and `src/components/layout/public-footer.tsx` to implement the Bold Architectural Grid tokens, hairline seams, mega drawers, Electric Indigo + Emerald contrast rules, and reduced-motion variants while keeping existing admin contrast intact.
 - [ ] [High] Complete manual keyboard navigation, responsive breakpoint (`375px` / `768px` / `1024px` / `1440px`), and WCAG AA contrast review before release.
 
