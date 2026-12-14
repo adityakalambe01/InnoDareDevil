@@ -378,11 +378,8 @@ export function InitialSplashLoader() {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const seen = window.sessionStorage.getItem("idd_splash_seen") === "1";
-
-    const delay = reduced ? 120 : seen ? 420 : 1650;
+    const delay = reduced ? 150 : 1650;
     const timer = window.setTimeout(() => {
-      window.sessionStorage.setItem("idd_splash_seen", "1");
       setVisible(false);
     }, delay);
 
