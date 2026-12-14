@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --bg-white: #ffffff;
@@ -118,7 +119,7 @@ body {
   }
 }
 
-/* Dark theme toggle support */
+/* Dark theme toggle support across all components */
 html.dark {
   color-scheme: dark;
 }
@@ -127,42 +128,90 @@ html.dark body {
   color: #f8fafc;
 }
 html.dark header {
-  background-color: rgba(7, 9, 15, 0.9) !important;
+  background-color: rgba(7, 9, 15, 0.92) !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
 html.dark header a,
 html.dark header button {
   color: #e2e8f0;
 }
-html.dark #main-content section.bg-white,
-html.dark #main-content main.bg-white {
-  background-color: #07090f !important;
+html.dark [role="region"][aria-label$="Menu"],
+html.dark #mobile-nav-drawer,
+html.dark [role="dialog"] > div {
+  background-color: #0d111a !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f8fafc !important;
+}
+html.dark #main-content section,
+html.dark #main-content main {
   color: #f8fafc;
+}
+html.dark #main-content section.bg-white,
+html.dark #main-content main.bg-white,
+html.dark #main-content section[class*="from-white"] {
+  background: #07090f !important;
 }
 html.dark #main-content section.bg-slate-50,
 html.dark #main-content main.bg-slate-50 {
-  background-color: #0b101a !important;
-  color: #f8fafc;
+  background: #0b101a !important;
 }
-html.dark #main-content .bg-white:not(.bg-indigo-600):not(.bg-emerald-600) {
-  background-color: #0d111a;
-  border-color: rgba(255, 255, 255, 0.12);
+html.dark #main-content .bg-white:not(.bg-indigo-600):not(.bg-emerald-600),
+html.dark #main-content [class*="from-emerald-50"] {
+  background: #0d111a !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
 }
 html.dark #main-content .bg-slate-50,
+html.dark #main-content .bg-slate-50\/60,
 html.dark #main-content .bg-slate-50\/70,
-html.dark #main-content .bg-slate-50\/80 {
-  background-color: #111827;
-  border-color: rgba(255, 255, 255, 0.12);
+html.dark #main-content .bg-slate-50\/80,
+html.dark #main-content .bg-slate-100 {
+  background-color: #131926 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html.dark #main-content .bg-indigo-50,
+html.dark #main-content .bg-indigo-50\/50 {
+  background-color: rgba(99, 102, 241, 0.16) !important;
+}
+html.dark #main-content .bg-emerald-50,
+html.dark #main-content .bg-emerald-50\/50,
+html.dark #main-content .bg-emerald-50\/70 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+html.dark #main-content .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+}
+html.dark #main-content .bg-sky-50 {
+  background-color: rgba(56, 189, 248, 0.15) !important;
 }
 html.dark #main-content .text-slate-950,
-html.dark #main-content .text-slate-900 {
+html.dark #main-content .text-slate-900,
+html.dark #main-content .text-slate-800 {
   color: #f8fafc !important;
 }
 html.dark #main-content .text-slate-700,
-html.dark #main-content .text-slate-600 {
+html.dark #main-content .text-slate-600,
+html.dark #main-content .text-slate-500 {
   color: #94a3b8 !important;
 }
+html.dark #main-content .text-indigo-700,
+html.dark #main-content .text-indigo-600 {
+  color: #a5b4fc !important;
+}
+html.dark #main-content .text-emerald-700 {
+  color: #6ee7b7 !important;
+}
 html.dark #main-content .border-slate-200,
-html.dark #main-content .border-slate-300 {
+html.dark #main-content .border-slate-300,
+html.dark #main-content .divide-slate-200 > :not(:last-child) {
   border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html.dark #main-content input,
+html.dark #main-content select,
+html.dark #main-content textarea {
+  background-color: #07090f !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f8fafc !important;
+}
+html.dark #main-content tr:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
 }

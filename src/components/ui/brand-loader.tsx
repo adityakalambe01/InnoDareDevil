@@ -12,7 +12,7 @@ export function BrandLoader({ dark = false }: { dark?: boolean }) {
       className={
         dark
           ? "fixed inset-0 z-[90] grid min-h-screen w-full place-items-center bg-[#07090f] px-6 text-white"
-          : "fixed inset-0 z-[90] grid min-h-screen w-full place-items-center bg-[radial-gradient(ellipse_60%_45%_at_50%_0%,rgba(79,70,229,0.08),transparent_70%),linear-gradient(180deg,#ffffff_0%,#f8fafc_100%)] px-6 text-slate-950"
+          : "fixed inset-0 z-[90] grid min-h-screen w-full place-items-center bg-[radial-gradient(ellipse_60%_45%_at_50%_0%,rgba(79,70,229,0.08),transparent_70%),linear-gradient(180deg,#ffffff_0%,#f8fafc_100%)] px-6 text-slate-950 dark:bg-[#07090f] dark:bg-none dark:text-white"
       }
     >
       <motion.div
