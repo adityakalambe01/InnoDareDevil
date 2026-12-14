@@ -140,7 +140,8 @@ export function Lucifer404Experience() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex h-12 items-center rounded-[12px] bg-gradient-to-r from-red-700 via-red-600 to-orange-600 px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_28px_rgba(220,38,38,0.45)] transition hover:-translate-y-0.5 hover:from-red-600 hover:to-orange-500"
+            style={{ minHeight: 48, paddingLeft: 28, paddingRight: 28 }}
+            className="inline-flex h-12 items-center justify-center rounded-[12px] border border-red-400/40 bg-gradient-to-r from-red-700 via-red-600 to-orange-600 px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_28px_rgba(220,38,38,0.5)] transition hover:-translate-y-0.5 hover:from-red-600 hover:to-orange-500"
           >
             RETURN TO THE LIVING WORLD
           </Link>
@@ -148,7 +149,13 @@ export function Lucifer404Experience() {
           <button
             type="button"
             onClick={handleDescendIntoHell}
-            className="inline-flex h-12 items-center rounded-[12px] border border-red-500/50 bg-[#12060a] px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-red-200 shadow-[0_0_20px_rgba(220,38,38,0.2)] transition hover:-translate-y-0.5 hover:border-red-400 hover:bg-red-950/70 hover:text-white"
+            style={{
+              minHeight: 48,
+              paddingLeft: 28,
+              paddingRight: 28,
+              backgroundColor: "#12060a",
+            }}
+            className="inline-flex h-12 items-center justify-center rounded-[12px] border border-red-500/50 bg-[#12060a] px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-red-200 shadow-[0_0_20px_rgba(220,38,38,0.2)] transition hover:-translate-y-0.5 hover:border-red-400 hover:bg-red-950/70 hover:text-white"
           >
             DESCEND INTO HELL
           </button>
