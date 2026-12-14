@@ -52,18 +52,18 @@ export function ProjectInquiryForm() {
         <label htmlFor="company-website">Leave this field empty</label>
         <input autoComplete="off" id="company-website" name="website" tabIndex={-1} />
       </div>
-      <label className="flex items-start gap-3 text-sm text-white/65">
-        <input className="mt-1 accent-violet-400" name="consent" required type="checkbox" />
+      <label className="flex items-start gap-3 text-sm text-slate-700 dark:text-white/65">
+        <input className="mt-1 accent-indigo-600 dark:accent-violet-400" name="consent" required type="checkbox" />
         <span>I agree that InnoDareDevil may use these details to respond to my inquiry.</span>
       </label>
       <div className="flex flex-wrap items-center gap-4">
         <Button disabled={pending} type="submit">{pending ? "Sending…" : "Send project inquiry"}</Button>
-        {message && <p aria-live="polite" className={`text-sm ${sent ? "text-emerald-300" : "text-white/65"}`} role="status">{message}</p>}
+        {message && <p aria-live="polite" className={`text-sm ${sent ? "text-emerald-600 dark:text-emerald-300" : "text-slate-600 dark:text-white/65"}`} role="status">{message}</p>}
       </div>
     </form>
   );
 }
 
 function Field({ label, children }: { label: string; children: React.ReactElement<{ id?: string }> }) {
-  return <div className="space-y-2"><label className="block text-sm font-medium text-white/75" htmlFor={children.props.id}>{label}</label>{children}</div>;
+  return <div className="space-y-2"><label className="block text-sm font-medium text-slate-800 dark:text-white/75" htmlFor={children.props.id}>{label}</label>{children}</div>;
 }

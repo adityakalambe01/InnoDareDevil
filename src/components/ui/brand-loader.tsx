@@ -34,14 +34,14 @@ export function BrandLoader({ dark = false }: { dark?: boolean }) {
         </div>
 
         <div className="mt-5 text-[1.15rem] font-extrabold tracking-[-0.03em]">
-          Inno<span className={dark ? "text-indigo-400" : "text-indigo-600"}>Dare</span>Devil
+          Inno<span className={dark ? "text-indigo-400" : "text-indigo-600 dark:text-indigo-400"}>Dare</span>Devil
         </div>
 
         <div
           className={
             dark
               ? "mt-3 h-1 w-48 overflow-hidden rounded-full bg-white/10"
-              : "mt-3 h-1 w-48 overflow-hidden rounded-full bg-slate-200"
+              : "mt-3 h-1 w-48 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
           }
         >
           <motion.div
@@ -57,7 +57,7 @@ export function BrandLoader({ dark = false }: { dark?: boolean }) {
           className={
             dark
               ? "mt-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-slate-400"
-              : "mt-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-slate-500"
+              : "mt-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400"
           }
         >
           Loading workspace…
@@ -93,7 +93,7 @@ export function InitialSplashLoader() {
           aria-label="Loading InnoDareDevil"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
-          className="fixed inset-0 z-[100] flex min-h-screen w-full flex-col items-center justify-center bg-[#07090f] px-6 text-white"
+          className="fixed inset-0 z-[100] flex min-h-screen w-full flex-col items-center justify-center bg-white px-6 text-slate-950 dark:bg-[#07090f] dark:text-white"
         >
           <motion.div
             initial={{ opacity: 0, y: 12, scale: 0.96 }}
@@ -113,14 +113,14 @@ export function InitialSplashLoader() {
               </span>
             </div>
 
-            <div className="mt-6 text-2xl font-extrabold tracking-[-0.03em] text-white">
-              Inno<span className="text-indigo-400">Dare</span>Devil
+            <div className="mt-6 text-2xl font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white">
+              Inno<span className="text-indigo-600 dark:text-indigo-400">Dare</span>Devil
             </div>
-            <p className="mt-1.5 font-mono text-[0.72rem] uppercase tracking-[0.18em] text-slate-400">
+            <p className="mt-1.5 font-mono text-[0.72rem] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
               Dare to Innovate · Build Beyond
             </p>
 
-            <div className="mt-6 h-1 w-56 overflow-hidden rounded-full bg-white/10">
+            <div className="mt-6 h-1 w-56 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
               <motion.div
                 aria-hidden="true"
                 initial={{ width: "0%" }}

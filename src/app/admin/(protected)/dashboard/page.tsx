@@ -47,20 +47,20 @@ export default async function AdminDashboardPage() {
     <section className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-indigo-300">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-300">
             Administration
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white md:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white md:text-4xl">
             Welcome, {admin.name}
           </h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             Overview of published &amp; draft modules, incoming inquiries, and system configuration.
           </p>
         </div>
         {newInquiries > 0 && (
           <Link
             href="/admin/inquiries?status=new"
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300"
+            className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300"
           >
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             {newInquiries} new {newInquiries === 1 ? "inquiry" : "inquiries"} awaiting review →
@@ -73,12 +73,12 @@ export default async function AdminDashboardPage() {
           <Link
             key={kpi.label}
             href={kpi.href}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-indigo-400/40 hover:bg-white/[0.06]"
+            className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-400 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-indigo-400/40 dark:hover:bg-white/[0.06]"
           >
-            <div className="font-mono text-xs uppercase tracking-wider text-slate-400">
+            <div className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {kpi.label}
             </div>
-            <div className="mt-2 text-3xl font-bold text-white">{kpi.value}</div>
+            <div className="mt-2 text-3xl font-bold text-slate-950 dark:text-white">{kpi.value}</div>
           </Link>
         ))}
       </div>
@@ -86,28 +86,28 @@ export default async function AdminDashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Link
           href="/admin/services"
-          className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-indigo-400/40"
+          className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-400 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-indigo-400/40"
         >
-          <div className="font-semibold text-white">Services &amp; Products</div>
-          <p className="mt-1 text-xs text-slate-400">
+          <div className="font-semibold text-slate-950 dark:text-white">Services &amp; Products</div>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
             Manage services, 4 live products, pricing, and roadmap status.
           </p>
         </Link>
         <Link
           href="/admin/content"
-          className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-indigo-400/40"
+          className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-400 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-indigo-400/40"
         >
-          <div className="font-semibold text-white">FAQs, Testimonials &amp; Careers</div>
-          <p className="mt-1 text-xs text-slate-400">
+          <div className="font-semibold text-slate-950 dark:text-white">FAQs, Testimonials &amp; Careers</div>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
             Manage FAQs, approved client testimonials, open roles, and applications.
           </p>
         </Link>
         <Link
           href="/admin/system"
-          className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-indigo-400/40"
+          className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-400 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-indigo-400/40"
         >
-          <div className="font-semibold text-white">Navigation, Settings &amp; RBAC</div>
-          <p className="mt-1 text-xs text-slate-400">
+          <div className="font-semibold text-slate-950 dark:text-white">Navigation, Settings &amp; RBAC</div>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
             Configure mega-menu links, site settings, media assets, users, and roles.
           </p>
         </Link>

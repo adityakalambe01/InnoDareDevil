@@ -37,8 +37,8 @@ export function WorkCaseFrame() {
   const [active, setActive] = useState<(typeof CASE_TABS)[number]["id"]>("org");
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50 p-2" role="tablist" aria-label="Architecture Blueprints">
+    <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#0d111a]">
+      <div className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50 p-2 dark:border-white/10 dark:bg-[#07090f]" role="tablist" aria-label="Architecture Blueprints">
         {CASE_TABS.map((t) => (
           <button
             key={t.id}
@@ -49,8 +49,8 @@ export function WorkCaseFrame() {
             className={cn(
               "rounded-xl px-4 py-2 font-mono text-[0.78rem] font-semibold transition",
               active === t.id
-                ? "bg-slate-950 text-white shadow-xs"
-                : "text-slate-600 hover:bg-white hover:text-slate-950"
+                ? "bg-slate-950 text-white shadow-xs dark:bg-indigo-600 dark:text-white"
+                : "text-slate-600 hover:bg-white hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
             )}
           >
             {t.label}
@@ -72,10 +72,10 @@ export function WorkCaseFrame() {
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 LIVE PRODUCT · FLAGSHIP
               </span>
-              <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950">
+              <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950 dark:text-white">
                 Unifying 5 Organization Tools in One E2EE Hub
               </h3>
-              <p className="mt-3 text-[0.94rem] leading-relaxed text-slate-600">
+              <p className="mt-3 text-[0.94rem] leading-relaxed text-slate-600 dark:text-slate-400">
                 Conserves team velocity and privacy by merging Channels &amp; Huddles, Browser Video
                 Meetings, Shared Docs &amp; Kanban Boards, and Consent-First 12-Digit Screen Help
                 inside one workspace isolated from personal chats.
@@ -91,7 +91,7 @@ export function WorkCaseFrame() {
                   href="https://www.indichat.info/organization"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
+                  className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10"
                 >
                   Live URL ↗
                 </a>
@@ -120,10 +120,10 @@ export function WorkCaseFrame() {
               <span className="inline-block rounded-full bg-indigo-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-indigo-700">
                 LIVE PRODUCT · OBSERVABILITY
               </span>
-              <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950">
+              <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950 dark:text-white">
                 Self-Hosted Uptime, DNS Zones &amp; Cron Watchdogs
               </h3>
-              <p className="mt-3 text-[0.94rem] leading-relaxed text-slate-600">
+              <p className="mt-3 text-[0.94rem] leading-relaxed text-slate-600 dark:text-slate-400">
                 Combines HTTP(S)/TCP/SSL phase timing, nested /health JSON dependency parsing,
                 multi-resolver DNS propagation &amp; Cloudflare/DO/Porkbun zone control,
                 /hb/&lt;token&gt; cron watchdogs, Docker probes, and signed HMAC auto-remediation.
@@ -132,7 +132,7 @@ export function WorkCaseFrame() {
                 href="https://server-heartbeat.innodaredevil.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
+                className="mt-6 inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10"
               >
                 Open ServerHeartbeat ↗
               </a>
@@ -160,10 +160,10 @@ export function WorkCaseFrame() {
               <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-emerald-700">
                 LIVE PRODUCT · DATA INFRA
               </span>
-              <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950">
+              <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950 dark:text-white">
                 PostgreSQL-Compatible Databases in GitHub
               </h3>
-              <p className="mt-3 text-[0.94rem] leading-relaxed text-slate-600">
+              <p className="mt-3 text-[0.94rem] leading-relaxed text-slate-600 dark:text-slate-400">
                 Stores schemas, partitioned JSON table pages, and B-tree indexes inside
                 repositories customers own—exposing Wire Protocol v3.0 (:5432/:6432) for psql,
                 Prisma, and Drizzle with branch PR schema diffs and zero external AI dependencies.
@@ -172,7 +172,7 @@ export function WorkCaseFrame() {
                 href="https://git-sql.innodaredevil.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
+                className="mt-6 inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10"
               >
                 Open GitSQL ↗
               </a>
@@ -200,10 +200,10 @@ export function WorkCaseFrame() {
               <span className="inline-block rounded-full bg-amber-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-amber-700">
                 SAMPLE BLUEPRINT
               </span>
-              <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950">
+              <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950 dark:text-white">
                 Multi-Tenant B2B AI &amp; SaaS Reference Architecture
               </h3>
-              <p className="mt-3 text-[0.94rem] leading-relaxed text-slate-600">
+              <p className="mt-3 text-[0.94rem] leading-relaxed text-slate-600 dark:text-slate-400">
                 <em>Explicitly labeled sample architecture:</em> shows how we combine Next.js App
                 Router, MongoDB/Mongoose, server-enforced RBAC, citation-backed RAG retrieval, and
                 Playwright E2E regression for custom client SaaS builds.
@@ -242,13 +242,13 @@ export function ProductionStackGrid() {
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
           <span className="eyebrow-line">03 // Production Stack</span>
-          <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 md:text-[2.4rem]">
+          <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white md:text-[2.4rem]">
             Tools Selected for Longevity.
           </h2>
         </div>
 
         <div
-          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5"
+          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-[#0d111a]"
           role="tablist"
           aria-label="Filter Technology Stack"
         >
@@ -267,8 +267,8 @@ export function ProductionStackGrid() {
               className={cn(
                 "rounded-lg px-3 py-1.5 text-[0.82rem] font-semibold transition",
                 filter === id
-                  ? "bg-slate-950 text-white"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                  ? "bg-slate-950 text-white dark:bg-indigo-600 dark:text-white"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               )}
             >
               {label}
@@ -284,22 +284,22 @@ export function ProductionStackGrid() {
             layout
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="rounded-[16px] border border-slate-200 bg-white p-5 shadow-xs"
+            className="rounded-[16px] border border-slate-200 bg-white p-5 shadow-xs dark:border-white/10 dark:bg-[#0d111a]"
           >
             <span
               className={cn(
                 "inline-block rounded-full px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold",
                 item.tag === "data"
-                  ? "bg-emerald-50 text-emerald-700"
+                  ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
                   : item.tag === "infra"
-                  ? "bg-slate-100 text-slate-700"
-                  : "bg-indigo-50 text-indigo-700"
+                  ? "bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-300"
+                  : "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
               )}
             >
               {item.badge}
             </span>
-            <h3 className="mt-3 text-[1.02rem] font-bold text-slate-950">{item.name}</h3>
-            <p className="mt-1 text-[0.84rem] text-slate-600">{item.desc}</p>
+            <h3 className="mt-3 text-[1.02rem] font-bold text-slate-950 dark:text-white">{item.name}</h3>
+            <p className="mt-1 text-[0.84rem] text-slate-600 dark:text-slate-400">{item.desc}</p>
           </motion.div>
         ))}
       </div>

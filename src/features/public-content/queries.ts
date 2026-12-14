@@ -12,6 +12,7 @@ import {
   ProductCategory,
   Service,
   ServiceCategory,
+  SiteSetting,
   ProjectCategory,
   Testimonial,
 } from "@/models";
@@ -47,6 +48,49 @@ export async function listPublishedServices(input: Record<string, unknown> = {})
     Service.countDocuments(filter),
   ]);
   return { items, page: query.page, limit: query.limit, total };
+}
+
+export async function getMaintenanceStatus(): Promise<{
+  enabled: boolean;
+  message: string;
+  eta: string;
+}> {
+  const defaultMessage =
+    "We are performing scheduled infrastructure upgrades to keep InnoDareDevil fast, secure, and reliable. Thank you for your patience.";
+  const envEnabled = process.env.MAINTENANCE_MODE?.trim().toLowerCase() === "true";
+
+  if (envEnabled) {
+    return {
+      enabled: true,
+      message: process.env.MAINTENANCE_MESSAGE?.trim() || defaultMessage,
+      eta: process.env.MAINTENANCE_ETA?.trim() || "",
+    };
+  }
+
+  try {
+    await connection();
+    await connectToDatabase();
+    const docs = await SiteSetting.find({
+      key: {
+        $in: [
+          "site.maintenanceEnabled",
+          "site.maintenanceMessage",
+          "site.maintenanceEta",
+        ],
+      },
+    })
+      .select("key value")
+      .lean();
+
+    const map = new Map(docs.map((d) => [d.key, d.value]));
+    return {
+      enabled: map.get("site.maintenanceEnabled") === "true",
+      message: map.get("site.maintenanceMessage") || defaultMessage,
+      eta: map.get("site.maintenanceEta") || "",
+    };
+  } catch {
+    return { enabled: false, message: defaultMessage, eta: "" };
+  }
 }
 
 export async function getHomeContent() {

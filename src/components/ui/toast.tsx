@@ -48,12 +48,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: reducedMotion ? 0 : 6 }}
                 initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                className="pointer-events-auto flex items-start gap-3 rounded-xl border border-white/10 bg-[#17161e] px-4 py-3 text-sm shadow-xl shadow-black/30"
+                className="pointer-events-auto flex items-start gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-xl shadow-slate-900/10 dark:border-white/10 dark:bg-[#17161e] dark:shadow-black/30"
                 role={toast.tone === "error" ? "alert" : "status"}
               >
-                <Icon aria-hidden="true" className={toast.tone === "error" ? "mt-0.5 text-rose-300" : toast.tone === "success" ? "mt-0.5 text-emerald-300" : "mt-0.5 text-sky-300"} size={18} />
-                <p className="flex-1 leading-5 text-white/85">{toast.message}</p>
-                <button aria-label="Dismiss notification" className="rounded p-0.5 text-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-violet-300" onClick={() => dismiss(toast.id)}>
+                <Icon aria-hidden="true" className={toast.tone === "error" ? "mt-0.5 text-rose-600 dark:text-rose-300" : toast.tone === "success" ? "mt-0.5 text-emerald-600 dark:text-emerald-300" : "mt-0.5 text-sky-600 dark:text-sky-300"} size={18} />
+                <p className="flex-1 leading-5 text-slate-800 dark:text-white/85">{toast.message}</p>
+                <button aria-label="Dismiss notification" className="rounded p-0.5 text-slate-400 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:text-white/50 dark:hover:text-white dark:focus-visible:outline-violet-300" onClick={() => dismiss(toast.id)}>
                   <X aria-hidden="true" size={16} />
                 </button>
               </motion.div>

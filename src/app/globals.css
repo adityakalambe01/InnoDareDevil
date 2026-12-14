@@ -122,6 +122,19 @@ body {
 /* Dark theme toggle support across all components */
 html.dark {
   color-scheme: dark;
+  --background: var(--bg-ink);
+  --foreground: var(--dark-primary);
+  --card: var(--bg-ink-2);
+  --card-foreground: var(--dark-primary);
+  --muted: var(--bg-ink-3);
+  --muted-foreground: var(--dark-secondary);
+  --border: var(--line-dark);
+}
+html.dark .eyebrow-line {
+  color: var(--indigo-light);
+}
+html.dark .eyebrow-line::before {
+  background: linear-gradient(90deg, var(--indigo-light), var(--cyan-light));
 }
 html.dark body {
   background: #07090f;
@@ -214,4 +227,50 @@ html.dark #main-content textarea {
 }
 html.dark #main-content tr:hover {
   background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Light mode support for admin panels & managers */
+html:not(.dark) .admin-shell .bg-\[\#07090f\],
+html:not(.dark) .admin-shell .bg-white\/\[0\.02\],
+html:not(.dark) .admin-shell .bg-white\/\[0\.03\],
+html:not(.dark) .admin-shell .bg-white\/\[\.03\],
+html:not(.dark) .admin-shell .bg-white\/10 {
+  background-color: #ffffff !important;
+}
+html:not(.dark) .admin-shell .border-white\/10,
+html:not(.dark) .admin-shell .border-white\/15 {
+  border-color: #e2e8f0 !important;
+}
+html:not(.dark) .admin-shell .text-white:not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-rose-600),
+html:not(.dark) .admin-shell .text-slate-100,
+html:not(.dark) .admin-shell .text-slate-200 {
+  color: #090d16 !important;
+}
+html:not(.dark) .admin-shell .text-slate-300,
+html:not(.dark) .admin-shell .text-slate-400,
+html:not(.dark) .admin-shell .text-white\/70,
+html:not(.dark) .admin-shell .text-white\/65,
+html:not(.dark) .admin-shell .text-white\/50,
+html:not(.dark) .admin-shell .text-white\/40,
+html:not(.dark) .admin-shell .text-white\/35 {
+  color: #475569 !important;
+}
+html:not(.dark) .admin-shell .text-indigo-300,
+html:not(.dark) .admin-shell .text-violet-200 {
+  color: #4f46e5 !important;
+}
+html:not(.dark) .admin-shell .text-emerald-300 {
+  color: #059669 !important;
+}
+html:not(.dark) .admin-shell input,
+html:not(.dark) .admin-shell select,
+html:not(.dark) .admin-shell textarea {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #090d16 !important;
+}
+html:not(.dark) .admin-shell .bg-indigo-600,
+html:not(.dark) .admin-shell .bg-emerald-600,
+html:not(.dark) .admin-shell .bg-rose-600 {
+  color: #ffffff !important;
 }

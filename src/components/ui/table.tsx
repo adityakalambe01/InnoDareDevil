@@ -1,7 +1,7 @@
 import type { HTMLAttributes, TableHTMLAttributes } from "react";
 
 export function TableFrame({ className = "", ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={`overflow-x-auto rounded-2xl border border-white/10 ${className}`} {...props} />;
+  return <div className={`overflow-x-auto rounded-2xl border border-slate-200 dark:border-white/10 ${className}`} {...props} />;
 }
 
 export function Table({ className = "", ...props }: TableHTMLAttributes<HTMLTableElement>) {
@@ -9,15 +9,15 @@ export function Table({ className = "", ...props }: TableHTMLAttributes<HTMLTabl
 }
 
 export function TableHead({ className = "", ...props }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <thead className={`bg-white/[.035] text-xs uppercase tracking-wide text-white/45 ${className}`} {...props} />;
+  return <thead className={`bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-white/[.035] dark:text-white/45 ${className}`} {...props} />;
 }
 
 export function TableBody({ className = "", ...props }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <tbody className={`divide-y divide-white/[.07] ${className}`} {...props} />;
+  return <tbody className={`divide-y divide-slate-200 dark:divide-white/[.07] ${className}`} {...props} />;
 }
 
 export function TableRow({ className = "", ...props }: HTMLAttributes<HTMLTableRowElement>) {
-  return <tr className={`transition-colors hover:bg-white/[.025] ${className}`} {...props} />;
+  return <tr className={`transition-colors hover:bg-slate-50 dark:hover:bg-white/[.025] ${className}`} {...props} />;
 }
 
 export function TableCell({ className = "", ...props }: HTMLAttributes<HTMLTableCellElement>) {

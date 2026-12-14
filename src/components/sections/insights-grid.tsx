@@ -111,7 +111,7 @@ export function InsightsGrid() {
   return (
     <>
       <div
-        className="mb-8 inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5"
+        className="mb-8 inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-[#0d111a]"
         role="tablist"
         aria-label="Filter Insights"
       >
@@ -128,8 +128,8 @@ export function InsightsGrid() {
             className={cn(
               "rounded-lg px-3.5 py-1.5 text-[0.84rem] font-semibold transition",
               filter === id
-                ? "bg-slate-950 text-white"
-                : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                ? "bg-slate-950 text-white dark:bg-indigo-600 dark:text-white"
+                : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
             )}
           >
             {label}
@@ -144,7 +144,7 @@ export function InsightsGrid() {
             layout
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-6 shadow-xs"
+            className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-6 shadow-xs dark:border-white/10 dark:bg-[#0d111a]"
           >
             <div>
               <div
@@ -163,10 +163,10 @@ export function InsightsGrid() {
                   {note.sub}
                 </span>
               </div>
-              <h2 className="mt-5 text-[1.32rem] font-bold leading-snug text-slate-950">
+              <h2 className="mt-5 text-[1.32rem] font-bold leading-snug text-slate-950 dark:text-white">
                 {note.title}
               </h2>
-              <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600">
+              <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600 dark:text-slate-400">
                 {note.excerpt}
               </p>
             </div>
@@ -189,14 +189,14 @@ export function InsightsGrid() {
                   href={note.secondaryHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
+                  className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10"
                 >
                   {note.secondaryLabel}
                 </a>
               ) : (
                 <Link
                   href={note.secondaryHref}
-                  className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
+                  className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10"
                 >
                   {note.secondaryLabel}
                 </Link>
@@ -224,25 +224,25 @@ export function InsightsGrid() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[640px] rounded-[22px] border border-slate-200 bg-white p-7 shadow-2xl"
+              className="w-full max-w-[640px] rounded-[22px] border border-slate-200 bg-white p-7 shadow-2xl dark:border-white/10 dark:bg-[#0d111a]"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="eyebrow-line">{modalNote.modalTag}</span>
                 <button
                   type="button"
                   onClick={() => setModalNote(null)}
-                  className="inline-flex h-8 items-center rounded-lg border border-slate-300 px-3 text-[0.82rem] font-semibold text-slate-700 hover:bg-slate-100"
+                  className="inline-flex h-8 items-center rounded-lg border border-slate-300 px-3 text-[0.82rem] font-semibold text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10"
                 >
                   Close ✕
                 </button>
               </div>
-              <h2 id="articleModalTitle" className="mt-4 text-[1.55rem] font-bold text-slate-950">
+              <h2 id="articleModalTitle" className="mt-4 text-[1.55rem] font-bold text-slate-950 dark:text-white">
                 {modalNote.title}
               </h2>
-              <p className="mt-4 text-[0.98rem] leading-[1.75] text-slate-600">
+              <p className="mt-4 text-[0.98rem] leading-[1.75] text-slate-600 dark:text-slate-300">
                 {modalNote.modalBody}
               </p>
-              <div className="mt-6 flex justify-end border-t border-slate-200 pt-4">
+              <div className="mt-6 flex justify-end border-t border-slate-200 pt-4 dark:border-white/10">
                 {modalNote.external ? (
                   <a
                     href={modalNote.secondaryHref}

@@ -38,7 +38,7 @@ export function LoginForm() {
 
   return (
     <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
-      <label className="block text-sm text-white/75">
+      <label className="block text-sm text-slate-700 dark:text-white/75">
         Email
         <Input
           autoComplete="username"
@@ -49,7 +49,7 @@ export function LoginForm() {
           maxLength={254}
         />
       </label>
-      <label className="block text-sm text-white/75">
+      <label className="block text-sm text-slate-700 dark:text-white/75">
         Password
         <Input
           autoComplete="current-password"
@@ -60,7 +60,7 @@ export function LoginForm() {
           maxLength={72}
         />
       </label>
-      {error && <p className="text-sm text-rose-300" role="alert">{error}</p>}
+      {error && <p className="text-sm text-rose-600 dark:text-rose-300" role="alert">{error}</p>}
       <Button className="w-full" disabled={submitting} type="submit">
         {submitting ? "Signing in…" : "Sign in"}
       </Button>

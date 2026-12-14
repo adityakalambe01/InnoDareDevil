@@ -125,22 +125,22 @@ export function PublicNav() {
         className={cn(
           "sticky top-0 z-50 h-[72px] w-full transition-all duration-200",
           scrolled
-            ? "border-b border-slate-200/80 bg-white/90 backdrop-blur-md shadow-[0_1px_2px_rgba(9,13,22,0.04)]"
-            : "border-b border-slate-200/60 bg-white/95 backdrop-blur-sm"
+            ? "border-b border-slate-200/80 bg-white/90 backdrop-blur-md shadow-[0_1px_2px_rgba(9,13,22,0.04)] dark:border-white/10 dark:bg-[#07090f]/90"
+            : "border-b border-slate-200/60 bg-white/95 backdrop-blur-sm dark:border-white/10 dark:bg-[#07090f]/95"
         )}
       >
         <div className="mx-auto flex h-full max-w-[1260px] items-center justify-between px-6">
           <Link
             href="/"
             onClick={closeAll}
-            className="flex items-center gap-2.5 text-[1.08rem] font-bold tracking-[-0.03em] text-slate-950"
+            className="flex items-center gap-2.5 text-[1.08rem] font-bold tracking-[-0.03em] text-slate-950 dark:text-white"
             aria-label="InnoDareDevil Home"
           >
             <span className="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-gradient-to-br from-indigo-600 to-violet-600 font-mono text-[0.78rem] font-bold tracking-tight text-white shadow-sm">
               ID
             </span>
             <span>
-              Inno<span className="text-indigo-600">Dare</span>Devil
+              Inno<span className="text-indigo-600 dark:text-indigo-400">Dare</span>Devil
             </span>
           </Link>
 
@@ -152,8 +152,8 @@ export function PublicNav() {
                 className={cn(
                   "rounded-l-lg px-3 py-2 text-[0.9rem] font-medium transition-colors",
                   pathname === "/services"
-                    ? "bg-indigo-50 text-indigo-700 font-semibold"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                    ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-500/15 dark:text-indigo-300"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                 )}
               >
                 Services
@@ -164,8 +164,8 @@ export function PublicNav() {
                 aria-expanded={mega === "services"}
                 aria-label="Toggle Services menu"
                 className={cn(
-                  "rounded-r-lg px-1.5 py-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950",
-                  mega === "services" && "bg-indigo-50 text-indigo-700"
+                  "rounded-r-lg px-1.5 py-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white",
+                  mega === "services" && "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
                 )}
               >
                 <ChevronDown
@@ -184,8 +184,8 @@ export function PublicNav() {
                 className={cn(
                   "rounded-l-lg px-3 py-2 text-[0.9rem] font-medium transition-colors",
                   pathname === "/products"
-                    ? "bg-indigo-50 text-indigo-700 font-semibold"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                    ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-500/15 dark:text-indigo-300"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                 )}
               >
                 Products
@@ -196,8 +196,8 @@ export function PublicNav() {
                 aria-expanded={mega === "products"}
                 aria-label="Toggle Products menu"
                 className={cn(
-                  "rounded-r-lg px-1.5 py-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950",
-                  mega === "products" && "bg-indigo-50 text-indigo-700"
+                  "rounded-r-lg px-1.5 py-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white",
+                  mega === "products" && "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
                 )}
               >
                 <ChevronDown
@@ -215,8 +215,8 @@ export function PublicNav() {
               className={cn(
                 "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[0.86rem] font-semibold transition-all",
                 pathname === "/indichat-organization"
-                  ? "border-emerald-500/40 bg-emerald-50 text-emerald-700"
-                  : "border-emerald-200 bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100/80"
+                  ? "border-emerald-500/40 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                  : "border-emerald-200 bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100/80 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20"
               )}
             >
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -229,8 +229,8 @@ export function PublicNav() {
               className={cn(
                 "rounded-lg px-3 py-2 text-[0.9rem] font-medium transition-colors",
                 pathname === "/work"
-                  ? "bg-indigo-50 text-indigo-700 font-semibold"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                  ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-500/15 dark:text-indigo-300"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               )}
             >
               Work
@@ -241,8 +241,8 @@ export function PublicNav() {
               className={cn(
                 "rounded-lg px-3 py-2 text-[0.9rem] font-medium transition-colors",
                 pathname === "/about"
-                  ? "bg-indigo-50 text-indigo-700 font-semibold"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                  ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-500/15 dark:text-indigo-300"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               )}
             >
               About
@@ -253,8 +253,8 @@ export function PublicNav() {
               className={cn(
                 "rounded-lg px-3 py-2 text-[0.9rem] font-medium transition-colors",
                 pathname === "/insights"
-                  ? "bg-indigo-50 text-indigo-700 font-semibold"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                  ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-500/15 dark:text-indigo-300"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               )}
             >
               Insights
@@ -273,7 +273,7 @@ export function PublicNav() {
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 dark:border-white/15 dark:text-slate-200 lg:hidden"
               aria-label="Toggle Menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
@@ -302,7 +302,7 @@ export function PublicNav() {
               transition={{ duration: 0.18 }}
               role="region"
               aria-label={mega === "services" ? "Services Menu" : "Products Menu"}
-              className="fixed left-0 right-0 top-[72px] z-50 border-b border-slate-200 bg-white shadow-2xl"
+              className="fixed left-0 right-0 top-[72px] z-50 border-b border-slate-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0d111a]"
             >
               {mega === "services" ? (
                 <>
@@ -315,16 +315,16 @@ export function PublicNav() {
                             key={item.title}
                             href={item.href}
                             onClick={() => setMega(null)}
-                            className="flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition hover:border-indigo-300 hover:bg-indigo-50/40"
+                            className="flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-indigo-400/50 dark:hover:bg-indigo-500/10"
                           >
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">
                               <Icon className="h-4 w-4" />
                             </div>
                             <div>
-                              <h4 className="text-[0.92rem] font-bold text-slate-950">
+                              <h4 className="text-[0.92rem] font-bold text-slate-950 dark:text-white">
                                 {item.title}
                               </h4>
-                              <p className="mt-1 text-[0.8rem] leading-snug text-slate-600">
+                              <p className="mt-1 text-[0.8rem] leading-snug text-slate-600 dark:text-slate-400">
                                 {item.desc}
                               </p>
                             </div>
@@ -333,16 +333,16 @@ export function PublicNav() {
                       })}
                     </div>
                   </div>
-                  <div className="border-t border-slate-200 bg-slate-50 px-6 py-3">
+                  <div className="border-t border-slate-200 bg-slate-50 px-6 py-3 dark:border-white/10 dark:bg-[#07090f]">
                     <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-2 text-[0.84rem]">
-                      <span className="text-slate-600">
-                        <strong className="text-slate-950">Engineering Services First</strong> —
+                      <span className="text-slate-600 dark:text-slate-400">
+                        <strong className="text-slate-950 dark:text-white">Engineering Services First</strong> —
                         Custom client builds backed by NDA &amp; full source ownership.
                       </span>
                       <Link
                         href="/services"
                         onClick={() => setMega(null)}
-                        className="font-bold text-indigo-600 hover:underline"
+                        className="font-bold text-indigo-600 hover:underline dark:text-indigo-400"
                       >
                         Explore Full Services Page →
                       </Link>
@@ -395,23 +395,23 @@ export function PublicNav() {
                               key={p.title}
                               href={p.href}
                               onClick={() => setMega(null)}
-                              className="flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition hover:border-emerald-300 hover:bg-emerald-50/30"
+                              className="flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition hover:border-emerald-300 hover:bg-emerald-50/30 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/10"
                             >
                               <div
                                 className={cn(
                                   "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
                                   p.tone === "sky"
-                                    ? "bg-sky-50 text-sky-600"
-                                    : "bg-emerald-50 text-emerald-600"
+                                    ? "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300"
+                                    : "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300"
                                 )}
                               >
                                 <Icon className="h-4 w-4" />
                               </div>
                               <div>
-                                <h4 className="text-[0.92rem] font-bold text-slate-950">
+                                <h4 className="text-[0.92rem] font-bold text-slate-950 dark:text-white">
                                   {p.title}
                                 </h4>
-                                <p className="mt-1 text-[0.8rem] leading-snug text-slate-600">
+                                <p className="mt-1 text-[0.8rem] leading-snug text-slate-600 dark:text-slate-400">
                                   {p.desc}
                                 </p>
                               </div>
@@ -421,16 +421,16 @@ export function PublicNav() {
                       </div>
                     </div>
                   </div>
-                  <div className="border-t border-slate-200 bg-slate-50 px-6 py-3">
+                  <div className="border-t border-slate-200 bg-slate-50 px-6 py-3 dark:border-white/10 dark:bg-[#07090f]">
                     <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-2 text-[0.84rem]">
-                      <span className="text-slate-600">
-                        <strong className="text-slate-950">Proof of Craft</strong> — All four
+                      <span className="text-slate-600 dark:text-slate-400">
+                        <strong className="text-slate-950 dark:text-white">Proof of Craft</strong> — All four
                         platforms engineered &amp; operated in-house by InnoDareDevil.
                       </span>
                       <Link
                         href="/products"
                         onClick={() => setMega(null)}
-                        className="font-bold text-emerald-600 hover:underline"
+                        className="font-bold text-emerald-600 hover:underline dark:text-emerald-400"
                       >
                         Browse Product Catalog →
                       </Link>
@@ -453,13 +453,13 @@ export function PublicNav() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="fixed inset-x-0 top-[72px] z-50 border-b border-slate-200 bg-white px-6 py-5 shadow-xl lg:hidden"
+            className="fixed inset-x-0 top-[72px] z-50 border-b border-slate-200 bg-white px-6 py-5 text-slate-950 shadow-xl dark:border-white/10 dark:bg-[#0d111a] dark:text-white lg:hidden"
           >
             <div className="grid gap-2.5">
-              <Link href="/" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold">
+              <Link href="/" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold dark:border-white/10">
                 Home
               </Link>
-              <Link href="/services" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold">
+              <Link href="/services" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold dark:border-white/10">
                 Services
               </Link>
               <Link
@@ -469,16 +469,16 @@ export function PublicNav() {
               >
                 Highlight: IndiChat Organization →
               </Link>
-              <Link href="/products" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold">
+              <Link href="/products" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold dark:border-white/10">
                 All Products (IndiChat, ServerHeartbeat, GitSQL)
               </Link>
-              <Link href="/work" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold">
+              <Link href="/work" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold dark:border-white/10">
                 Work &amp; Architecture
               </Link>
-              <Link href="/about" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold">
+              <Link href="/about" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold dark:border-white/10">
                 About Company
               </Link>
-              <Link href="/insights" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold">
+              <Link href="/insights" onClick={closeAll} className="border-b border-slate-200 py-2.5 font-semibold dark:border-white/10">
                 Engineering Insights
               </Link>
               <Link

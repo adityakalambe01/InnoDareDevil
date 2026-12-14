@@ -4,10 +4,10 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "primary-button border border-transparent",
-  secondary: "secondary-button border border-white/15 bg-white/[.025]",
-  ghost: "text-white/70 hover:bg-white/[.06] hover:text-white",
-  danger: "border border-rose-400/25 bg-rose-400/10 text-rose-200 hover:bg-rose-400/15",
+  primary: "primary-button border border-transparent bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400",
+  secondary: "secondary-button border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 dark:border-white/15 dark:bg-white/[.025] dark:text-slate-100 dark:hover:bg-white/[.06]",
+  ghost: "text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-white/70 dark:hover:bg-white/[.06] dark:hover:text-white",
+  danger: "border border-rose-500/30 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-400/25 dark:bg-rose-400/10 dark:text-rose-200 dark:hover:bg-rose-400/15",
 };
 
 const sizes: Record<ButtonSize, string> = {

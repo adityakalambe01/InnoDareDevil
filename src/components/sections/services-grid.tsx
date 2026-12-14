@@ -100,7 +100,7 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
       <div>
         <div>
           <span className="eyebrow-line">02 // Practice Areas</span>
-          <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 md:text-[2.5rem]">
+          <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white md:text-[2.5rem]">
             Engineering Services.
           </h2>
         </div>
@@ -111,26 +111,26 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
               id={svc.slug}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs"
+              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs dark:border-white/10 dark:bg-[#0d111a]"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">
                     <Code2 className="h-5 w-5" />
                   </div>
-                  <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-indigo-700">
+                  <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                     {String(idx + 1).padStart(2, "0")} · {svc.categoryName || "Engineering"}
                   </span>
                 </div>
-                <h3 className="mt-4 text-[1.28rem] font-bold text-slate-950">{svc.title}</h3>
-                <p className="mt-2 text-[0.93rem] text-slate-600">{svc.summary}</p>
+                <h3 className="mt-4 text-[1.28rem] font-bold text-slate-950 dark:text-white">{svc.title}</h3>
+                <p className="mt-2 text-[0.93rem] text-slate-600 dark:text-slate-400">{svc.summary}</p>
               </div>
               {svc.technologies && svc.technologies.length > 0 && (
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {svc.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[0.72rem] font-medium text-slate-700"
+                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[0.72rem] font-medium text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
                     >
                       {tech}
                     </span>
@@ -151,12 +151,12 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
           <span className="eyebrow-line">02 // Practice Areas</span>
-          <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 md:text-[2.5rem]">
+          <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white md:text-[2.5rem]">
             Six Core Engineering Tracks.
           </h2>
         </div>
         <div
-          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5"
+          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-[#0d111a]"
           role="tablist"
           aria-label="Filter Services"
         >
@@ -173,8 +173,8 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
               className={cn(
                 "rounded-lg px-3.5 py-1.5 text-[0.84rem] font-semibold transition",
                 filter === id
-                  ? "bg-slate-950 text-white"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                  ? "bg-slate-950 text-white dark:bg-indigo-600 dark:text-white"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               )}
             >
               {label}
@@ -193,7 +193,7 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
               layout
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs"
+              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs dark:border-white/10 dark:bg-[#0d111a]"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -201,10 +201,10 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
                     className={cn(
                       "flex h-10 w-10 items-center justify-center rounded-xl",
                       item.tone === "sky"
-                        ? "bg-sky-50 text-sky-600"
+                        ? "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300"
                         : item.tone === "emerald"
-                        ? "bg-emerald-50 text-emerald-600"
-                        : "bg-indigo-50 text-indigo-600"
+                        ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300"
+                        : "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300"
                     )}
                   >
                     <Icon className="h-5 w-5" />
@@ -213,20 +213,20 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
                     className={cn(
                       "rounded-full px-2.5 py-1 font-mono text-[0.7rem] font-semibold",
                       item.tone === "emerald"
-                        ? "bg-emerald-50 text-emerald-700"
+                        ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
                         : item.tone === "sky"
-                        ? "bg-slate-100 text-slate-700"
-                        : "bg-indigo-50 text-indigo-700"
+                        ? "bg-slate-100 text-slate-700 dark:bg-sky-500/15 dark:text-sky-300"
+                        : "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
                     )}
                   >
                     {item.badge}
                   </span>
                 </div>
-                <h3 className="mt-4 text-[1.28rem] font-bold text-slate-950">{item.title}</h3>
-                <p className="mt-2 text-[0.93rem] text-slate-600">{item.desc}</p>
-                <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-[0.82rem]">
-                  <div className="font-semibold text-slate-950">{item.boxTitle}</div>
-                  <div className="mt-1 font-mono text-[0.76rem] text-slate-600">
+                <h3 className="mt-4 text-[1.28rem] font-bold text-slate-950 dark:text-white">{item.title}</h3>
+                <p className="mt-2 text-[0.93rem] text-slate-600 dark:text-slate-400">{item.desc}</p>
+                <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-[0.82rem] dark:border-white/10 dark:bg-white/[0.03]">
+                  <div className="font-semibold text-slate-950 dark:text-white">{item.boxTitle}</div>
+                  <div className="mt-1 font-mono text-[0.76rem] text-slate-600 dark:text-slate-400">
                     {item.boxText}
                   </div>
                 </div>
@@ -235,7 +235,7 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
                 {item.chips.map((c) => (
                   <span
                     key={c}
-                    className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[0.72rem] font-medium text-slate-700"
+                    className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[0.72rem] font-medium text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
                   >
                     {c}
                   </span>

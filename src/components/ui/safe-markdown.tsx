@@ -26,14 +26,14 @@ function renderInline(text: string): ReactNode[] {
       parts.push(
         <code
           key={key++}
-          className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.86em] text-indigo-700"
+          className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.86em] text-indigo-700 dark:bg-white/10 dark:text-indigo-300"
         >
           {token.slice(1, -1)}
         </code>,
       );
     } else if (token.startsWith("**") && token.endsWith("**")) {
       parts.push(
-        <strong key={key++} className="font-semibold text-slate-950">
+        <strong key={key++} className="font-semibold text-slate-950 dark:text-white">
           {token.slice(2, -2)}
         </strong>,
       );
@@ -47,7 +47,7 @@ function renderInline(text: string): ReactNode[] {
             href={m[2]}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
-            className="font-medium text-indigo-600 underline hover:text-indigo-700"
+            className="font-medium text-indigo-600 underline hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
             {m[1]}
           </a>,
@@ -95,7 +95,7 @@ export function SafeMarkdown({ content }: { content: string }) {
 
     if (/^###\s+/.test(line)) {
       blocks.push(
-        <h3 key={key++} className="mt-7 text-[1.25rem] font-bold text-slate-950">
+        <h3 key={key++} className="mt-7 text-[1.25rem] font-bold text-slate-950 dark:text-white">
           {renderInline(line.replace(/^###\s+/, ""))}
         </h3>,
       );
@@ -105,7 +105,7 @@ export function SafeMarkdown({ content }: { content: string }) {
 
     if (/^##\s+/.test(line)) {
       blocks.push(
-        <h2 key={key++} className="mt-9 text-[1.5rem] font-bold text-slate-950">
+        <h2 key={key++} className="mt-9 text-[1.5rem] font-bold text-slate-950 dark:text-white">
           {renderInline(line.replace(/^##\s+/, ""))}
         </h2>,
       );
@@ -115,7 +115,7 @@ export function SafeMarkdown({ content }: { content: string }) {
 
     if (/^#\s+/.test(line)) {
       blocks.push(
-        <h2 key={key++} className="mt-10 text-[1.75rem] font-extrabold text-slate-950">
+        <h2 key={key++} className="mt-10 text-[1.75rem] font-extrabold text-slate-950 dark:text-white">
           {renderInline(line.replace(/^#\s+/, ""))}
         </h2>,
       );
@@ -127,7 +127,7 @@ export function SafeMarkdown({ content }: { content: string }) {
       blocks.push(
         <blockquote
           key={key++}
-          className="border-l-4 border-indigo-500 bg-indigo-50/50 py-2 pl-4 italic text-slate-700"
+          className="border-l-4 border-indigo-500 bg-indigo-50/50 py-2 pl-4 italic text-slate-700 dark:border-indigo-400 dark:bg-indigo-500/10 dark:text-slate-300"
         >
           {renderInline(line.replace(/^>\s+/, ""))}
         </blockquote>,
@@ -143,7 +143,7 @@ export function SafeMarkdown({ content }: { content: string }) {
         i++;
       }
       blocks.push(
-        <ul key={key++} className="list-disc space-y-1.5 pl-6 text-slate-700">
+        <ul key={key++} className="list-disc space-y-1.5 pl-6 text-slate-700 dark:text-slate-300">
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item)}</li>
           ))}
@@ -158,7 +158,7 @@ export function SafeMarkdown({ content }: { content: string }) {
     }
 
     blocks.push(
-      <p key={key++} className="leading-[1.8] text-slate-700">
+      <p key={key++} className="leading-[1.8] text-slate-700 dark:text-slate-300">
         {renderInline(line)}
       </p>,
     );

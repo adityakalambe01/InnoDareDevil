@@ -52,7 +52,7 @@ export function InquiryControls({
       </Select>
       <label className="sr-only" htmlFor={`inquiry-note-${id}`}>Add internal note</label>
       <Textarea id={`inquiry-note-${id}`} maxLength={5000} onChange={(event) => setNote(event.target.value)} placeholder="Add an internal note…" rows={2} value={note} />
-      <div className="flex items-center gap-3"><Button disabled={busy || (nextStatus === status && !note.trim())} onClick={save} size="sm">{busy ? "Saving…" : "Save"}</Button><p aria-live="polite" className="text-xs text-white/50" role="status">{feedback}</p></div>
+      <div className="flex items-center gap-3"><Button disabled={busy || (nextStatus === status && !note.trim())} onClick={save} size="sm">{busy ? "Saving…" : "Save"}</Button><p aria-live="polite" className="text-xs text-slate-500 dark:text-white/50" role="status">{feedback}</p></div>
     </div>
   );
 }
