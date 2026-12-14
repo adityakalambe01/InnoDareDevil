@@ -45,14 +45,14 @@ export function MaintenanceView({
 
             {eta && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[0.72rem] font-semibold text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
-                <Clock className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                <Clock className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
                 ETA: {eta}
               </span>
             )}
           </div>
 
           <div className="mt-7 flex items-start gap-4">
-            <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-indigo-200 bg-indigo-50 text-indigo-600 dark:border-indigo-400/30 dark:bg-indigo-500/15 dark:text-indigo-300 sm:flex">
+            <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-red-200 bg-red-50 text-red-600 dark:border-red-500/45/30 dark:bg-red-500/15 dark:text-red-300 sm:flex">
               <Wrench className="h-5 w-5" />
             </div>
             <div>
@@ -115,7 +115,7 @@ export function MaintenanceView({
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-white/10">
             <a
               href="mailto:hello@innodaredevil.com"
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-indigo-600 px-4 text-[0.86rem] font-semibold text-white transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-indigo-600 px-4 text-[0.86rem] font-semibold text-white transition hover:bg-indigo-700 dark:bg-red-500 dark:hover:bg-red-400"
             >
               <Mail className="h-4 w-4" />
               Contact Engineering Support
@@ -132,7 +132,7 @@ export function MaintenanceView({
               )}
               <Link
                 href="/admin/login"
-                className="font-mono text-[0.78rem] font-semibold text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+                className="font-mono text-[0.78rem] font-semibold text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400"
               >
                 Admin Sign In →
               </Link>

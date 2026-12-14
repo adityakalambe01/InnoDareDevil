@@ -42,7 +42,7 @@ export default function TermsPage() {
             <h2 className="text-[1.2rem] font-bold text-slate-950">3. Contact</h2>
             <p className="mt-2">
               Questions regarding these terms may be directed to{" "}
-              <a href="mailto:hello@innodaredevil.com" className="font-semibold text-indigo-600 underline">
+              <a href="mailto:hello@innodaredevil.com" className="font-semibold text-red-600 underline">
                 hello@innodaredevil.com
               </a>
               .

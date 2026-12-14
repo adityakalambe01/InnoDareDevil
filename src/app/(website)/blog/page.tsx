@@ -84,7 +84,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
               <Link
                 key={post._id.toString()}
                 href={`/blog/${post.slug}`}
-                className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
+                className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-red-500/45 hover:shadow-md"
               >
                 <div>
                   <h2 className="text-[1.15rem] font-bold text-slate-950">{post.title}</h2>
@@ -92,7 +92,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                     {post.excerpt}
                   </p>
                 </div>
-                <span className="mt-5 text-[0.84rem] font-semibold text-indigo-600">
+                <span className="mt-5 text-[0.84rem] font-semibold text-red-600">
                   Read article →
                 </span>
               </Link>
@@ -106,7 +106,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
             <p className="mt-2 text-[0.92rem] text-slate-600">
               {q ? "Try a broader term." : "Published writing will appear here. Meanwhile, explore "}
               {!q && (
-                <Link href="/insights" className="font-semibold text-indigo-600 hover:underline">
+                <Link href="/insights" className="font-semibold text-red-600 hover:underline">
                   Engineering Insights →
                 </Link>
               )}

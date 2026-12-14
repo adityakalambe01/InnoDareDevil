@@ -312,9 +312,9 @@ export function PublicNav() {
                             key={item.title}
                             href={item.href}
                             onClick={() => setMega(null)}
-                            className="flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-indigo-400/50 dark:hover:bg-indigo-500/10"
+                            className="flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition hover:border-red-500/45 hover:bg-red-50/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-red-500/60/50 dark:hover:bg-red-500/10"
                           >
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-300">
                               <Icon className="h-4 w-4" />
                             </div>
                             <div>
@@ -339,7 +339,7 @@ export function PublicNav() {
                       <Link
                         href="/services"
                         onClick={() => setMega(null)}
-                        className="font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                        className="font-bold text-red-600 hover:underline dark:text-red-400"
                       >
                         Explore Full Services Page →
                       </Link>

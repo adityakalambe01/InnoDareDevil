@@ -110,7 +110,7 @@ export default async function AdminInquiriesPage({
         <Link
           href={`/admin/inquiries?type=${type}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
           className={`rounded-full border px-3 py-1 text-xs font-semibold ${
-            !status ? "border-indigo-400 bg-indigo-500/20 text-white" : "border-white/15 text-slate-300"
+            !status ? "border-red-500/45 bg-red-500/20 text-white" : "border-white/15 text-slate-300"
           }`}
         >
           All ({total})
@@ -120,7 +120,7 @@ export default async function AdminInquiriesPage({
             key={s}
             href={`/admin/inquiries?type=${type}&status=${s}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
             className={`rounded-full border px-3 py-1 text-xs font-semibold ${
-              status === s ? "border-indigo-400 bg-indigo-500/20 text-white" : "border-white/15 text-slate-300"
+              status === s ? "border-red-500/45 bg-red-500/20 text-white" : "border-white/15 text-slate-300"
             }`}
           >
             {s.replaceAll("-", " ")}
@@ -144,7 +144,7 @@ export default async function AdminInquiriesPage({
                 <TableRow key={item.id}>
                   <TableCell className="min-w-56 align-top">
                     <p className="font-medium text-white">{item.fullName}</p>
-                    <a className="mt-1 block text-violet-200 hover:underline" href={`mailto:${encodeURIComponent(item.email)}`}>
+                    <a className="mt-1 block text-orange-200 hover:underline" href={`mailto:${encodeURIComponent(item.email)}`}>
                       {item.email}
                     </a>
                     {item.phone && <p className="mt-1 text-xs text-white/50">{item.phone}</p>}
@@ -162,7 +162,7 @@ export default async function AdminInquiriesPage({
                     <p className="whitespace-pre-wrap text-white/70">{item.message}</p>
                     {item.notes.length > 0 && (
                       <details className="mt-4">
-                        <summary className="cursor-pointer text-xs text-violet-200">
+                        <summary className="cursor-pointer text-xs text-orange-200">
                           Internal notes ({item.notes.length})
                         </summary>
                         <ul className="mt-2 space-y-2">

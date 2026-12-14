@@ -58,7 +58,7 @@ export default async function PortfolioProjectPage({
               </span>
             )}
             {project.clientNameApproved && project.clientName && (
-              <span className="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 font-mono text-[0.72rem] font-semibold text-indigo-200">
+              <span className="rounded-full border border-red-500/45/30 bg-red-500/15 px-3 py-1 font-mono text-[0.72rem] font-semibold text-red-200">
                 Client: {project.clientName}
               </span>
             )}
@@ -134,7 +134,7 @@ export default async function PortfolioProjectPage({
                   <Link
                     key={item._id.toString()}
                     href={`/portfolio/${item.slug}`}
-                    className="rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:border-indigo-300 hover:bg-white hover:shadow-md"
+                    className="rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:border-red-500/45 hover:bg-white hover:shadow-md"
                   >
                     {item.isSample && (
                       <span className="mb-2 inline-block rounded-full bg-amber-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-amber-700">

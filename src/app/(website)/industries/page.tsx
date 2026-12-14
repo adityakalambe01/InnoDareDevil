@@ -35,7 +35,7 @@ export default async function IndustriesPage() {
               key={industry.name}
               className="rounded-[16px] border border-slate-200 bg-slate-50/80 p-5 shadow-xs"
             >
-              <div className="font-mono text-[0.68rem] font-bold text-indigo-600">
+              <div className="font-mono text-[0.68rem] font-bold text-red-600">
                 {String(index + 1).padStart(2, "0")} {"//"} {industry.tag}
               </div>
               <div className="mt-1.5 text-[1rem] font-bold text-slate-950">{industry.name}</div>

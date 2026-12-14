@@ -117,7 +117,7 @@ export function WorkCaseFrame() {
             className="grid lg:grid-cols-2"
           >
             <div className="p-8">
-              <span className="inline-block rounded-full bg-indigo-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-indigo-700">
+              <span className="inline-block rounded-full bg-red-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-700">
                 LIVE PRODUCT · OBSERVABILITY
               </span>
               <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950 dark:text-white">
@@ -293,7 +293,7 @@ export function ProductionStackGrid() {
                   ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
                   : item.tag === "infra"
                   ? "bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-300"
-                  : "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+                  : "bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300"
               )}
             >
               {item.badge}

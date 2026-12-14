@@ -81,8 +81,8 @@ const NOTES: InsightNote[] = [
     badge: "NEXT.JS + MONGODB · SECURITY",
     sub: "Trust Boundaries · RBAC · Rate Limits",
     gradient: "linear-gradient(135deg, #11111e, #241b57)",
-    pillColor: "border-indigo-400/30 bg-indigo-500/15 text-indigo-200",
-    subColor: "text-indigo-200",
+    pillColor: "border-red-500/45/30 bg-red-500/15 text-red-200",
+    subColor: "text-red-200",
     title: "Enforcing Server-Side Trust Boundaries in CMS & SaaS Backends",
     excerpt:
       "Patterns for strict Zod boundary validation, persistent MongoDB rate limiting, SHA-256 hashed HTTP-only sessions, and origin checks across public forms and admin APIs.",

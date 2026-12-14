@@ -98,9 +98,9 @@ export default async function AdminDashboardPage() {
   ];
 
   const chartBars = [
-    { label: "Services", count: services, color: "bg-indigo-600 dark:bg-indigo-400" },
+    { label: "Services", count: services, color: "bg-indigo-600 dark:bg-red-400" },
     { label: "Products", count: products, color: "bg-emerald-600 dark:bg-emerald-400" },
-    { label: "Portfolio", count: portfolio, color: "bg-violet-600 dark:bg-violet-400" },
+    { label: "Portfolio", count: portfolio, color: "bg-orange-600 dark:bg-orange-400" },
     { label: "Blog", count: posts, color: "bg-sky-600 dark:bg-sky-400" },
     { label: "FAQs", count: faqs, color: "bg-amber-500 dark:bg-amber-400" },
     { label: "Inquiries", count: totalInquiries, color: "bg-red-600 dark:bg-red-400" },
@@ -189,7 +189,7 @@ export default async function AdminDashboardPage() {
             </div>
             <Link
               href="/admin/system"
-              className="text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+              className="text-xs font-medium text-red-600 hover:underline dark:text-red-400"
             >
               System Settings →
             </Link>
@@ -231,7 +231,7 @@ export default async function AdminDashboardPage() {
             </div>
             <Link
               href="/admin/inquiries"
-              className="text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+              className="text-xs font-medium text-red-600 hover:underline dark:text-red-400"
             >
               View all →
             </Link>

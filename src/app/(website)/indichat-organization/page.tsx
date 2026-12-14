@@ -188,7 +188,7 @@ export default function IndiChatOrganizationPage() {
             </div>
 
             <div className="rounded-[18px] border border-slate-200 bg-white p-7 shadow-xs">
-              <span className="inline-block rounded-full bg-indigo-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-indigo-700">
+              <span className="inline-block rounded-full bg-red-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-700">
                 IN ACTIVE DEVELOPMENT
               </span>
               <h3 className="mt-4 text-[1.2rem] font-bold text-slate-950">

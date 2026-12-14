@@ -209,7 +209,7 @@ export default async function HomePage() {
                 IndiChat Org, IndiChat, Heartbeat &amp; GitSQL
               </div>
             </div>
-            <div className="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-xs dark:border-emerald-400/35 dark:from-emerald-500/15 dark:to-[#0d0f18]">
+            <div className="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-xs dark:border-emerald-400/35 dark:from-emerald-500/15 dark:to-[#0b0408]">
               <div className="font-mono text-[0.7rem] font-bold text-emerald-700 dark:text-emerald-300">
                 02 // FLAGSHIP HIGHLIGHT
               </div>
@@ -231,8 +231,8 @@ export default async function HomePage() {
                 Dedicated squads &amp; rapid architecture scoping
               </div>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-300 dark:border-white/10 dark:bg-[#0d0f18]/90 dark:backdrop-blur-md dark:hover:border-indigo-400/40">
-              <div className="font-mono text-[0.7rem] font-bold text-indigo-600 dark:text-indigo-300">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-red-500/45 dark:border-white/10 dark:bg-[#0b0408]/90 dark:backdrop-blur-md dark:hover:border-red-500/60/40">
+              <div className="font-mono text-[0.7rem] font-bold text-red-600 dark:text-red-300">
                 04 // GUARANTEE
               </div>
               <div className="mt-1 text-[1.15rem] font-bold text-slate-950 dark:text-white">
@@ -285,10 +285,10 @@ export default async function HomePage() {
                 key={card.code}
                 className={
                   card.tone === "crimson"
-                    ? "relative overflow-hidden rounded-[20px] border border-red-200 bg-gradient-to-br from-red-50/70 to-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-red-400 dark:border-red-500/25 dark:from-[#120b10] dark:to-[#07080d] dark:text-white dark:hover:border-red-500/75 dark:hover:shadow-[0_22px_50px_-14px_rgba(239,68,68,0.28)]"
+                    ? "relative overflow-hidden rounded-[20px] border border-red-200 bg-gradient-to-br from-red-50/70 to-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-red-400 dark:border-red-500/25 dark:from-[#120b10] dark:to-[#050205] dark:text-white dark:hover:border-red-500/75 dark:hover:shadow-[0_22px_50px_-14px_rgba(239,68,68,0.28)]"
                     : card.tone === "amber"
-                      ? "relative overflow-hidden rounded-[20px] border border-amber-200 bg-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-amber-400 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0d0f18] dark:to-[#07080d] dark:text-white dark:hover:border-amber-400/60"
-                      : "relative overflow-hidden rounded-[20px] border border-indigo-200 bg-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-indigo-400 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0d0f18] dark:to-[#07080d] dark:text-white dark:hover:border-indigo-400/60"
+                      ? "relative overflow-hidden rounded-[20px] border border-amber-200 bg-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-amber-400 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0b0408] dark:to-[#050205] dark:text-white dark:hover:border-amber-400/60"
+                      : "relative overflow-hidden rounded-[20px] border border-red-200 bg-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-red-500/60 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0b0408] dark:to-[#050205] dark:text-white dark:hover:border-red-500/60/60"
                 }
               >
                 <span
@@ -297,7 +297,7 @@ export default async function HomePage() {
                       ? "inline-block rounded-full border border-red-200 bg-red-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-700 dark:border-red-400/40 dark:bg-red-500/15 dark:text-red-300"
                       : card.tone === "amber"
                         ? "inline-block rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-300"
-                        : "inline-block rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-indigo-700 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-200"
+                        : "inline-block rounded-full border border-red-200 bg-red-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-700 dark:border-red-500/45/35 dark:bg-red-500/15 dark:text-red-200"
                   }
                 >
                   {card.code}
@@ -324,7 +324,7 @@ export default async function HomePage() {
                         ? "rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-emerald-700"
                         : g.tone === "crimson"
                           ? "rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-red-700"
-                          : "rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-indigo-700"
+                          : "rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-red-700"
                     }
                   >
                     {g.badge}
@@ -369,21 +369,21 @@ export default async function HomePage() {
                 <StaggerItem key={svc.id}>
                   <Link
                     href={`/services#${svc.slug}`}
-                    className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
+                    className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-red-500/45 hover:shadow-md"
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
                           <Code2 className="h-5 w-5" />
                         </div>
-                        <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-indigo-700">
+                        <span className="rounded-full bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-red-700">
                           {String(idx + 1).padStart(2, "0")} · Published
                         </span>
                       </div>
                       <h3 className="mt-4 text-[1.15rem] font-bold text-slate-950">{svc.title}</h3>
                       <p className="mt-2 text-[0.92rem] text-slate-600">{svc.summary}</p>
                     </div>
-                    <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[0.75rem] text-indigo-600">
+                    <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[0.75rem] text-red-600">
                       sortOrder: {svc.sortOrder} · Explore →
                     </div>
                   </Link>
@@ -394,14 +394,14 @@ export default async function HomePage() {
                 <StaggerItem>
               <Link
                 href="/services#product-engineering"
-                className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
+                className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-red-500/45 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
                       <Code2 className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-indigo-700">
+                    <span className="rounded-full bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-red-700">
                       01 · MVP &amp; Scale
                     </span>
                   </div>
@@ -428,14 +428,14 @@ export default async function HomePage() {
             <StaggerItem>
               <Link
                 href="/services#saas"
-                className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
+                className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-red-500/45 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
                       <LayoutGrid className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-indigo-700">
+                    <span className="rounded-full bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-red-700">
                       02 · Multi-Tenant
                     </span>
                   </div>
@@ -448,7 +448,7 @@ export default async function HomePage() {
                 <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[0.75rem]">
                   <div className="flex justify-between">
                     <span className="text-slate-600">tenant_rbac</span>
-                    <span className="font-bold text-indigo-600">SHA-256 LOG</span>
+                    <span className="font-bold text-red-600">SHA-256 LOG</span>
                   </div>
                   <div className="mt-2 flex gap-1.5 text-[0.68rem]">
                     <span className="rounded border border-slate-200 bg-white px-2 py-0.5">Admin</span>
@@ -462,14 +462,14 @@ export default async function HomePage() {
             <StaggerItem>
               <Link
                 href="/services#ai"
-                className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
+                className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-red-500/45 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
                       <Cpu className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-indigo-700">
+                    <span className="rounded-full bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-red-700">
                       03 · RAG &amp; Agents
                     </span>
                   </div>
@@ -484,7 +484,7 @@ export default async function HomePage() {
                 <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[0.75rem]">
                   <div className="flex justify-between">
                     <span className="text-slate-600">rag.grounding</span>
-                    <span className="font-bold text-violet-600">CITED SOURCES</span>
+                    <span className="font-bold text-orange-600">CITED SOURCES</span>
                   </div>
                   <div className="mt-2 text-slate-600">Query → Vector Index → Verified Context</div>
                 </div>
@@ -565,14 +565,14 @@ export default async function HomePage() {
                 <StaggerItem>
               <Link
                 href="/services#squads"
-                className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
+                className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-red-500/45 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
                       <Users className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-indigo-700">
+                    <span className="rounded-full bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-red-700">
                       06 · Teams &amp; QA
                     </span>
                   </div>
@@ -745,7 +745,7 @@ export default async function HomePage() {
                   Native desktop &amp; mobile org apps, file vaults &amp; IT logout console
                 </div>
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-[0.86rem] text-slate-300">
-                  <strong className="mb-1 block text-indigo-400">◌ Upcoming Roadmap</strong>
+                  <strong className="mb-1 block text-red-400">◌ Upcoming Roadmap</strong>
                   Automatic meeting recaps, no-code approval forms &amp; partner rooms
                 </div>
               </div>
@@ -935,7 +935,7 @@ export default async function HomePage() {
                         ? "inline-block rounded-full border border-red-200 bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-red-700"
                         : s.tone === "emerald"
                           ? "inline-block rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-emerald-700"
-                          : "inline-block rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-indigo-700"
+                          : "inline-block rounded-full border border-red-200 bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-red-700"
                     }
                   >
                     {s.step}
@@ -1034,7 +1034,7 @@ export default async function HomePage() {
             ).map((cs) => (
               <article
                 key={cs.title}
-                className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-7 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300"
+                className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-7 shadow-xs transition hover:-translate-y-0.5 hover:border-red-500/45"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -1044,7 +1044,7 @@ export default async function HomePage() {
                           ? "rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-emerald-700"
                           : cs.tone === "crimson"
                             ? "rounded-full bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-red-700"
-                            : "rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-indigo-700"
+                            : "rounded-full bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-red-700"
                       }
                     >
                       {cs.tag}
@@ -1072,7 +1072,7 @@ export default async function HomePage() {
                   <Link
                     key={proj.id}
                     href={`/portfolio/${proj.slug}`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-indigo-600 hover:border-indigo-300 hover:underline"
+                    className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-red-600 hover:border-red-500/45 hover:underline"
                   >
                     {proj.title}
                     {proj.isSample && (
@@ -1196,7 +1196,7 @@ export default async function HomePage() {
               <Link
                 key={post.title}
                 href={post.href}
-                className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300"
+                className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-red-500/45"
               >
                 <div>
                   <span className="rounded-full bg-slate-100 px-2.5 py-1 font-mono text-[0.68rem] font-bold text-slate-700">
@@ -1205,7 +1205,7 @@ export default async function HomePage() {
                   <h3 className="mt-3.5 text-[1.08rem] font-bold text-slate-950">{post.title}</h3>
                   <p className="mt-2 text-[0.88rem] text-slate-600">{post.desc}</p>
                 </div>
-                <span className="mt-4 font-mono text-[0.76rem] font-semibold text-indigo-600">
+                <span className="mt-4 font-mono text-[0.76rem] font-semibold text-red-600">
                   Read Perspective →
                 </span>
               </Link>

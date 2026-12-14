@@ -39,7 +39,7 @@ export default async function FaqPage() {
               </h2>
               <p className="mt-2 text-[0.92rem] text-slate-600">
                 Published FAQs from MongoDB will appear here. Meanwhile, see our{" "}
-                <Link href="/about#faq" className="font-semibold text-indigo-600 hover:underline">
+                <Link href="/about#faq" className="font-semibold text-red-600 hover:underline">
                   About FAQ
                 </Link>
                 .

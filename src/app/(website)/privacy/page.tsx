@@ -44,7 +44,7 @@ export default function PrivacyPage() {
             <p className="mt-2">
               Admin access is protected with bcrypt password hashing, SHA-256 opaque HTTP-only
               sessions, and role-based access control. Contact{" "}
-              <a href="mailto:hello@innodaredevil.com" className="font-semibold text-indigo-600 underline">
+              <a href="mailto:hello@innodaredevil.com" className="font-semibold text-red-600 underline">
                 hello@innodaredevil.com
               </a>{" "}
               for deletion requests.

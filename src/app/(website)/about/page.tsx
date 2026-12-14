@@ -101,7 +101,7 @@ export default function AboutPage() {
                         ? "flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
                         : c.tone === "sky"
                         ? "flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600"
-                        : "flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                        : "flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600"
                     }
                   >
                     <Icon className="h-5 w-5" />
@@ -145,7 +145,7 @@ export default function AboutPage() {
             </h2>
             <p className="mt-2 max-w-[600px] text-slate-400">
               Active software, AI, and product opportunities publish directly via MongoDB to
-              <code className="mx-1 font-mono text-indigo-300">/careers</code> when hiring opens.
+              <code className="mx-1 font-mono text-red-300">/careers</code> when hiring opens.
             </p>
           </div>
           <Link

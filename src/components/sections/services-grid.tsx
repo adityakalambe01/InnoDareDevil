@@ -115,10 +115,10 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-300">
                     <Code2 className="h-5 w-5" />
                   </div>
-                  <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                  <span className="rounded-full bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-red-700 dark:bg-red-500/15 dark:text-red-300">
                     {String(idx + 1).padStart(2, "0")} · {svc.categoryName || "Engineering"}
                   </span>
                 </div>
@@ -204,7 +204,7 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
                         ? "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300"
                         : item.tone === "emerald"
                         ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300"
-                        : "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300"
+                        : "bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-300"
                     )}
                   >
                     <Icon className="h-5 w-5" />
@@ -216,7 +216,7 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
                         ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
                         : item.tone === "sky"
                         ? "bg-slate-100 text-slate-700 dark:bg-sky-500/15 dark:text-sky-300"
-                        : "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+                        : "bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300"
                     )}
                   >
                     {item.badge}

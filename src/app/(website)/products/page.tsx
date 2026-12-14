@@ -183,7 +183,7 @@ export default async function ProductsPage() {
                 {GITSQL_PLANS.map(([plan, price, dbs, storage, seats]) => (
                   <tr key={plan} className="hover:bg-slate-50/70">
                     <td className="px-5 py-4 font-bold text-slate-950">{plan}</td>
-                    <td className="px-5 py-4 font-mono font-semibold text-indigo-600">{price}</td>
+                    <td className="px-5 py-4 font-mono font-semibold text-red-600">{price}</td>
                     <td className="px-5 py-4 text-slate-700">{dbs}</td>
                     <td className="px-5 py-4 text-slate-700">{storage}</td>
                     <td className="px-5 py-4 text-slate-600">{seats}</td>

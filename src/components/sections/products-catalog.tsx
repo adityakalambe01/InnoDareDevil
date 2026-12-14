@@ -191,7 +191,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
               setLifecycle("all");
               setQuery("");
             }}
-            className="mt-3 text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+            className="mt-3 text-sm font-semibold text-red-600 hover:underline dark:text-red-400"
           >
             Reset filters
           </button>
@@ -214,7 +214,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
                       "inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[0.7rem] font-bold uppercase",
                       p.lifecycleStatus === "live"
                         ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-                        : "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+                        : "bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300"
                     )}
                   >
                     {p.lifecycleStatus === "live" && (

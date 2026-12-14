@@ -118,7 +118,7 @@ export function AdminShell({
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+              className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-red-600 hover:underline dark:text-red-400"
             >
               View Live Website
               <ExternalLink className="h-3 w-3" />
@@ -134,7 +134,7 @@ export function AdminShell({
             className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex w-72 flex-col border-r border-slate-200 bg-white dark:border-white/10 dark:bg-[#0b0e16]">
+          <aside className="relative z-10 flex w-72 flex-col border-r border-slate-200 bg-white dark:border-white/10 dark:bg-[#0b0408]">
             <div className="flex h-14 items-center justify-between border-b border-slate-200 px-5 dark:border-white/10">
               <span className="text-sm font-bold">InnoDareDevil Admin</span>
               <button

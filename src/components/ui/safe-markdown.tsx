@@ -26,7 +26,7 @@ function renderInline(text: string): ReactNode[] {
       parts.push(
         <code
           key={key++}
-          className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.86em] text-indigo-700 dark:bg-white/10 dark:text-indigo-300"
+          className="rounded bg-red-50 px-1.5 py-0.5 font-mono text-[0.86em] text-red-700 dark:bg-red-500/15 dark:text-red-300"
         >
           {token.slice(1, -1)}
         </code>,
@@ -47,7 +47,7 @@ function renderInline(text: string): ReactNode[] {
             href={m[2]}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
-            className="font-medium text-indigo-600 underline hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+            className="font-medium text-red-600 underline hover:text-red-700 dark:text-red-400 dark:hover:text-orange-300"
           >
             {m[1]}
           </a>,
@@ -85,7 +85,7 @@ export function SafeMarkdown({ content }: { content: string }) {
       blocks.push(
         <pre
           key={key++}
-          className="overflow-x-auto rounded-xl bg-[#0b101b] p-4 font-mono text-[0.84rem] leading-relaxed text-slate-200"
+          className="overflow-x-auto rounded-xl border border-red-500/20 bg-[#0b0408] p-4 font-mono text-[0.84rem] leading-relaxed text-zinc-200"
         >
           <code>{codeLines.join("\n")}</code>
         </pre>,
@@ -127,7 +127,7 @@ export function SafeMarkdown({ content }: { content: string }) {
       blocks.push(
         <blockquote
           key={key++}
-          className="border-l-4 border-indigo-500 bg-indigo-50/50 py-2 pl-4 italic text-slate-700 dark:border-indigo-400 dark:bg-indigo-500/10 dark:text-slate-300"
+          className="border-l-4 border-red-500 bg-red-50/50 py-2 pl-4 italic text-slate-700 dark:border-red-400 dark:bg-red-500/10 dark:text-zinc-300"
         >
           {renderInline(line.replace(/^>\s+/, ""))}
         </blockquote>,

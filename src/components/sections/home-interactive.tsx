@@ -71,7 +71,7 @@ export function HeroStageWindow() {
               <div className="grid gap-2.5">
                 <Link
                   href="/services#product-engineering"
-                  className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 transition hover:border-indigo-400/50 hover:bg-white/[0.06]"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 transition hover:border-red-500/60/50 hover:bg-white/[0.06]"
                 >
                   <div>
                     <div className="text-[0.88rem] font-bold text-white">
@@ -81,7 +81,7 @@ export function HeroStageWindow() {
                       Next.js 16 · React · TypeScript · React Native · Electron
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold text-indigo-200">
+                  <span className="shrink-0 rounded-full border border-red-500/45/30 bg-red-500/15 px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold text-red-200">
                     UI / SSR
                   </span>
                 </Link>
@@ -463,7 +463,7 @@ export function TechStackTabs({
           {current.items.map((item) => (
             <div
               key={item.name}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-xs dark:border-red-500/20 dark:bg-[#0b0408] dark:hover:border-indigo-400/60"
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-red-500/60 hover:shadow-xs dark:border-red-500/20 dark:bg-[#0b0408] dark:hover:border-red-500/60/60"
             >
               <span className="text-[0.9rem] font-semibold text-slate-950 dark:text-white">{item.name}</span>
               <span className="font-mono text-[0.68rem] font-semibold text-slate-500 dark:text-slate-400">

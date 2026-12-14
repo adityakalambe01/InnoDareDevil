@@ -35,7 +35,7 @@ export default async function CareersPage() {
               >
                 <div>
                   <Link
-                    className="text-[1.12rem] font-bold text-slate-950 hover:text-indigo-600"
+                    className="text-[1.12rem] font-bold text-slate-950 hover:text-red-600"
                     href={`/careers/${role.slug}`}
                   >
                     {role.title}

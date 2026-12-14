@@ -259,7 +259,7 @@ export function ProductsManager() {
           </button>
         </div>
         {feedback && (
-          <div className="rounded-lg border border-indigo-400/40 bg-indigo-500/15 px-3.5 py-2 text-sm text-indigo-200">
+          <div className="rounded-lg border border-red-500/45/40 bg-red-500/15 px-3.5 py-2 text-sm text-red-200">
             {feedback}
           </div>
         )}
@@ -479,7 +479,7 @@ export function ProductsManager() {
                 <button
                   type="button"
                   onClick={() => setFeatures((f) => [...f, { title: "", description: "" }])}
-                  className="text-indigo-400 hover:underline"
+                  className="text-red-400 hover:underline"
                 >
                   + Add feature
                 </button>

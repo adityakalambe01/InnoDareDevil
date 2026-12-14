@@ -89,7 +89,7 @@ export default async function PortfolioPage({
               <Link
                 key={project._id.toString()}
                 href={`/portfolio/${project.slug}`}
-                className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
+                className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-red-500/45 hover:shadow-md"
               >
                 <div>
                   {project.isSample && (
@@ -102,7 +102,7 @@ export default async function PortfolioPage({
                     {project.summary}
                   </p>
                 </div>
-                <span className="mt-5 text-[0.84rem] font-semibold text-indigo-600">
+                <span className="mt-5 text-[0.84rem] font-semibold text-red-600">
                   Inspect case study →
                 </span>
               </Link>
@@ -116,7 +116,7 @@ export default async function PortfolioPage({
             <p className="mt-2 text-[0.92rem] text-slate-600">
               {q ? "Try a broader term." : "Approved case studies will appear here. Meanwhile, explore "}
               {!q && (
-                <Link href="/work" className="font-semibold text-indigo-600 hover:underline">
+                <Link href="/work" className="font-semibold text-red-600 hover:underline">
                   Work &amp; Architecture →
                 </Link>
               )}

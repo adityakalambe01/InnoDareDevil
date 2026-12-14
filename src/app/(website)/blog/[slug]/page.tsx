@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           <div className="flex flex-wrap gap-2">
             {category?.name && (
-              <span className="rounded-full bg-indigo-50 px-3 py-1 font-mono text-[0.72rem] font-semibold text-indigo-700">
+              <span className="rounded-full bg-red-50 px-3 py-1 font-mono text-[0.72rem] font-semibold text-red-700">
                 {category.name}
               </span>
             )}

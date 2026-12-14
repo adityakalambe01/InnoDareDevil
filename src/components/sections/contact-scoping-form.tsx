@@ -156,7 +156,7 @@ export function ContactScopingForm({
         <h3 className="text-[1.3rem] font-bold text-white">Project Inquiry Form</h3>
         <p className="mt-1 text-[0.84rem] text-slate-400">
           Submits directly to{" "}
-          <code className="font-mono text-indigo-300">POST /api/inquiries/project</code>.
+          <code className="font-mono text-red-300">POST /api/inquiries/project</code>.
         </p>
 
         <form onSubmit={handleSubmit} noValidate className="mt-6">

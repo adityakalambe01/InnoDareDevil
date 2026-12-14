@@ -89,7 +89,7 @@ export default async function WorkPage() {
                 <Link
                   key={c.id}
                   href={`/portfolio/${c.slug}`}
-                  className="rounded-[18px] border border-slate-200 bg-slate-50 p-6 transition hover:border-indigo-300 hover:bg-white hover:shadow-md"
+                  className="rounded-[18px] border border-slate-200 bg-slate-50 p-6 transition hover:border-red-500/45 hover:bg-white hover:shadow-md"
                 >
                   <div className="flex flex-wrap gap-2">
                     {c.isSample && (
@@ -98,7 +98,7 @@ export default async function WorkPage() {
                       </span>
                     )}
                     {c.clientName && (
-                      <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-indigo-700">
+                      <span className="rounded-full bg-red-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-red-700">
                         {c.clientName}
                       </span>
                     )}
