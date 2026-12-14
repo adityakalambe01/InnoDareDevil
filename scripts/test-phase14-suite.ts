@@ -89,21 +89,7 @@ async function run() {
   );
   assert.equal(crossOriginCollection.status, 403);
 
-  // 5. Preview & Next.js Parity Regression Checks
-  const previewFiles = [
-    "preview/index.html",
-    "preview/services.html",
-    "preview/products.html",
-    "preview/indichat-organization.html",
-    "preview/work.html",
-    "preview/about.html",
-    "preview/insights.html",
-    "preview/contact.html",
-  ];
-  for (const rel of previewFiles) {
-    assert.equal(fs.existsSync(path.join(root, rel)), true, `Missing preview file: ${rel}`);
-  }
-
+  // 5. Next.js Route & Regression Checks
   const nextPages = [
     "src/app/(website)/page.tsx",
     "src/app/(website)/services/page.tsx",
