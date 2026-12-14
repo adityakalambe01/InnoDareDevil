@@ -123,7 +123,15 @@ export default async function HomePage() {
     <main id="top" className="flex-1">
       {/* SECTION 00: FEARLESS HERO (INNO · DARE · DEVIL) */}
       <section className="devil-home-hero py-16 text-slate-950 dark:text-white md:py-20">
-        <div className="mx-auto max-w-[1260px] px-6">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 200 200"
+          className="pointer-events-none absolute -right-16 -top-12 h-80 w-80 text-red-500/[0.07] md:right-8 md:h-[26rem] md:w-[26rem]"
+        >
+          <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="8 6" />
+          <polygon points="100,180 38,58 176,128 24,128 162,58" fill="none" stroke="currentColor" strokeWidth="1.3" />
+        </svg>
+        <div className="relative mx-auto max-w-[1260px] px-6">
           <div className="grid items-center gap-10 lg:grid-cols-[1.06fr_0.94fr]">
             <Reveal>
               <div className="mb-5 flex flex-wrap items-center gap-2.5">
@@ -198,47 +206,47 @@ export default async function HomePage() {
 
           {/* KPI STRIP */}
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-red-300 dark:border-red-500/20 dark:bg-[#0b0408]/90 dark:backdrop-blur-md dark:hover:border-red-500/45">
-              <div className="font-mono text-[0.7rem] font-bold text-red-600 dark:text-red-300">
+            <div className="lucifer-panel rounded-2xl border border-red-200 bg-white p-5 shadow-xs dark:border-red-500/25">
+              <div className="font-mono text-[0.7rem] font-bold text-red-600 dark:text-red-400">
                 01 // LIVE PROOF
               </div>
               <div className="mt-1 text-[1.15rem] font-bold text-slate-950 dark:text-white">
                 4 Live Products
               </div>
-              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-slate-400">
+              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-zinc-400">
                 IndiChat Org, IndiChat, Heartbeat &amp; GitSQL
               </div>
             </div>
-            <div className="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-xs dark:border-emerald-400/35 dark:from-emerald-500/15 dark:to-[#0b0408]">
-              <div className="font-mono text-[0.7rem] font-bold text-emerald-700 dark:text-emerald-300">
+            <div className="lucifer-panel rounded-2xl border border-orange-300 bg-gradient-to-br from-orange-50 to-white p-5 shadow-xs dark:border-orange-500/35 dark:from-red-950/50 dark:to-[#0b0408]">
+              <div className="font-mono text-[0.7rem] font-bold text-orange-700 dark:text-amber-300">
                 02 // FLAGSHIP HIGHLIGHT
               </div>
-              <div className="mt-1 text-[1.15rem] font-bold text-emerald-700 dark:text-emerald-300">
+              <div className="mt-1 text-[1.15rem] font-bold text-orange-700 dark:text-orange-300">
                 IndiChat Org (5-in-1)
               </div>
-              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-slate-300">
+              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-zinc-300">
                 Unified E2EE team suite on Web + Roadmap
               </div>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-amber-300 dark:border-red-500/20 dark:bg-[#0b0408]/90 dark:backdrop-blur-md dark:hover:border-amber-400/45">
+            <div className="lucifer-panel rounded-2xl border border-red-200 bg-white p-5 shadow-xs dark:border-red-500/25">
               <div className="font-mono text-[0.7rem] font-bold text-amber-600 dark:text-amber-300">
                 03 // VELOCITY
               </div>
               <div className="mt-1 text-[1.15rem] font-bold text-slate-950 dark:text-white">
                 48-Hr Kickoff
               </div>
-              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-slate-400">
+              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-zinc-400">
                 Dedicated squads &amp; rapid architecture scoping
               </div>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-red-500/45 dark:border-white/10 dark:bg-[#0b0408]/90 dark:backdrop-blur-md dark:hover:border-red-500/60/40">
-              <div className="font-mono text-[0.7rem] font-bold text-red-600 dark:text-red-300">
+            <div className="lucifer-panel rounded-2xl border border-red-200 bg-white p-5 shadow-xs dark:border-red-500/25">
+              <div className="font-mono text-[0.7rem] font-bold text-red-600 dark:text-red-400">
                 04 // GUARANTEE
               </div>
               <div className="mt-1 text-[1.15rem] font-bold text-slate-950 dark:text-white">
                 NDA &amp; 100% IP
               </div>
-              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-slate-400">
+              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-zinc-400">
                 Full repository, infra &amp; schema ownership
               </div>
             </div>
@@ -247,7 +255,7 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION 01: ECOSYSTEM & LIVE PLATFORM TRUST MARQUEE */}
-      <section className="overflow-hidden border-b border-slate-200 bg-slate-50 py-6 dark:border-white/10 dark:bg-[#0a0b12]">
+      <section className="overflow-hidden border-b border-red-200/70 bg-slate-50 py-6 dark:border-red-500/20 dark:bg-[#080306]">
         <div className="mb-3.5 text-center font-mono text-[0.72rem] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
           {marqueeCfg.label}
         </div>

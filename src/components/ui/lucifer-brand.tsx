@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function LuciferLogoMark({ className }: { className?: string }) {
@@ -56,5 +57,59 @@ export function LuciferWordmark({ className }: { className?: string }) {
       </span>
       <span className="text-red-500">Devil</span>
     </span>
+  );
+}
+
+export function LuciferPageHero({
+  eyebrow,
+  title,
+  accentTitle,
+  description,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  accentTitle?: string;
+  description?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="lucifer-hero-glow py-16 text-white md:py-22">
+      {/* Subtle atmospheric devil sigil watermark */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 200"
+        className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 text-red-500/[0.07] md:right-10 md:h-96 md:w-96"
+      >
+        <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="8 6" />
+        <polygon
+          points="100,180 38,58 176,128 24,128 162,58"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.3"
+        />
+      </svg>
+
+      <div className="relative mx-auto max-w-[1260px] px-6">
+        <span className="eyebrow-line eyebrow-crimson-dark">{eyebrow}</span>
+        <h1 className="mt-4 max-w-[820px] text-[2.4rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-white sm:text-[3.2rem]">
+          {title}
+          {accentTitle ? (
+            <>
+              {" "}
+              <span className="bg-gradient-to-r from-red-400 via-orange-400 to-amber-300 bg-clip-text text-transparent">
+                {accentTitle}
+              </span>
+            </>
+          ) : null}
+        </h1>
+        {description ? (
+          <p className="mt-4 max-w-[680px] text-[1.04rem] leading-[1.7] text-zinc-300">
+            {description}
+          </p>
+        ) : null}
+        {children ? <div className="mt-7">{children}</div> : null}
+      </div>
+    </section>
   );
 }

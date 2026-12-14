@@ -56,7 +56,7 @@ export default async function ProductsPage() {
   return (
     <main id="top" className="flex-1">
       {/* Dark Page Hero */}
-      <section className="bg-[#050205] py-16 text-white md:py-22">
+      <section className="lucifer-hero-glow bg-[#050205] py-16 text-white md:py-22">
         <div className="mx-auto max-w-[1260px] px-6">
           <nav className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-400" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white">Home</Link>
@@ -67,7 +67,7 @@ export default async function ProductsPage() {
           <h1 className="mt-3 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-white md:text-[3.5rem]">
             Products Built &amp;
             <br />
-            <span className="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-red-400 via-orange-400 to-amber-300 bg-clip-text text-transparent">
               Shipped In-House.
             </span>
           </h1>

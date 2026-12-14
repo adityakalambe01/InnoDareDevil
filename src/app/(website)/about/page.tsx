@@ -58,7 +58,7 @@ const ABOUT_FAQS = [
 export default function AboutPage() {
   return (
     <main id="top" className="flex-1">
-      <section className="border-b border-slate-200 bg-gradient-to-b from-white to-slate-50 py-16 md:py-22">
+      <section className="lucifer-hero-glow border-b border-red-200/70 bg-gradient-to-b from-white to-red-50/30 py-16 md:py-22">
         <div className="mx-auto max-w-[1260px] px-6">
           <nav className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-500" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-slate-950">Home</Link>
