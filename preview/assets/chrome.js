@@ -13,7 +13,7 @@
       '<div class="container header-inner">' +
         '<a href="index.html" class="brand-lockup" aria-label="InnoDareDevil Home">' +
           '<span class="brand-mark" aria-hidden="true">ID</span>' +
-          '<span>Inno<span style="color: var(--indigo);">Dare</span>Devil</span>' +
+          '<span>Inno<span style="color: var(--indigo);">Dare</span><span style="color: var(--crimson-deep);">Devil</span></span>' +
         '</a>' +
         '<nav class="header-nav" aria-label="Primary Navigation">' +
           '<div class="nav-item-wrap">' +
@@ -113,7 +113,7 @@
           '<div>' +
             '<a href="index.html" class="brand-lockup" style="color: #fff;">' +
               '<span class="brand-mark" aria-hidden="true">ID</span>' +
-              '<span>Inno<span style="color: var(--indigo-light);">Dare</span>Devil</span>' +
+              '<span>Inno<span style="color: var(--indigo-light);">Dare</span><span style="color: #f87171;">Devil</span></span>' +
             '</a>' +
             '<p style="margin-top: 14px; font-size: 0.9rem; max-width: 330px; line-height: 1.65;">' +
               'Dare to Innovate. Build Beyond. Custom software, SaaS, AI &amp; cloud engineering proven by our live platforms.' +

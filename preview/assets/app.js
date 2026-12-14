@@ -80,6 +80,7 @@
 
   setupTabs("data-hero-tab", "hero-pane-");
   setupTabs("data-org-tab", "org-pane-");
+  setupTabs("data-tech-tab", "tech-pane-");
   setupTabs("data-case", null, "data-case-panel");
 
   // 5. Filterable Grids
