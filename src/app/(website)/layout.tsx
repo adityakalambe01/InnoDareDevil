@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { PublicNav } from "@/components/layout/public-nav";
 import { MotionProvider } from "@/components/motion/reveal";
+import { InitialSplashLoader } from "@/components/ui/brand-loader";
 import { getServerEnvironment } from "@/lib/env";
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
@@ -64,6 +65,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
+      <InitialSplashLoader />
       <PublicNav />
       <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
         {children}

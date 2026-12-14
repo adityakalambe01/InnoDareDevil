@@ -117,3 +117,52 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Dark theme toggle support */
+html.dark {
+  color-scheme: dark;
+}
+html.dark body {
+  background: #07090f;
+  color: #f8fafc;
+}
+html.dark header {
+  background-color: rgba(7, 9, 15, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html.dark header a,
+html.dark header button {
+  color: #e2e8f0;
+}
+html.dark #main-content section.bg-white,
+html.dark #main-content main.bg-white {
+  background-color: #07090f !important;
+  color: #f8fafc;
+}
+html.dark #main-content section.bg-slate-50,
+html.dark #main-content main.bg-slate-50 {
+  background-color: #0b101a !important;
+  color: #f8fafc;
+}
+html.dark #main-content .bg-white:not(.bg-indigo-600):not(.bg-emerald-600) {
+  background-color: #0d111a;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html.dark #main-content .bg-slate-50,
+html.dark #main-content .bg-slate-50\/70,
+html.dark #main-content .bg-slate-50\/80 {
+  background-color: #111827;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html.dark #main-content .text-slate-950,
+html.dark #main-content .text-slate-900 {
+  color: #f8fafc !important;
+}
+html.dark #main-content .text-slate-700,
+html.dark #main-content .text-slate-600 {
+  color: #94a3b8 !important;
+}
+html.dark #main-content .border-slate-200,
+html.dark #main-content .border-slate-300 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
