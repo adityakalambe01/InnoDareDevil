@@ -5,7 +5,16 @@ type ServerEnvironment = {
 
 /** Parse and validate server-only configuration at the point it is needed. */
 export function getServerEnvironment(): ServerEnvironment {
-  const configuredUrl = process.env.APP_URL?.trim();
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() || process.env.VERCEL_URL?.trim();
+  const rawConfigured = process.env.APP_URL?.trim();
+  const configuredUrl =
+    rawConfigured && !(process.env.VERCEL === "1" && rawConfigured.startsWith("http://localhost"))
+      ? rawConfigured
+      : vercelHost
+      ? `https://${vercelHost}`
+      : undefined;
+
   if (process.env.NODE_ENV === "production" && !configuredUrl) {
     throw new Error("APP_URL must be configured in production.");
   }
