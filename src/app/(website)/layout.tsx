@@ -3,9 +3,16 @@ import { PublicFooter } from "@/components/layout/public-footer";
 import { PublicNav } from "@/components/layout/public-nav";
 import { MotionProvider } from "@/components/motion/reveal";
 import { InitialSplashLoader } from "@/components/ui/brand-loader";
+import { MaintenanceView } from "@/components/ui/maintenance-view";
+import { getMaintenanceStatus } from "@/features/public-content/queries";
 import { getServerEnvironment } from "@/lib/env";
 
-export default function PublicLayout({ children }: { children: ReactNode }) {
+export default async function PublicLayout({ children }: { children: ReactNode }) {
+  const maintenance = await getMaintenanceStatus();
+  if (maintenance.enabled) {
+    return <MaintenanceView message={maintenance.message} eta={maintenance.eta} />;
+  }
+
   const baseUrl = getServerEnvironment().appUrl.toString().replace(/\/$/, "");
 
   const jsonLd = {

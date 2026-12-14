@@ -1,5 +1,6 @@
 import { requireAdmin } from "@/lib/auth/permissions";
 import { CollectionManager, type EntityTabDef } from "@/components/admin/collection-manager";
+import { MaintenanceControl } from "@/components/admin/maintenance-control";
 
 export const metadata = { title: "System, Settings & Access | Admin" };
 
@@ -80,6 +81,7 @@ export default async function AdminSystemPage() {
           roles.
         </p>
       </div>
+      <MaintenanceControl />
       <CollectionManager tabs={TABS} />
     </div>
   );
