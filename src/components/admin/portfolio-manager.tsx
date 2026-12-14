@@ -207,7 +207,7 @@ export function PortfolioManager() {
             type="button"
             onClick={() => setTab("projects")}
             className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-              tab === "projects" ? "bg-indigo-600 text-white" : "bg-white/10 text-slate-300"
+              tab === "projects" ? "bg-red-600 text-white" : "bg-white/10 text-slate-300"
             }`}
           >
             Case Studies ({projects.length})
@@ -216,7 +216,7 @@ export function PortfolioManager() {
             type="button"
             onClick={() => setTab("categories")}
             className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-              tab === "categories" ? "bg-indigo-600 text-white" : "bg-white/10 text-slate-300"
+              tab === "categories" ? "bg-red-600 text-white" : "bg-white/10 text-slate-300"
             }`}
           >
             Categories ({categories.length})
@@ -242,7 +242,7 @@ export function PortfolioManager() {
               value={catName}
               onChange={(e) => setCatName(e.target.value)}
               placeholder="Category name"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <input
               type="number"
@@ -250,11 +250,11 @@ export function PortfolioManager() {
               value={catOrder}
               onChange={(e) => setCatOrder(Number(e.target.value))}
               placeholder="Sort order"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <button
               type="submit"
-              className="h-10 rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-500"
+              className="h-10 rounded-lg bg-red-600 px-5 text-sm font-semibold text-white hover:bg-red-500"
             >
               Create Category
             </button>
@@ -310,7 +310,7 @@ export function PortfolioManager() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Project title *"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <textarea
               required
@@ -318,7 +318,7 @@ export function PortfolioManager() {
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
               placeholder="Summary (min 10 chars) *"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 text-sm text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 text-sm text-white"
             />
             <textarea
               required
@@ -326,7 +326,7 @@ export function PortfolioManager() {
               value={challenge}
               onChange={(e) => setChallenge(e.target.value)}
               placeholder="Challenge (min 10 chars) *"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 text-sm text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 text-sm text-white"
             />
             <textarea
               required
@@ -334,21 +334,21 @@ export function PortfolioManager() {
               value={solution}
               onChange={(e) => setSolution(e.target.value)}
               placeholder="Solution (min 10 chars) *"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 text-sm text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 text-sm text-white"
             />
             <textarea
               rows={2}
               value={results}
               onChange={(e) => setResults(e.target.value)}
               placeholder="Results (optional)"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 text-sm text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 text-sm text-white"
             />
 
             <div className="grid gap-3 sm:grid-cols-3">
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as "draft" | "published" | "archived")}
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               >
                 <option value="draft">Draft</option>
                 <option value="published">Published</option>
@@ -379,7 +379,7 @@ export function PortfolioManager() {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Approved Client Name"
-                  className="h-9 w-full rounded border border-white/15 bg-[#07090f] px-2.5 text-xs text-white"
+                  className="h-9 w-full rounded border border-red-500/25 bg-[#050205] px-2.5 text-xs text-white"
                 />
               )}
             </div>
@@ -389,19 +389,19 @@ export function PortfolioManager() {
               value={technologiesText}
               onChange={(e) => setTechnologiesText(e.target.value)}
               placeholder="Technologies (comma-separated)"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <input
               type="url"
               value={projectUrl}
               onChange={(e) => setProjectUrl(e.target.value)}
               placeholder="HTTPS Project URL (optional)"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
 
             <button
               type="submit"
-              className="h-10 w-full rounded-lg bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-500"
+              className="h-10 w-full rounded-lg bg-red-600 text-sm font-semibold text-white hover:bg-red-500"
             >
               {editingId ? "Update Case Study" : "Create Case Study"}
             </button>

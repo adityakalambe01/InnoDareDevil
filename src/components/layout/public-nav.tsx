@@ -20,6 +20,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { LuciferLogoMark, LuciferWordmark } from "@/components/ui/lucifer-brand";
 
 const SERVICES_MEGA = [
   {
@@ -136,12 +137,8 @@ export function PublicNav() {
             className="flex items-center gap-2.5 text-[1.08rem] font-bold tracking-[-0.03em] text-slate-950 dark:text-white"
             aria-label="InnoDareDevil Home"
           >
-            <span className="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-gradient-to-br from-indigo-600 to-violet-600 font-mono text-[0.78rem] font-bold tracking-tight text-white shadow-sm">
-              ID
-            </span>
-            <span>
-              Inno<span className="text-indigo-600 dark:text-indigo-400">Dare</span><span className="text-red-600 dark:text-red-400">Devil</span>
-            </span>
+            <LuciferLogoMark />
+            <LuciferWordmark />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">
@@ -152,8 +149,8 @@ export function PublicNav() {
                 className={cn(
                   "rounded-l-lg px-3 py-2 text-[0.9rem] font-medium transition-colors",
                   pathname === "/services"
-                    ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-500/15 dark:text-indigo-300"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                    ? "bg-red-50 text-red-700 font-semibold dark:bg-red-500/15 dark:text-red-300"
+                    : "text-slate-600 hover:bg-red-50/70 hover:text-slate-950 dark:text-zinc-300 dark:hover:bg-red-500/10 dark:hover:text-white"
                 )}
               >
                 Services
@@ -165,7 +162,7 @@ export function PublicNav() {
                 aria-label="Toggle Services menu"
                 className={cn(
                   "rounded-r-lg px-1.5 py-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white",
-                  mega === "services" && "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+                  mega === "services" && "bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300"
                 )}
               >
                 <ChevronDown
@@ -184,8 +181,8 @@ export function PublicNav() {
                 className={cn(
                   "rounded-l-lg px-3 py-2 text-[0.9rem] font-medium transition-colors",
                   pathname === "/products"
-                    ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-500/15 dark:text-indigo-300"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                    ? "bg-red-50 text-red-700 font-semibold dark:bg-red-500/15 dark:text-red-300"
+                    : "text-slate-600 hover:bg-red-50/70 hover:text-slate-950 dark:text-zinc-300 dark:hover:bg-red-500/10 dark:hover:text-white"
                 )}
               >
                 Products
@@ -197,7 +194,7 @@ export function PublicNav() {
                 aria-label="Toggle Products menu"
                 className={cn(
                   "rounded-r-lg px-1.5 py-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white",
-                  mega === "products" && "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+                  mega === "products" && "bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300"
                 )}
               >
                 <ChevronDown
@@ -229,8 +226,8 @@ export function PublicNav() {
               className={cn(
                 "rounded-lg px-3 py-2 text-[0.9rem] font-medium transition-colors",
                 pathname === "/work"
-                  ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-500/15 dark:text-indigo-300"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                  ? "bg-red-50 text-red-700 font-semibold dark:bg-red-500/15 dark:text-red-300"
+                  : "text-slate-600 hover:bg-red-50/70 hover:text-slate-950 dark:text-zinc-300 dark:hover:bg-red-500/10 dark:hover:text-white"
               )}
             >
               Work
@@ -241,8 +238,8 @@ export function PublicNav() {
               className={cn(
                 "rounded-lg px-3 py-2 text-[0.9rem] font-medium transition-colors",
                 pathname === "/about"
-                  ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-500/15 dark:text-indigo-300"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                  ? "bg-red-50 text-red-700 font-semibold dark:bg-red-500/15 dark:text-red-300"
+                  : "text-slate-600 hover:bg-red-50/70 hover:text-slate-950 dark:text-zinc-300 dark:hover:bg-red-500/10 dark:hover:text-white"
               )}
             >
               About
@@ -253,8 +250,8 @@ export function PublicNav() {
               className={cn(
                 "rounded-lg px-3 py-2 text-[0.9rem] font-medium transition-colors",
                 pathname === "/insights"
-                  ? "bg-indigo-50 text-indigo-700 font-semibold dark:bg-indigo-500/15 dark:text-indigo-300"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                  ? "bg-red-50 text-red-700 font-semibold dark:bg-red-500/15 dark:text-red-300"
+                  : "text-slate-600 hover:bg-red-50/70 hover:text-slate-950 dark:text-zinc-300 dark:hover:bg-red-500/10 dark:hover:text-white"
               )}
             >
               Insights
@@ -266,7 +263,7 @@ export function PublicNav() {
             <Link
               href="/contact"
               onClick={closeAll}
-              className="hidden h-9 items-center rounded-[10px] bg-indigo-600 px-4 text-[0.86rem] font-semibold text-white shadow-sm transition-all hover:bg-indigo-700 hover:-translate-y-0.5 sm:inline-flex"
+              className="hidden h-9 items-center rounded-[10px] bg-gradient-to-r from-red-600 to-orange-600 px-4 text-[0.86rem] font-semibold text-white shadow-[0_0_18px_rgba(220,38,38,0.4)] transition-all hover:from-red-500 hover:to-orange-500 hover:-translate-y-0.5 sm:inline-flex"
             >
               Start a Project →
             </Link>

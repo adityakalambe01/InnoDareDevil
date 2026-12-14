@@ -240,7 +240,7 @@ export function ServicesManager() {
             type="button"
             onClick={() => setTab("services")}
             className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-              tab === "services" ? "bg-indigo-600 text-white" : "bg-white/10 text-slate-300"
+              tab === "services" ? "bg-red-600 text-white" : "bg-white/10 text-slate-300"
             }`}
           >
             Services ({services.length})
@@ -249,7 +249,7 @@ export function ServicesManager() {
             type="button"
             onClick={() => setTab("categories")}
             className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-              tab === "categories" ? "bg-indigo-600 text-white" : "bg-white/10 text-slate-300"
+              tab === "categories" ? "bg-red-600 text-white" : "bg-white/10 text-slate-300"
             }`}
           >
             Categories ({categories.length})
@@ -275,14 +275,14 @@ export function ServicesManager() {
               value={catName}
               onChange={(e) => setCatName(e.target.value)}
               placeholder="Category name"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <textarea
               rows={3}
               value={catDesc}
               onChange={(e) => setCatDesc(e.target.value)}
               placeholder="Description"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 text-sm text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 text-sm text-white"
             />
             <input
               type="number"
@@ -290,11 +290,11 @@ export function ServicesManager() {
               value={catOrder}
               onChange={(e) => setCatOrder(Number(e.target.value))}
               placeholder="Sort order"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <button
               type="submit"
-              className="h-10 rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-500"
+              className="h-10 rounded-lg bg-red-600 px-5 text-sm font-semibold text-white hover:bg-red-500"
             >
               Create Category
             </button>
@@ -355,13 +355,13 @@ export function ServicesManager() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Service title *"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
               <select
                 required
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               >
                 <option value="">Select category...</option>
                 {categories.map((c) => (
@@ -378,7 +378,7 @@ export function ServicesManager() {
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
               placeholder="Summary (min 10 chars) *"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 text-sm text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 text-sm text-white"
             />
             <textarea
               required
@@ -386,14 +386,14 @@ export function ServicesManager() {
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder="Full service body (min 10 chars) *"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 text-sm text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 text-sm text-white"
             />
 
             <div className="grid gap-3 sm:grid-cols-3">
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as "draft" | "published" | "archived")}
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               >
                 <option value="draft">Draft</option>
                 <option value="published">Published</option>
@@ -405,7 +405,7 @@ export function ServicesManager() {
                 value={sortOrder}
                 onChange={(e) => setSortOrder(Number(e.target.value))}
                 placeholder="Sort order"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
               <label className="flex items-center gap-2 text-sm text-slate-300">
                 <input
@@ -422,7 +422,7 @@ export function ServicesManager() {
               value={technologiesText}
               onChange={(e) => setTechnologiesText(e.target.value)}
               placeholder="Technologies (comma-separated, e.g. Next.js, TypeScript, Zod)"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -431,14 +431,14 @@ export function ServicesManager() {
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
                 placeholder="Image URL (optional)"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
               <input
                 type="text"
                 value={imageAlt}
                 onChange={(e) => setImageAlt(e.target.value)}
                 placeholder="Image alt text"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
             </div>
 
@@ -466,7 +466,7 @@ export function ServicesManager() {
                       )
                     }
                     placeholder="Title"
-                    className="h-9 rounded border border-white/15 bg-[#07090f] px-2 text-xs text-white"
+                    className="h-9 rounded border border-red-500/25 bg-[#050205] px-2 text-xs text-white"
                   />
                   <input
                     type="text"
@@ -479,7 +479,7 @@ export function ServicesManager() {
                       )
                     }
                     placeholder="Description"
-                    className="h-9 rounded border border-white/15 bg-[#07090f] px-2 text-xs text-white"
+                    className="h-9 rounded border border-red-500/25 bg-[#050205] px-2 text-xs text-white"
                   />
                   <input
                     type="text"
@@ -490,7 +490,7 @@ export function ServicesManager() {
                       )
                     }
                     placeholder="Icon"
-                    className="h-9 rounded border border-white/15 bg-[#07090f] px-2 text-xs text-white"
+                    className="h-9 rounded border border-red-500/25 bg-[#050205] px-2 text-xs text-white"
                   />
                   <button
                     type="button"
@@ -510,14 +510,14 @@ export function ServicesManager() {
                 value={seoTitle}
                 onChange={(e) => setSeoTitle(e.target.value)}
                 placeholder="SEO Title"
-                className="h-9 w-full rounded border border-white/15 bg-[#07090f] px-2.5 text-xs text-white"
+                className="h-9 w-full rounded border border-red-500/25 bg-[#050205] px-2.5 text-xs text-white"
               />
               <input
                 type="text"
                 value={seoDesc}
                 onChange={(e) => setSeoDesc(e.target.value)}
                 placeholder="SEO Description"
-                className="h-9 w-full rounded border border-white/15 bg-[#07090f] px-2.5 text-xs text-white"
+                className="h-9 w-full rounded border border-red-500/25 bg-[#050205] px-2.5 text-xs text-white"
               />
               <div className="flex items-center gap-3">
                 <input
@@ -525,7 +525,7 @@ export function ServicesManager() {
                   value={seoKeywords}
                   onChange={(e) => setSeoKeywords(e.target.value)}
                   placeholder="Keywords (comma-separated)"
-                  className="h-9 flex-1 rounded border border-white/15 bg-[#07090f] px-2.5 text-xs text-white"
+                  className="h-9 flex-1 rounded border border-red-500/25 bg-[#050205] px-2.5 text-xs text-white"
                 />
                 <label className="flex items-center gap-1.5 text-xs text-slate-300">
                   <input
@@ -540,7 +540,7 @@ export function ServicesManager() {
 
             <button
               type="submit"
-              className="h-10 w-full rounded-lg bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-500"
+              className="h-10 w-full rounded-lg bg-red-600 text-sm font-semibold text-white hover:bg-red-500"
             >
               {editingId ? "Update Service" : "Create Service"}
             </button>

@@ -172,7 +172,7 @@ export function CollectionManager({ tabs }: { tabs: EntityTabDef[] }) {
               type="button"
               onClick={() => switchTab(t.key)}
               className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition ${
-                activeKey === t.key ? "bg-indigo-600 text-white" : "bg-white/10 text-slate-300 hover:bg-white/15"
+                activeKey === t.key ? "bg-red-600 text-white" : "bg-white/10 text-slate-300 hover:bg-white/15"
               }`}
             >
               {t.label}
@@ -201,12 +201,12 @@ export function CollectionManager({ tabs }: { tabs: EntityTabDef[] }) {
             setPage(1);
           }}
           placeholder={`Search ${activeTab.label.toLowerCase()}...`}
-          className="h-10 flex-1 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+          className="h-10 flex-1 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
         />
         <select
           value={order}
           onChange={(e) => setOrder(e.target.value as "asc" | "desc")}
-          className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+          className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
         >
           <option value="asc">Sort: Ascending</option>
           <option value="desc">Sort: Descending</option>
@@ -240,11 +240,11 @@ export function CollectionManager({ tabs }: { tabs: EntityTabDef[] }) {
               rows={12}
               value={jsonInput}
               onChange={(e) => setJsonInput(e.target.value)}
-              className="w-full rounded-xl border border-white/15 bg-[#07090f] p-3 font-mono text-xs text-slate-200"
+              className="w-full rounded-xl border border-red-500/25 bg-[#050205] p-3 font-mono text-xs text-slate-200"
             />
             <button
               type="submit"
-              className="h-10 w-full rounded-lg bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-500"
+              className="h-10 w-full rounded-lg bg-red-600 text-sm font-semibold text-white hover:bg-red-500"
             >
               {editingId ? "Update Record" : "Create Record"}
             </button>

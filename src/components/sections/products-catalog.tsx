@@ -116,7 +116,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
         </div>
 
         <div
-          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-[#0d111a]"
+          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-red-500/20 dark:bg-[#0b0408]"
           role="tablist"
           aria-label="Filter Products"
         >
@@ -132,7 +132,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
               className={cn(
                 "rounded-lg px-3.5 py-1.5 text-[0.84rem] font-semibold transition",
                 category === id
-                  ? "bg-slate-950 text-white dark:bg-indigo-600 dark:text-white"
+                  ? "bg-slate-950 text-white dark:bg-red-600 dark:text-white"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               )}
             >
@@ -143,7 +143,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
       </div>
 
       {/* Search, Lifecycle Filter, and Sort Toolbar */}
-      <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-[#0d111a] sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-red-500/20 dark:bg-[#0b0408] sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -152,7 +152,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search products by name or capability..."
             aria-label="Search products"
-            className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pl-10 pr-3.5 text-[0.9rem] text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#07090f] dark:text-white dark:focus:bg-[#07090f]"
+            className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pl-10 pr-3.5 text-[0.9rem] text-slate-900 focus:border-red-500 focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#050205] dark:text-white dark:focus:bg-[#050205]"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
@@ -160,7 +160,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
             value={lifecycle}
             onChange={(e) => setLifecycle(e.target.value)}
             aria-label="Filter by lifecycle status"
-            className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-3 text-[0.85rem] font-medium text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-white/15 dark:bg-[#07090f] dark:text-slate-100"
+            className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-3 text-[0.85rem] font-medium text-slate-800 focus:border-red-500 focus:outline-none dark:border-white/15 dark:bg-[#050205] dark:text-slate-100"
           >
             {lifecycles.map((lc) => (
               <option key={lc} value={lc}>
@@ -172,7 +172,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
             value={sort}
             onChange={(e) => setSort(e.target.value as SortOption)}
             aria-label="Sort products"
-            className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-3 text-[0.85rem] font-medium text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-white/15 dark:bg-[#07090f] dark:text-slate-100"
+            className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-3 text-[0.85rem] font-medium text-slate-800 focus:border-red-500 focus:outline-none dark:border-white/15 dark:bg-[#050205] dark:text-slate-100"
           >
             <option value="order">Sort: Featured Order</option>
             <option value="name-asc">Sort: Name (A–Z)</option>
@@ -182,7 +182,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-white/10 dark:bg-[#0d111a]">
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-red-500/20 dark:bg-[#0b0408]">
           <p className="font-semibold text-slate-900 dark:text-white">No products match your current filters.</p>
           <button
             type="button"
@@ -205,7 +205,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
               layout
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs dark:border-white/10 dark:bg-[#0d111a]"
+              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs dark:border-red-500/20 dark:bg-[#0b0408]"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -242,7 +242,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
                     "inline-flex h-9 items-center rounded-lg px-4 text-[0.84rem] font-semibold text-white",
                     p.featured
                       ? "bg-emerald-600 hover:bg-emerald-700"
-                      : "bg-indigo-600 hover:bg-indigo-700"
+                      : "bg-red-600 hover:bg-red-500"
                   )}
                 >
                   {p.slug === "indichat-organization" ? "Inspect Flagship Page →" : "Product Details →"}

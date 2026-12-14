@@ -108,20 +108,20 @@ export function ContactScopingForm({
           </h2>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#0d111a] p-5">
+        <div className="rounded-2xl border border-red-500/20 bg-[#0b0408] p-5">
           <strong className="text-white">01. Scope &amp; Mutual NDA</strong>
           <p className="mt-1 text-[0.88rem] text-slate-400">
             Optional mutual NDA execution prior to deep architectural or business spec sharing.
           </p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-[#0d111a] p-5">
+        <div className="rounded-2xl border border-red-500/20 bg-[#0b0408] p-5">
           <strong className="text-white">02. Architecture &amp; Milestone Plan</strong>
           <p className="mt-1 text-[0.88rem] text-slate-400">
             Clear stack recommendations, data/security boundaries, and realistic delivery
             milestones.
           </p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-[#0d111a] p-5">
+        <div className="rounded-2xl border border-red-500/20 bg-[#0b0408] p-5">
           <strong className="text-white">03. Full Source IP Ownership</strong>
           <p className="mt-1 text-[0.88rem] text-slate-400">
             100% client ownership of repositories, schemas, and cloud environments from day one.
@@ -141,7 +141,7 @@ export function ContactScopingForm({
                 className={cn(
                   "rounded-full border px-3.5 py-1.5 text-[0.82rem] font-semibold transition",
                   projectType === chip.value
-                    ? "border-indigo-500 bg-indigo-600 text-white"
+                    ? "border-red-500 bg-red-600 text-white"
                     : "border-white/15 bg-white/5 text-slate-300 hover:bg-white/10"
                 )}
               >
@@ -152,7 +152,7 @@ export function ContactScopingForm({
         </div>
       </div>
 
-      <div className="rounded-[22px] border border-white/10 bg-[#0d111a] p-7 md:p-8">
+      <div className="rounded-[22px] border border-red-500/20 bg-[#0b0408] p-7 md:p-8">
         <h3 className="text-[1.3rem] font-bold text-white">Project Inquiry Form</h3>
         <p className="mt-1 text-[0.84rem] text-slate-400">
           Submits directly to{" "}
@@ -173,7 +173,7 @@ export function ContactScopingForm({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Your name"
-                className="mt-1.5 h-11 w-full rounded-[10px] border border-white/15 bg-[#07090f] px-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none"
+                className="mt-1.5 h-11 w-full rounded-[10px] border border-red-500/25 bg-[#050205] px-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
               />
             </div>
 
@@ -188,7 +188,7 @@ export function ContactScopingForm({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="mt-1.5 h-11 w-full rounded-[10px] border border-white/15 bg-[#07090f] px-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none"
+                className="mt-1.5 h-11 w-full rounded-[10px] border border-red-500/25 bg-[#050205] px-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
               />
             </div>
 
@@ -202,7 +202,7 @@ export function ContactScopingForm({
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="Company or startup"
-                className="mt-1.5 h-11 w-full rounded-[10px] border border-white/15 bg-[#07090f] px-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none"
+                className="mt-1.5 h-11 w-full rounded-[10px] border border-red-500/25 bg-[#050205] px-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
               />
             </div>
 
@@ -216,7 +216,7 @@ export function ContactScopingForm({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 / +91 ..."
-                className="mt-1.5 h-11 w-full rounded-[10px] border border-white/15 bg-[#07090f] px-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none"
+                className="mt-1.5 h-11 w-full rounded-[10px] border border-red-500/25 bg-[#050205] px-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
               />
             </div>
 
@@ -229,7 +229,7 @@ export function ContactScopingForm({
                 required
                 value={projectType}
                 onChange={(e) => setProjectType(e.target.value)}
-                className="mt-1.5 h-11 w-full rounded-[10px] border border-white/15 bg-[#07090f] px-3.5 text-[0.92rem] text-white focus:border-indigo-500 focus:outline-none"
+                className="mt-1.5 h-11 w-full rounded-[10px] border border-red-500/25 bg-[#050205] px-3.5 text-[0.92rem] text-white focus:border-red-500 focus:outline-none"
               >
                 <option value="">Select scope...</option>
                 <option value="Custom Software / SaaS">Custom Software / SaaS</option>
@@ -250,7 +250,7 @@ export function ContactScopingForm({
                 value={timeline}
                 onChange={(e) => setTimeline(e.target.value)}
                 placeholder="e.g. Immediate / Q1 2027"
-                className="mt-1.5 h-11 w-full rounded-[10px] border border-white/15 bg-[#07090f] px-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none"
+                className="mt-1.5 h-11 w-full rounded-[10px] border border-red-500/25 bg-[#050205] px-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
               />
             </div>
 
@@ -266,7 +266,7 @@ export function ContactScopingForm({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Describe your goals, stack, or team size (minimum 20 characters)..."
-                className="mt-1.5 w-full rounded-[10px] border border-white/15 bg-[#07090f] p-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-[10px] border border-red-500/25 bg-[#050205] p-3.5 text-[0.92rem] text-white placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
               />
             </div>
           </div>
@@ -295,7 +295,7 @@ export function ContactScopingForm({
           <button
             type="submit"
             disabled={submitting}
-            className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-[12px] bg-indigo-600 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
+            className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-[12px] bg-red-600 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-red-500 disabled:opacity-60"
           >
             {submitting ? "Sending..." : "Send Project Inquiry →"}
           </button>

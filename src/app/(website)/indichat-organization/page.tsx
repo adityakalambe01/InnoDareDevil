@@ -33,7 +33,7 @@ export default function IndiChatOrganizationPage() {
   return (
     <main id="top" className="flex-1">
       {/* Dark Hero */}
-      <section className="bg-[#07090f] py-16 text-white md:py-24">
+      <section className="bg-[#050205] py-16 text-white md:py-24">
         <div className="mx-auto max-w-[1260px] px-6">
           <nav className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-400" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white">Home</Link>
@@ -81,7 +81,7 @@ export default function IndiChatOrganizationPage() {
             </a>
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center rounded-[11px] bg-indigo-600 px-5 text-[0.92rem] font-semibold text-white hover:bg-indigo-500"
+              className="inline-flex h-11 items-center rounded-[11px] bg-red-600 px-5 text-[0.92rem] font-semibold text-white hover:bg-red-500"
             >
               Inquire About Team Rollout →
             </Link>
@@ -96,7 +96,7 @@ export default function IndiChatOrganizationPage() {
             ].map(([num, title, sub]) => (
               <div
                 key={title}
-                className="rounded-[18px] border border-white/10 bg-[#0d111a] p-5"
+                className="rounded-[18px] border border-red-500/20 bg-[#0b0408] p-5"
               >
                 <div className="text-[1.65rem] font-bold text-emerald-400">{num}</div>
                 <div className="mt-1 text-[0.92rem] font-semibold text-white">{title}</div>

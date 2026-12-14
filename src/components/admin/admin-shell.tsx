@@ -19,6 +19,7 @@ import {
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { LogoutButton } from "@/components/admin/logout-button";
+import { LuciferLogoMark, LuciferWordmark } from "@/components/ui/lucifer-brand";
 
 const NAV_GROUPS = [
   {
@@ -61,20 +62,15 @@ export function AdminShell({
     "Console";
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-950 transition-colors duration-200 dark:bg-[#07090f] dark:text-slate-100">
+    <div className="flex min-h-screen bg-slate-50 text-slate-950 transition-colors duration-200 dark:bg-[#050205] dark:text-zinc-100">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white dark:border-white/10 dark:bg-[#0b0e16] lg:flex">
-        <div className="flex h-14 items-center justify-between border-b border-slate-200 px-5 dark:border-white/10">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white dark:border-red-500/20 dark:bg-[#0b0408] lg:flex">
+        <div className="flex h-14 items-center justify-between border-b border-slate-200 px-5 dark:border-red-500/20">
           <Link href="/admin/dashboard" className="flex items-center gap-2.5 font-semibold tracking-tight">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-950 font-mono text-xs font-bold text-white dark:bg-red-600">
-              ID
-            </span>
-            <span className="text-sm font-bold text-slate-950 dark:text-white">
-              Inno<span className="text-indigo-600 dark:text-indigo-400">Dare</span>
-              <span className="text-red-600 dark:text-red-400">Devil</span>
-            </span>
+            <LuciferLogoMark className="h-7 w-7 rounded-lg" />
+            <LuciferWordmark className="text-sm text-slate-950 dark:text-white" />
           </Link>
-          <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+          <span className="rounded-md border border-red-200 bg-red-50 px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-red-700 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-300">
             Admin
           </span>
         </div>
@@ -187,7 +183,7 @@ export function AdminShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur-sm dark:border-white/10 dark:bg-[#07090f]/90 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur-sm dark:border-white/10 dark:bg-[#050205]/90 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"

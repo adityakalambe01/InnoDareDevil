@@ -196,7 +196,7 @@ export function BlogManager() {
             type="button"
             onClick={() => setTab("posts")}
             className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-              tab === "posts" ? "bg-indigo-600 text-white" : "bg-white/10 text-slate-300"
+              tab === "posts" ? "bg-red-600 text-white" : "bg-white/10 text-slate-300"
             }`}
           >
             Posts ({posts.length})
@@ -205,7 +205,7 @@ export function BlogManager() {
             type="button"
             onClick={() => setTab("categories")}
             className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-              tab === "categories" ? "bg-indigo-600 text-white" : "bg-white/10 text-slate-300"
+              tab === "categories" ? "bg-red-600 text-white" : "bg-white/10 text-slate-300"
             }`}
           >
             Categories ({categories.length})
@@ -231,7 +231,7 @@ export function BlogManager() {
               value={catName}
               onChange={(e) => setCatName(e.target.value)}
               placeholder="Category name"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <input
               type="number"
@@ -239,11 +239,11 @@ export function BlogManager() {
               value={catOrder}
               onChange={(e) => setCatOrder(Number(e.target.value))}
               placeholder="Sort order"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <button
               type="submit"
-              className="h-10 rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-500"
+              className="h-10 rounded-lg bg-red-600 px-5 text-sm font-semibold text-white hover:bg-red-500"
             >
               Create Category
             </button>
@@ -300,13 +300,13 @@ export function BlogManager() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Post title *"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
               <select
                 required
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               >
                 <option value="">Select category...</option>
                 {categories.map((c) => (
@@ -323,7 +323,7 @@ export function BlogManager() {
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               placeholder="Excerpt (min 10 chars) *"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 text-sm text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 text-sm text-white"
             />
             <textarea
               required
@@ -331,7 +331,7 @@ export function BlogManager() {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Markdown or plain-text content (min 10 chars) *"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 font-mono text-xs text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 font-mono text-xs text-white"
             />
 
             <div className="grid gap-3 sm:grid-cols-3">
@@ -340,7 +340,7 @@ export function BlogManager() {
                 onChange={(e) =>
                   setStatus(e.target.value as "draft" | "scheduled" | "published" | "archived")
                 }
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               >
                 <option value="draft">Draft</option>
                 <option value="scheduled">Scheduled</option>
@@ -350,7 +350,7 @@ export function BlogManager() {
               <select
                 value={contentFormat}
                 onChange={(e) => setContentFormat(e.target.value as "markdown" | "plain-text")}
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               >
                 <option value="markdown">Markdown</option>
                 <option value="plain-text">Plain Text</option>
@@ -360,7 +360,7 @@ export function BlogManager() {
                 value={tagNames}
                 onChange={(e) => setTagNames(e.target.value)}
                 placeholder="Tags (comma-separated)"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
             </div>
 
@@ -372,7 +372,7 @@ export function BlogManager() {
                   required
                   value={scheduledAt}
                   onChange={(e) => setScheduledAt(e.target.value)}
-                  className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                  className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
                 />
               </div>
             )}
@@ -383,20 +383,20 @@ export function BlogManager() {
                 value={seoTitle}
                 onChange={(e) => setSeoTitle(e.target.value)}
                 placeholder="SEO Title"
-                className="h-9 rounded border border-white/15 bg-[#07090f] px-2.5 text-xs text-white"
+                className="h-9 rounded border border-red-500/25 bg-[#050205] px-2.5 text-xs text-white"
               />
               <input
                 type="text"
                 value={seoDesc}
                 onChange={(e) => setSeoDesc(e.target.value)}
                 placeholder="SEO Description"
-                className="h-9 rounded border border-white/15 bg-[#07090f] px-2.5 text-xs text-white"
+                className="h-9 rounded border border-red-500/25 bg-[#050205] px-2.5 text-xs text-white"
               />
             </div>
 
             <button
               type="submit"
-              className="h-10 w-full rounded-lg bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-500"
+              className="h-10 w-full rounded-lg bg-red-600 text-sm font-semibold text-white hover:bg-red-500"
             >
               {editingId ? "Update Post" : "Create Post"}
             </button>

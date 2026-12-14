@@ -32,7 +32,7 @@ const THEME_INIT_SCRIPT = `
 (function() {
   try {
     var stored = localStorage.getItem('idd_theme');
-    var dark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var dark = stored ? stored === 'dark' : true;
     document.documentElement.classList.toggle('dark', dark);
   } catch (e) {}
 })();
@@ -43,9 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-slate-950 transition-colors duration-200 dark:bg-[#07090f] dark:text-slate-50">
+      <body className="min-h-full flex flex-col bg-[#050205] text-zinc-100 transition-colors duration-200">
         <Script id="idd-theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}
         </Script>

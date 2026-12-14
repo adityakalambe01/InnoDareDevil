@@ -243,7 +243,7 @@ export function ProductsManager() {
             type="button"
             onClick={() => setTab("products")}
             className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-              tab === "products" ? "bg-indigo-600 text-white" : "bg-white/10 text-slate-300"
+              tab === "products" ? "bg-red-600 text-white" : "bg-white/10 text-slate-300"
             }`}
           >
             Products ({products.length})
@@ -252,7 +252,7 @@ export function ProductsManager() {
             type="button"
             onClick={() => setTab("categories")}
             className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-              tab === "categories" ? "bg-indigo-600 text-white" : "bg-white/10 text-slate-300"
+              tab === "categories" ? "bg-red-600 text-white" : "bg-white/10 text-slate-300"
             }`}
           >
             Categories ({categories.length})
@@ -278,7 +278,7 @@ export function ProductsManager() {
               value={catName}
               onChange={(e) => setCatName(e.target.value)}
               placeholder="Category name"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <input
               type="number"
@@ -286,11 +286,11 @@ export function ProductsManager() {
               value={catOrder}
               onChange={(e) => setCatOrder(Number(e.target.value))}
               placeholder="Sort order"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <button
               type="submit"
-              className="h-10 rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-500"
+              className="h-10 rounded-lg bg-red-600 px-5 text-sm font-semibold text-white hover:bg-red-500"
             >
               Create Category
             </button>
@@ -346,7 +346,7 @@ export function ProductsManager() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Product name *"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
             <textarea
               required
@@ -354,7 +354,7 @@ export function ProductsManager() {
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
               placeholder="Summary (min 10 chars) *"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 text-sm text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 text-sm text-white"
             />
             <textarea
               required
@@ -362,14 +362,14 @@ export function ProductsManager() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Full description (min 10 chars) *"
-              className="w-full rounded-lg border border-white/15 bg-[#07090f] p-3 text-sm text-white"
+              className="w-full rounded-lg border border-red-500/25 bg-[#050205] p-3 text-sm text-white"
             />
 
             <div className="grid gap-3 sm:grid-cols-3">
               <select
                 value={lifecycleStatus}
                 onChange={(e) => setLifecycleStatus(e.target.value as Lifecycle)}
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               >
                 <option value="live">Live</option>
                 <option value="beta">Beta</option>
@@ -381,7 +381,7 @@ export function ProductsManager() {
               <select
                 value={publicationStatus}
                 onChange={(e) => setPublicationStatus(e.target.value as PubStatus)}
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               >
                 <option value="published">Published</option>
                 <option value="draft">Draft</option>
@@ -393,7 +393,7 @@ export function ProductsManager() {
                 value={sortOrder}
                 onChange={(e) => setSortOrder(Number(e.target.value))}
                 placeholder="Sort order"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
             </div>
 
@@ -403,7 +403,7 @@ export function ProductsManager() {
                 value={productUrl}
                 onChange={(e) => setProductUrl(e.target.value)}
                 placeholder="HTTPS Product URL (for live products)"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
               <label className="flex items-center gap-2 text-sm text-slate-300">
                 <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} />
@@ -415,7 +415,7 @@ export function ProductsManager() {
               <select
                 value={pricingModel}
                 onChange={(e) => setPricingModel(e.target.value as PricingModel)}
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-2 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-2 text-sm text-white"
               >
                 <option value="unannounced">Unannounced</option>
                 <option value="free">Free</option>
@@ -429,7 +429,7 @@ export function ProductsManager() {
                 value={startingPrice}
                 onChange={(e) => setStartingPrice(e.target.value)}
                 placeholder="Price"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
               <input
                 type="text"
@@ -437,14 +437,14 @@ export function ProductsManager() {
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
                 placeholder="USD"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
               <input
                 type="text"
                 value={pricingNote}
                 onChange={(e) => setPricingNote(e.target.value)}
                 placeholder="Pricing note"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
             </div>
 
@@ -453,7 +453,7 @@ export function ProductsManager() {
               value={technologiesText}
               onChange={(e) => setTechnologiesText(e.target.value)}
               placeholder="Technologies (comma-separated)"
-              className="h-10 w-full rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+              className="h-10 w-full rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
             />
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -462,14 +462,14 @@ export function ProductsManager() {
                 value={mediaUrl}
                 onChange={(e) => setMediaUrl(e.target.value)}
                 placeholder="Media URL (optional)"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
               <input
                 type="text"
                 value={mediaAlt}
                 onChange={(e) => setMediaAlt(e.target.value)}
                 placeholder="Media alt text"
-                className="h-10 rounded-lg border border-white/15 bg-[#07090f] px-3 text-sm text-white"
+                className="h-10 rounded-lg border border-red-500/25 bg-[#050205] px-3 text-sm text-white"
               />
             </div>
 
@@ -495,7 +495,7 @@ export function ProductsManager() {
                       )
                     }
                     placeholder="Title"
-                    className="h-9 rounded border border-white/15 bg-[#07090f] px-2 text-xs text-white"
+                    className="h-9 rounded border border-red-500/25 bg-[#050205] px-2 text-xs text-white"
                   />
                   <input
                     type="text"
@@ -508,7 +508,7 @@ export function ProductsManager() {
                       )
                     }
                     placeholder="Description"
-                    className="h-9 rounded border border-white/15 bg-[#07090f] px-2 text-xs text-white"
+                    className="h-9 rounded border border-red-500/25 bg-[#050205] px-2 text-xs text-white"
                   />
                   <button
                     type="button"
@@ -527,20 +527,20 @@ export function ProductsManager() {
                 value={seoTitle}
                 onChange={(e) => setSeoTitle(e.target.value)}
                 placeholder="SEO Title"
-                className="h-9 rounded border border-white/15 bg-[#07090f] px-2.5 text-xs text-white"
+                className="h-9 rounded border border-red-500/25 bg-[#050205] px-2.5 text-xs text-white"
               />
               <input
                 type="text"
                 value={seoDesc}
                 onChange={(e) => setSeoDesc(e.target.value)}
                 placeholder="SEO Description"
-                className="h-9 rounded border border-white/15 bg-[#07090f] px-2.5 text-xs text-white"
+                className="h-9 rounded border border-red-500/25 bg-[#050205] px-2.5 text-xs text-white"
               />
             </div>
 
             <button
               type="submit"
-              className="h-10 w-full rounded-lg bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-500"
+              className="h-10 w-full rounded-lg bg-red-600 text-sm font-semibold text-white hover:bg-red-500"
             >
               {editingId ? "Update Product" : "Create Product"}
             </button>

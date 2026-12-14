@@ -69,7 +69,7 @@ export default async function ServicesPage() {
           <h1 className="mt-3 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-slate-950 md:text-[3.5rem]">
             Full-Lifecycle Software &amp;
             <br />
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-red-500 via-orange-400 to-amber-400 bg-clip-text text-transparent">
               AI Engineering.
             </span>
           </h1>
@@ -80,7 +80,7 @@ export default async function ServicesPage() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center rounded-[11px] bg-indigo-600 px-5 text-[0.92rem] font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex h-11 items-center rounded-[11px] bg-red-600 px-5 text-[0.92rem] font-semibold text-white hover:bg-red-500"
             >
               Scope Your Build →
             </Link>
@@ -111,7 +111,7 @@ export default async function ServicesPage() {
             </div>
             <Link
               href="/contact"
-              className="inline-flex h-9 items-center rounded-lg bg-indigo-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex h-9 items-center rounded-lg bg-red-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-red-500"
             >
               Request Scoping Call →
             </Link>
@@ -142,7 +142,7 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-[#07090f] py-16 text-white">
+      <section className="bg-[#050205] py-16 text-white">
         <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-6 px-6">
           <div>
             <span className="eyebrow-line eyebrow-line-dark">Proof of Craft</span>

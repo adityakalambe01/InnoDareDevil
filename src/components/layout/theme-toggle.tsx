@@ -14,14 +14,11 @@ function subscribe(callback: () => void) {
 
 function getSnapshot(): boolean {
   const stored = window.localStorage.getItem("idd_theme");
-  return (
-    stored === "dark" ||
-    (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)
-  );
+  return stored ? stored === "dark" : true;
 }
 
 function getServerSnapshot(): boolean {
-  return false;
+  return true;
 }
 
 export function ThemeToggle() {
@@ -44,7 +41,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
       title={dark ? "Switch to light theme" : "Switch to dark theme"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100 hover:text-slate-950 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-red-200 bg-white text-slate-700 transition hover:border-red-400 hover:bg-red-50 hover:text-red-700 dark:border-red-500/25 dark:bg-[#12060a] dark:text-zinc-200 dark:hover:border-red-500/55 dark:hover:bg-red-950/40"
     >
       {dark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
     </button>

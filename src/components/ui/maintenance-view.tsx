@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Clock, Mail, ShieldCheck, Wrench } from "lucide-react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { LuciferLogoMark, LuciferWordmark } from "@/components/ui/lucifer-brand";
 
 export function MaintenanceView({
   message = "We are performing scheduled infrastructure upgrades to keep InnoDareDevil fast, secure, and reliable. Thank you for your patience.",
@@ -14,17 +15,13 @@ export function MaintenanceView({
   return (
     <main
       role="main"
-      className="relative flex min-h-screen w-full flex-col justify-between bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(79,70,229,0.09),transparent_70%),linear-gradient(180deg,#ffffff_0%,#f8fafc_100%)] px-6 py-8 text-slate-950 transition-colors duration-200 dark:bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(99,102,241,0.14),transparent_70%),linear-gradient(180deg,#07090f_0%,#0b101a_100%)] dark:text-slate-50"
+      className="relative flex min-h-screen w-full flex-col justify-between bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(220,38,38,0.09),transparent_70%),linear-gradient(180deg,#ffffff_0%,#fdf8f8_100%)] px-6 py-8 text-slate-950 transition-colors duration-200 dark:bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(220,38,38,0.22),transparent_70%),linear-gradient(180deg,#050205_0%,#0b0408_100%)] dark:text-zinc-50"
     >
       {/* Top Bar */}
       <header className="mx-auto flex w-full max-w-[1100px] items-center justify-between gap-4">
         <div className="flex items-center gap-2.5 text-[1.08rem] font-bold tracking-[-0.03em]">
-          <span className="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-gradient-to-br from-indigo-600 to-violet-600 font-mono text-[0.78rem] font-bold tracking-tight text-white shadow-sm">
-            ID
-          </span>
-          <span>
-            Inno<span className="text-indigo-600 dark:text-indigo-400">Dare</span>Devil
-          </span>
+          <LuciferLogoMark />
+          <LuciferWordmark />
         </div>
 
         <div className="flex items-center gap-3">
@@ -39,7 +36,7 @@ export function MaintenanceView({
 
       {/* Center Maintenance Card */}
       <section className="mx-auto my-12 w-full max-w-[740px]">
-        <div className="rounded-[26px] border border-slate-200 bg-white/90 p-8 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.12)] backdrop-blur-md dark:border-white/10 dark:bg-[#0d111a]/90 dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] sm:p-11">
+        <div className="rounded-[26px] border border-red-200 bg-white/90 p-8 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.12)] backdrop-blur-md dark:border-red-500/25 dark:bg-[#0b0408]/90 dark:shadow-[0_24px_60px_-20px_rgba(220,38,38,0.22)] sm:p-11">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3.5 py-1 font-mono text-[0.72rem] font-bold uppercase tracking-wider text-amber-800 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-300">
               <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />

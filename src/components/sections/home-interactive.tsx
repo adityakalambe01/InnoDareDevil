@@ -26,7 +26,7 @@ export function HeroStageWindow() {
             className={cn(
               "rounded-lg px-3 py-1.5 font-mono text-[0.72rem] font-semibold transition",
               tab === "services"
-                ? "bg-indigo-600 text-white shadow-sm"
+                ? "bg-red-600 text-white shadow-sm"
                 : "text-slate-400 hover:bg-white/5 hover:text-white"
             )}
           >
@@ -441,7 +441,7 @@ export function TechStackTabs({
                 "rounded-full border px-4 py-2 font-mono text-[0.78rem] font-semibold transition",
                 isActive
                   ? "border-red-600 bg-slate-950 text-white shadow-[0_8px_20px_-6px_rgba(239,68,68,0.35)] dark:border-red-500 dark:bg-red-600"
-                  : "border-slate-300 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-950 dark:border-white/15 dark:bg-[#0d111a] dark:text-slate-300 dark:hover:border-white/40 dark:hover:text-white"
+                  : "border-slate-300 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-950 dark:border-white/15 dark:bg-[#0b0408] dark:text-slate-300 dark:hover:border-white/40 dark:hover:text-white"
               )}
             >
               {cat.label}
@@ -463,7 +463,7 @@ export function TechStackTabs({
           {current.items.map((item) => (
             <div
               key={item.name}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-xs dark:border-white/10 dark:bg-[#0d111a] dark:hover:border-indigo-400/60"
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-xs dark:border-red-500/20 dark:bg-[#0b0408] dark:hover:border-indigo-400/60"
             >
               <span className="text-[0.9rem] font-semibold text-slate-950 dark:text-white">{item.name}</span>
               <span className="font-mono text-[0.68rem] font-semibold text-slate-500 dark:text-slate-400">

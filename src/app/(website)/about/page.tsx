@@ -69,7 +69,7 @@ export default function AboutPage() {
           <h1 className="mt-3 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-slate-950 md:text-[3.5rem]">
             Dare to Innovate.
             <br />
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-red-500 via-orange-400 to-amber-400 bg-clip-text text-transparent">
               Build Beyond.
             </span>
           </h1>
@@ -127,7 +127,7 @@ export default function AboutPage() {
             </p>
             <Link
               href="/contact"
-              className="mt-5 inline-flex h-10 items-center rounded-[10px] bg-indigo-600 px-5 text-[0.88rem] font-semibold text-white hover:bg-indigo-700"
+              className="mt-5 inline-flex h-10 items-center rounded-[10px] bg-red-600 px-5 text-[0.88rem] font-semibold text-white hover:bg-red-500"
             >
               Ask a Question →
             </Link>
@@ -136,7 +136,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="careers" className="bg-[#07090f] py-16 text-white">
+      <section id="careers" className="bg-[#050205] py-16 text-white">
         <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-6 px-6">
           <div>
             <span className="eyebrow-line eyebrow-line-dark">04 // Careers</span>

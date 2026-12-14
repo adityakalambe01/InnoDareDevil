@@ -37,7 +37,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-[#07090f] py-16 text-white md:py-20">
+      <section className="bg-[#050205] py-16 text-white md:py-20">
         <ContactScopingForm />
       </section>
     </main>

@@ -1,11 +1,11 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 export function Card({ className = "", ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={`rounded-2xl border border-slate-200 bg-white text-slate-950 shadow-sm dark:border-white/10 dark:bg-white/[.025] dark:text-slate-50 dark:shadow-none ${className}`} {...props} />;
+  return <div className={`rounded-2xl border border-slate-200 bg-white text-slate-950 shadow-sm dark:border-red-500/20 dark:bg-[#0b0408] dark:text-zinc-50 dark:shadow-none ${className}`} {...props} />;
 }
 
 export function CardHeader({ className = "", ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={`border-b border-slate-200 px-5 py-4 dark:border-white/10 ${className}`} {...props} />;
+  return <div className={`border-b border-slate-200 px-5 py-4 dark:border-red-500/20 ${className}`} {...props} />;
 }
 
 export function CardTitle({ children, className = "" }: { children: ReactNode; className?: string }) {

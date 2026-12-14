@@ -47,7 +47,7 @@ export default async function ProductDetailPage({
 
   return (
     <main id="top" className="flex-1 bg-white">
-      <section className="bg-[#07090f] py-16 text-white md:py-22">
+      <section className="bg-[#050205] py-16 text-white md:py-22">
         <div className="mx-auto max-w-[1100px] px-6">
           <nav
             className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-400"

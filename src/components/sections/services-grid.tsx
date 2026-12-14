@@ -111,7 +111,7 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
               id={svc.slug}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs dark:border-white/10 dark:bg-[#0d111a]"
+              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs dark:border-red-500/20 dark:bg-[#0b0408]"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -156,7 +156,7 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
           </h2>
         </div>
         <div
-          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-[#0d111a]"
+          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-red-500/20 dark:bg-[#0b0408]"
           role="tablist"
           aria-label="Filter Services"
         >
@@ -173,7 +173,7 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
               className={cn(
                 "rounded-lg px-3.5 py-1.5 text-[0.84rem] font-semibold transition",
                 filter === id
-                  ? "bg-slate-950 text-white dark:bg-indigo-600 dark:text-white"
+                  ? "bg-slate-950 text-white dark:bg-red-600 dark:text-white"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               )}
             >
@@ -193,7 +193,7 @@ export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] 
               layout
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs dark:border-white/10 dark:bg-[#0d111a]"
+              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs dark:border-red-500/20 dark:bg-[#0b0408]"
             >
               <div>
                 <div className="flex items-center justify-between">

@@ -3,42 +3,42 @@
 
 :root {
   --bg-white: #ffffff;
-  --bg-paper: #f8fafc;
-  --bg-subtle: #f1f5f9;
-  --bg-ink: #07090f;
-  --bg-ink-2: #0d111a;
-  --bg-ink-3: #131926;
+  --bg-paper: #fdf8f8;
+  --bg-subtle: #f8efef;
+  --bg-ink: #050205;
+  --bg-ink-2: #0b0408;
+  --bg-ink-3: #14070d;
 
-  --line-light: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --line-dark: rgba(255, 255, 255, 0.1);
-  --line-dark-strong: rgba(255, 255, 255, 0.2);
+  --line-light: #f1d8da;
+  --line-strong: #e2b8bc;
+  --line-dark: rgba(239, 68, 68, 0.2);
+  --line-dark-strong: rgba(239, 68, 68, 0.36);
 
-  --ink-primary: #090d16;
-  --ink-secondary: #475569;
-  --ink-muted: #64748b;
+  --ink-primary: #12060a;
+  --ink-secondary: #4a2a31;
+  --ink-muted: #6e454e;
 
-  --dark-primary: #f8fafc;
-  --dark-secondary: #94a3b8;
-  --dark-muted: #64748b;
+  --dark-primary: #faf5f5;
+  --dark-secondary: #b8a3a8;
+  --dark-muted: #7c646a;
 
-  --indigo: #4f46e5;
-  --indigo-hover: #4338ca;
-  --indigo-bright: #6366f1;
-  --indigo-light: #818cf8;
-  --indigo-soft: #eef2ff;
+  --indigo: #dc2626;
+  --indigo-hover: #b91c1c;
+  --indigo-bright: #ef4444;
+  --indigo-light: #f87171;
+  --indigo-soft: #fef2f2;
 
-  --violet: #7c3aed;
-  --emerald: #059669;
-  --emerald-bright: #10b981;
-  --emerald-mint: #34d399;
-  --emerald-soft: #ecfdf5;
+  --violet: #f97316;
+  --emerald: #dc2626;
+  --emerald-bright: #ef4444;
+  --emerald-mint: #fbbf24;
+  --emerald-soft: #fff7ed;
 
-  --sky: #0284c7;
-  --sky-light: #38bdf8;
-  --cyan: #0891b2;
-  --cyan-light: #22d3ee;
-  --amber: #d97706;
+  --sky: #f97316;
+  --sky-light: #fb923c;
+  --cyan: #ef4444;
+  --cyan-light: #fbbf24;
+  --amber: #f59e0b;
 
   --background: var(--bg-white);
   --foreground: var(--ink-primary);
@@ -178,21 +178,23 @@ body {
 
 html.dark .devil-home-hero {
   background:
-    radial-gradient(ellipse 52% 46% at 84% 18%, rgba(239, 68, 68, 0.18), transparent 68%),
-    radial-gradient(ellipse 46% 44% at 14% 82%, rgba(79, 70, 229, 0.16), transparent 68%),
-    radial-gradient(ellipse 30% 26% at 52% 50%, rgba(249, 115, 22, 0.08), transparent 70%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    #050509;
+    radial-gradient(ellipse 56% 48% at 84% 18%, rgba(220, 38, 38, 0.24), transparent 68%),
+    radial-gradient(ellipse 48% 44% at 14% 82%, rgba(249, 115, 22, 0.16), transparent 68%),
+    radial-gradient(ellipse 36% 30% at 50% 42%, rgba(185, 28, 28, 0.14), transparent 70%),
+    linear-gradient(to right, rgba(239, 68, 68, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 68, 68, 0.045) 1px, transparent 1px),
+    #050205;
   background-size: 100% 100%, 100% 100%, 100% 100%, 58px 58px, 58px 58px, 100% 100%;
-  border-bottom: 1px solid rgba(239, 68, 68, 0.22);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.26);
 }
 
 .cta-banner-devil {
   background:
-    radial-gradient(ellipse 50% 90% at 95% 50%, rgba(239, 68, 68, 0.25), transparent 70%),
-    linear-gradient(135deg, #07080e 0%, #14101d 100%);
-  border: 1px solid rgba(239, 68, 68, 0.35);
+    radial-gradient(ellipse 55% 95% at 92% 50%, rgba(239, 68, 68, 0.3), transparent 70%),
+    radial-gradient(ellipse 40% 70% at 10% 20%, rgba(249, 115, 22, 0.14), transparent 70%),
+    linear-gradient(135deg, #070205 0%, #16060b 100%);
+  border: 1px solid rgba(239, 68, 68, 0.38);
+  box-shadow: 0 0 40px rgba(220, 38, 38, 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -219,73 +221,73 @@ html.dark {
   --border: var(--line-dark);
 }
 html.dark .eyebrow-line {
-  color: var(--indigo-light);
+  color: #f87171;
 }
 html.dark .eyebrow-line::before {
-  background: linear-gradient(90deg, var(--indigo-light), var(--cyan-light));
+  background: linear-gradient(90deg, #ef4444, #f97316);
 }
 html.dark body {
-  background: #07090f;
-  color: #f8fafc;
+  background: #050205;
+  color: #faf5f5;
 }
 html.dark header {
-  background-color: rgba(7, 9, 15, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(5, 2, 5, 0.9) !important;
+  border-color: rgba(239, 68, 68, 0.22) !important;
 }
 html.dark header a,
 html.dark header button {
-  color: #e2e8f0;
+  color: #f4e6e8;
 }
 html.dark [role="region"][aria-label$="Menu"],
 html.dark #mobile-nav-drawer,
 html.dark [role="dialog"] > div {
-  background-color: #0d111a !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  color: #f8fafc !important;
+  background-color: #0b0408 !important;
+  border-color: rgba(239, 68, 68, 0.28) !important;
+  color: #faf5f5 !important;
 }
 html.dark #main-content section,
 html.dark #main-content main {
-  color: #f8fafc;
+  color: #faf5f5;
 }
 html.dark #main-content section.bg-white,
 html.dark #main-content main.bg-white,
 html.dark #main-content section[class*="from-white"] {
-  background: #07090f !important;
+  background: #050205 !important;
 }
 html.dark #main-content section.bg-slate-50,
 html.dark #main-content main.bg-slate-50 {
-  background: #0b101a !important;
+  background: #0b0408 !important;
 }
-html.dark #main-content .bg-white:not(.bg-indigo-600):not(.bg-emerald-600),
+html.dark #main-content .bg-white:not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-red-600),
 html.dark #main-content [class*="from-emerald-50"] {
-  background: #0d111a !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: #0b0408 !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
 }
 html.dark #main-content .bg-slate-50,
 html.dark #main-content .bg-slate-50\/60,
 html.dark #main-content .bg-slate-50\/70,
 html.dark #main-content .bg-slate-50\/80,
 html.dark #main-content .bg-slate-100 {
-  background-color: #131926 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: #13070d !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
 }
 html.dark #main-content .bg-indigo-50,
 html.dark #main-content .bg-indigo-50\/50 {
-  background-color: rgba(99, 102, 241, 0.16) !important;
+  background-color: rgba(220, 38, 38, 0.16) !important;
 }
 html.dark #main-content .bg-emerald-50,
 html.dark #main-content .bg-emerald-50\/50,
 html.dark #main-content .bg-emerald-50\/70 {
-  background-color: rgba(16, 185, 129, 0.15) !important;
+  background-color: rgba(249, 115, 22, 0.14) !important;
 }
 html.dark #main-content .bg-amber-50 {
   background-color: rgba(245, 158, 11, 0.15) !important;
 }
 html.dark #main-content .bg-sky-50 {
-  background-color: rgba(56, 189, 248, 0.15) !important;
+  background-color: rgba(249, 115, 22, 0.14) !important;
 }
 html.dark #main-content .bg-red-50 {
-  background-color: rgba(239, 68, 68, 0.16) !important;
+  background-color: rgba(239, 68, 68, 0.18) !important;
 }
 html.dark #main-content .text-red-700 {
   color: #fca5a5 !important;
@@ -299,34 +301,34 @@ html.dark #main-content .eyebrow-crimson {
 html.dark #main-content .text-slate-950,
 html.dark #main-content .text-slate-900,
 html.dark #main-content .text-slate-800 {
-  color: #f8fafc !important;
+  color: #faf5f5 !important;
 }
 html.dark #main-content .text-slate-700,
 html.dark #main-content .text-slate-600,
 html.dark #main-content .text-slate-500 {
-  color: #94a3b8 !important;
+  color: #b8a3a8 !important;
 }
 html.dark #main-content .text-indigo-700,
 html.dark #main-content .text-indigo-600 {
-  color: #a5b4fc !important;
+  color: #f87171 !important;
 }
 html.dark #main-content .text-emerald-700 {
-  color: #6ee7b7 !important;
+  color: #fb923c !important;
 }
 html.dark #main-content .border-slate-200,
 html.dark #main-content .border-slate-300,
 html.dark #main-content .divide-slate-200 > :not(:last-child) {
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
 }
 html.dark #main-content input,
 html.dark #main-content select,
 html.dark #main-content textarea {
-  background-color: #07090f !important;
-  border-color: rgba(255, 255, 255, 0.16) !important;
-  color: #f8fafc !important;
+  background-color: #090306 !important;
+  border-color: rgba(239, 68, 68, 0.28) !important;
+  color: #faf5f5 !important;
 }
 html.dark #main-content tr:hover {
-  background-color: rgba(255, 255, 255, 0.04) !important;
+  background-color: rgba(239, 68, 68, 0.06) !important;
 }
 
 /* Light mode support for admin panels & managers */

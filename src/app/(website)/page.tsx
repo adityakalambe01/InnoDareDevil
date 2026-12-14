@@ -144,7 +144,7 @@ export default async function HomePage() {
                 <br />
                 {heroCfg.headlineLine2}
                 <br />
-                <span className="bg-gradient-to-r from-red-600 via-indigo-600 to-amber-500 bg-clip-text text-transparent dark:from-white dark:via-red-300 dark:to-amber-400">
+                <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-white dark:via-red-400 dark:to-amber-400">
                   {heroCfg.headlineAccent}
                 </span>
               </h1>
@@ -198,7 +198,7 @@ export default async function HomePage() {
 
           {/* KPI STRIP */}
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-red-300 dark:border-white/10 dark:bg-[#0d0f18]/90 dark:backdrop-blur-md dark:hover:border-red-500/40">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-red-300 dark:border-red-500/20 dark:bg-[#0b0408]/90 dark:backdrop-blur-md dark:hover:border-red-500/45">
               <div className="font-mono text-[0.7rem] font-bold text-red-600 dark:text-red-300">
                 01 // LIVE PROOF
               </div>
@@ -220,7 +220,7 @@ export default async function HomePage() {
                 Unified E2EE team suite on Web + Roadmap
               </div>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-amber-300 dark:border-white/10 dark:bg-[#0d0f18]/90 dark:backdrop-blur-md dark:hover:border-amber-400/40">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-amber-300 dark:border-red-500/20 dark:bg-[#0b0408]/90 dark:backdrop-blur-md dark:hover:border-amber-400/45">
               <div className="font-mono text-[0.7rem] font-bold text-amber-600 dark:text-amber-300">
                 03 // VELOCITY
               </div>
@@ -419,7 +419,7 @@ export default async function HomePage() {
                     <span className="font-bold text-emerald-600">PASS · 0 ERR</span>
                   </div>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200">
-                    <div className="h-full w-[92%] bg-gradient-to-r from-indigo-600 to-emerald-500" />
+                    <div className="h-full w-[92%] bg-gradient-to-r from-red-600 via-orange-500 to-amber-400" />
                   </div>
                 </div>
               </Link>
@@ -647,7 +647,7 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION 06: FLAGSHIP PRODUCT SPOTLIGHT (INDICHAT FOR ORGANIZATION) */}
-      <section id="products" className="bg-[#07090f] py-20 text-white md:py-24">
+      <section id="products" className="bg-[#050205] py-20 text-white md:py-24">
         <div className="mx-auto max-w-[1260px] px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <Reveal>
@@ -758,7 +758,7 @@ export default async function HomePage() {
               {dbProducts.map((prod) => (
                 <article
                   key={prod.id}
-                  className="flex flex-col justify-between rounded-[18px] border border-emerald-400/25 bg-[#0d111a] p-6"
+                  className="flex flex-col justify-between rounded-[18px] border border-emerald-400/25 bg-[#0b0408] p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between">
@@ -782,7 +782,7 @@ export default async function HomePage() {
             </div>
           )}
           <div className="mt-7 grid gap-6 lg:grid-cols-3">
-            <article className="flex flex-col justify-between rounded-[18px] border border-white/10 bg-[#0d111a] p-6">
+            <article className="flex flex-col justify-between rounded-[18px] border border-red-500/20 bg-[#0b0408] p-6">
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-[1.2rem] font-bold text-white">IndiChat</h3>
@@ -822,7 +822,7 @@ export default async function HomePage() {
               </div>
             </article>
 
-            <article className="flex flex-col justify-between rounded-[18px] border border-white/10 bg-[#0d111a] p-6">
+            <article className="flex flex-col justify-between rounded-[18px] border border-red-500/20 bg-[#0b0408] p-6">
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-[1.2rem] font-bold text-white">ServerHeartbeat</h3>
@@ -864,7 +864,7 @@ export default async function HomePage() {
               </div>
             </article>
 
-            <article className="flex flex-col justify-between rounded-[18px] border border-white/10 bg-[#0d111a] p-6">
+            <article className="flex flex-col justify-between rounded-[18px] border border-red-500/20 bg-[#0b0408] p-6">
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-[1.2rem] font-bold text-white">GitSQL</h3>
@@ -1236,7 +1236,7 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION 12: CLOSING CTA */}
-      <section className="bg-[#07090f] py-20 text-white">
+      <section className="bg-[#050205] py-20 text-white">
         <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-7 px-6">
           <div>
             <span className="eyebrow-line eyebrow-crimson-dark">11 // Dare to Build Beyond</span>

@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { LuciferLogoMark, LuciferWordmark } from "@/components/ui/lucifer-brand";
 
 export function PublicFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 text-slate-600 dark:border-white/10 dark:bg-[#07090f] dark:text-slate-300">
+    <footer className="border-t border-red-200/70 bg-slate-50 text-slate-600 dark:border-red-500/20 dark:bg-[#050205] dark:text-zinc-300">
       <div className="mx-auto max-w-[1260px] px-6 py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
@@ -10,12 +11,8 @@ export function PublicFooter() {
               href="/"
               className="inline-flex items-center gap-2.5 text-[1.08rem] font-bold tracking-[-0.03em] text-slate-950 dark:text-white"
             >
-              <span className="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-gradient-to-br from-indigo-500 to-violet-600 font-mono text-[0.78rem] font-bold text-white">
-                ID
-              </span>
-              <span>
-                Inno<span className="text-indigo-600 dark:text-indigo-400">Dare</span><span className="text-red-600 dark:text-red-400">Devil</span>
-              </span>
+              <LuciferLogoMark />
+              <LuciferWordmark />
             </Link>
             <p className="mt-4 max-w-[330px] text-[0.9rem] leading-[1.65] text-slate-600 dark:text-slate-400">
               Dare to Innovate. Build Beyond. Custom software, SaaS, AI &amp; cloud engineering

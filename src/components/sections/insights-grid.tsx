@@ -111,7 +111,7 @@ export function InsightsGrid() {
   return (
     <>
       <div
-        className="mb-8 inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-[#0d111a]"
+        className="mb-8 inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-red-500/20 dark:bg-[#0b0408]"
         role="tablist"
         aria-label="Filter Insights"
       >
@@ -128,7 +128,7 @@ export function InsightsGrid() {
             className={cn(
               "rounded-lg px-3.5 py-1.5 text-[0.84rem] font-semibold transition",
               filter === id
-                ? "bg-slate-950 text-white dark:bg-indigo-600 dark:text-white"
+                ? "bg-slate-950 text-white dark:bg-red-600 dark:text-white"
                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
             )}
           >
@@ -144,7 +144,7 @@ export function InsightsGrid() {
             layout
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-6 shadow-xs dark:border-white/10 dark:bg-[#0d111a]"
+            className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-6 shadow-xs dark:border-red-500/20 dark:bg-[#0b0408]"
           >
             <div>
               <div
@@ -179,7 +179,7 @@ export function InsightsGrid() {
                   "inline-flex h-9 items-center rounded-lg px-4 text-[0.84rem] font-semibold text-white transition",
                   note.primaryEmerald
                     ? "bg-emerald-600 hover:bg-emerald-700"
-                    : "bg-indigo-600 hover:bg-indigo-700"
+                    : "bg-red-600 hover:bg-red-500"
                 )}
               >
                 Read Full Note →
@@ -224,7 +224,7 @@ export function InsightsGrid() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[640px] rounded-[22px] border border-slate-200 bg-white p-7 shadow-2xl dark:border-white/10 dark:bg-[#0d111a]"
+              className="w-full max-w-[640px] rounded-[22px] border border-slate-200 bg-white p-7 shadow-2xl dark:border-red-500/20 dark:bg-[#0b0408]"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="eyebrow-line">{modalNote.modalTag}</span>
@@ -248,14 +248,14 @@ export function InsightsGrid() {
                     href={modalNote.secondaryHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center rounded-lg bg-indigo-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-indigo-700"
+                    className="inline-flex h-9 items-center rounded-lg bg-red-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-red-500"
                   >
                     Explore Related Offering →
                   </a>
                 ) : (
                   <Link
                     href={modalNote.secondaryHref}
-                    className="inline-flex h-9 items-center rounded-lg bg-indigo-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-indigo-700"
+                    className="inline-flex h-9 items-center rounded-lg bg-red-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-red-500"
                   >
                     Explore Related Offering →
                   </Link>

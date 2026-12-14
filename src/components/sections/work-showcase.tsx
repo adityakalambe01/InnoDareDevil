@@ -37,8 +37,8 @@ export function WorkCaseFrame() {
   const [active, setActive] = useState<(typeof CASE_TABS)[number]["id"]>("org");
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#0d111a]">
-      <div className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50 p-2 dark:border-white/10 dark:bg-[#07090f]" role="tablist" aria-label="Architecture Blueprints">
+    <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm dark:border-red-500/20 dark:bg-[#0b0408]">
+      <div className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50 p-2 dark:border-white/10 dark:bg-[#050205]" role="tablist" aria-label="Architecture Blueprints">
         {CASE_TABS.map((t) => (
           <button
             key={t.id}
@@ -49,7 +49,7 @@ export function WorkCaseFrame() {
             className={cn(
               "rounded-xl px-4 py-2 font-mono text-[0.78rem] font-semibold transition",
               active === t.id
-                ? "bg-slate-950 text-white shadow-xs dark:bg-indigo-600 dark:text-white"
+                ? "bg-slate-950 text-white shadow-xs dark:bg-red-600 dark:text-white"
                 : "text-slate-600 hover:bg-white hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
             )}
           >
@@ -210,7 +210,7 @@ export function WorkCaseFrame() {
               </p>
               <Link
                 href="/contact"
-                className="mt-6 inline-flex h-9 items-center rounded-lg bg-indigo-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-indigo-700"
+                className="mt-6 inline-flex h-9 items-center rounded-lg bg-red-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-red-500"
               >
                 Scope a Similar Build →
               </Link>
@@ -248,7 +248,7 @@ export function ProductionStackGrid() {
         </div>
 
         <div
-          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-[#0d111a]"
+          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-red-500/20 dark:bg-[#0b0408]"
           role="tablist"
           aria-label="Filter Technology Stack"
         >
@@ -267,7 +267,7 @@ export function ProductionStackGrid() {
               className={cn(
                 "rounded-lg px-3 py-1.5 text-[0.82rem] font-semibold transition",
                 filter === id
-                  ? "bg-slate-950 text-white dark:bg-indigo-600 dark:text-white"
+                  ? "bg-slate-950 text-white dark:bg-red-600 dark:text-white"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               )}
             >
@@ -284,7 +284,7 @@ export function ProductionStackGrid() {
             layout
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="rounded-[16px] border border-slate-200 bg-white p-5 shadow-xs dark:border-white/10 dark:bg-[#0d111a]"
+            className="rounded-[16px] border border-slate-200 bg-white p-5 shadow-xs dark:border-red-500/20 dark:bg-[#0b0408]"
           >
             <span
               className={cn(

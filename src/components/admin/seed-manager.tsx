@@ -48,7 +48,7 @@ export function SeedManager() {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-white/10 dark:bg-[#0d111a]">
+    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-red-500/20 dark:bg-[#0b0408]">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 dark:bg-white/5 dark:text-slate-300">
@@ -78,7 +78,7 @@ export function SeedManager() {
             id="seed-target-select"
             value={target}
             onChange={(e) => setTarget(e.target.value as SeedTarget)}
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-950 focus:border-indigo-500 focus:outline-none dark:border-white/15 dark:bg-[#07090f] dark:text-white"
+            className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-950 focus:border-red-500 focus:outline-none dark:border-white/15 dark:bg-[#050205] dark:text-white"
           >
             {(["Complete", "Pages", "Home Sections"] as const).map((group) => (
               <optgroup key={group} label={group}>
