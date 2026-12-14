@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { DevilCursor } from "@/components/ui/devil-cursor";
 import { getServerEnvironment } from "@/lib/env";
 import "./globals.css";
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="idd-theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}
         </Script>
+        <DevilCursor />
         {children}
       </body>
     </html>

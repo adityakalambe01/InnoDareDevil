@@ -436,3 +436,60 @@ html:not(.dark) .admin-shell .bg-emerald-600,
 html:not(.dark) .admin-shell .bg-rose-600 {
   color: #ffffff !important;
 }
+
+/* Custom Devil Cursor (desktop fine-pointer devices only) */
+@media (pointer: fine) {
+  html.devil-cursor-active,
+  html.devil-cursor-active * {
+    cursor: none !important;
+  }
+
+  html.devil-cursor-active
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="range"]),
+  html.devil-cursor-active textarea,
+  html.devil-cursor-active [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  html.devil-cursor-active select {
+    cursor: pointer !important;
+  }
+}
+
+.devil-cursor-svg {
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.7))
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+}
+
+.devil-cursor-svg[data-hover="true"] {
+  filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.85))
+    drop-shadow(0 0 18px rgba(239, 68, 68, 0.85));
+}
+
+.devil-cursor-aura {
+  border: 1.5px solid rgba(239, 68, 68, 0.5);
+  background: radial-gradient(
+    circle,
+    rgba(239, 68, 68, 0.22) 0%,
+    rgba(249, 115, 22, 0.08) 55%,
+    transparent 75%
+  );
+  box-shadow: 0 0 18px rgba(220, 38, 38, 0.35);
+}
+
+.devil-cursor-aura[data-hover="true"] {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-color: rgba(251, 191, 36, 0.75);
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.55);
+}
+
+.devil-cursor-aura[data-pressed="true"] {
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border-color: rgba(251, 191, 36, 0.95);
+}
