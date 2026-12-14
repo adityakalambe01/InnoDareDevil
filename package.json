@@ -11,6 +11,7 @@
     "db:seed": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/seed.ts",
     "db:indexes": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/ensure-indexes.ts",
     "auth:bootstrap": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/bootstrap-admin.ts",
+    "auth:reset": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/bootstrap-admin.ts -- --reset",
     "test:auth": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/verify-phase4-auth.ts",
     "test:auth:live": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/test-phase4-live-db.ts",
     "test:all": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/test-phase14-suite.ts"

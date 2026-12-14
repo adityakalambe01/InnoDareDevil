@@ -22,8 +22,16 @@ async function main() {
     throw new Error("Bootstrap password must be at most 72 UTF-8 bytes for bcrypt.");
   }
 
+  const resetMode =
+    process.argv.includes("--reset") || process.env.RESET_ADMIN_PASSWORD === "1";
+
   await connectToDatabase();
-  if (await AdminUser.exists({})) throw new Error("Bootstrap refused: an admin account already exists.");
+  const existingAny = await AdminUser.exists({});
+  if (existingAny && !resetMode) {
+    throw new Error(
+      "Bootstrap refused: an admin account already exists. Use `npm run auth:reset` (or --reset) to reset from env.",
+    );
+  }
 
   const roleDefinitions = [
     { name: "Super Admin", description: "System administrator with all configured permissions.", permissions: [...ADMIN_PERMISSIONS] },
@@ -54,6 +62,20 @@ async function main() {
   const role = await Role.findOne({ name: "Super Admin" }).orFail();
 
   const passwordHash = await bcrypt.hash(password, 12);
+  const existingByEmail = await AdminUser.findOne({ email });
+
+  if (existingByEmail) {
+    existingByEmail.passwordHash = passwordHash;
+    existingByEmail.status = "active";
+    existingByEmail.passwordChangedAt = new Date();
+    if (!existingByEmail.roles.some((r: { toString(): string }) => r.toString() === role._id.toString())) {
+      existingByEmail.roles.push(role._id);
+    }
+    await existingByEmail.save();
+    console.info(`Reset password and activated Super Admin account for ${email}.`);
+    return;
+  }
+
   await AdminUser.create({
     name: process.env.BOOTSTRAP_ADMIN_NAME?.trim() || "InnoDareDevil Administrator",
     email,
@@ -63,7 +85,7 @@ async function main() {
     passwordChangedAt: new Date(),
   });
 
-  console.info(`Created the initial administrator account for ${email}. Remove bootstrap secrets and unset ALLOW_ADMIN_BOOTSTRAP now.`);
+  console.info(`Created and activated Super Admin account for ${email}.`);
 }
 
 main()
