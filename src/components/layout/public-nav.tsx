@@ -212,11 +212,11 @@ export function PublicNav() {
               className={cn(
                 "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[0.86rem] font-semibold transition-all",
                 pathname === "/indichat-organization"
-                  ? "border-emerald-500/40 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-                  : "border-emerald-200 bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100/80 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20"
+                  ? "border-red-500/45 bg-red-50 text-red-700 dark:bg-red-500/20 dark:text-red-200"
+                  : "border-red-200 bg-red-50/70 text-red-700 hover:bg-red-100/80 dark:border-red-500/35 dark:bg-red-500/10 dark:text-red-300 dark:hover:bg-red-500/20"
               )}
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-orange-400 animate-pulse" />
               IndiChat Org
             </Link>
 

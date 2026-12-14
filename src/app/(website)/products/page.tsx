@@ -83,28 +83,28 @@ export default async function ProductsPage() {
       <section className="bg-white py-16">
         <div className="mx-auto max-w-[1260px] px-6">
           <Reveal>
-            <div className="rounded-[24px] border border-emerald-500/30 bg-gradient-to-br from-[#0b131d] via-[#0a0f18] to-[#081512] p-7 text-white md:p-10">
+            <div className="rounded-[24px] border border-red-200 bg-gradient-to-br from-[#fff5f5] via-white to-[#fff7ed] p-7 text-slate-950 shadow-[0_18px_45px_-20px_rgba(220,38,38,0.2)] dark:border-red-500/35 dark:bg-[radial-gradient(ellipse_60%_70%_at_90%_20%,rgba(220,38,38,0.22),transparent_65%),linear-gradient(135deg,#0b0408_0%,#15060c_55%,#090306_100%)] dark:text-white dark:shadow-[0_0_45px_rgba(220,38,38,0.16)] md:p-10">
               <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
                 <div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 font-mono text-[0.7rem] font-semibold text-emerald-300">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-red-300 bg-red-50 px-3 py-1 font-mono text-[0.7rem] font-semibold text-red-700 dark:border-red-400/35 dark:bg-red-500/15 dark:text-red-300">
+                    <span className="h-2 w-2 rounded-full bg-orange-500 animate-pulse dark:bg-orange-400" />
                     FLAGSHIP HIGHLIGHT · LIVE ON WEB + ACTIVE ROADMAP
                   </span>
-                  <h2 className="mt-4 text-[1.9rem] font-bold md:text-[2.3rem]">
+                  <h2 className="mt-4 text-[1.9rem] font-bold text-slate-950 dark:text-white md:text-[2.3rem]">
                     IndiChat for Organization
                   </h2>
-                  <p className="mt-3 text-[0.95rem] leading-[1.7] text-slate-300">
+                  <p className="mt-3 text-[0.95rem] leading-[1.7] text-slate-600 dark:text-zinc-300">
                     One private app unifying five workplace tools:{" "}
-                    <strong className="text-white">Channels &amp; 1-Click Voice Huddles</strong>,{" "}
-                    <strong className="text-white">Browser Video Meetings &amp; Breakouts</strong>,{" "}
-                    <strong className="text-white">Live Docs, Kanban Boards &amp; Calendars</strong>,{" "}
-                    <strong className="text-white">Consent-First 12-Digit Remote Help</strong>, and{" "}
-                    <strong className="text-white">Strict Work/Personal Isolation</strong>.
+                    <strong className="text-slate-950 dark:text-white">Channels &amp; 1-Click Voice Huddles</strong>,{" "}
+                    <strong className="text-slate-950 dark:text-white">Browser Video Meetings &amp; Breakouts</strong>,{" "}
+                    <strong className="text-slate-950 dark:text-white">Live Docs, Kanban Boards &amp; Calendars</strong>,{" "}
+                    <strong className="text-slate-950 dark:text-white">Consent-First 12-Digit Remote Help</strong>, and{" "}
+                    <strong className="text-slate-950 dark:text-white">Strict Work/Personal Isolation</strong>.
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <Link
                       href="/indichat-organization"
-                      className="inline-flex h-11 items-center rounded-[11px] bg-emerald-600 px-5 text-[0.9rem] font-semibold text-white hover:bg-emerald-500"
+                      className="inline-flex h-11 items-center rounded-[11px] bg-gradient-to-r from-red-600 to-orange-600 px-5 text-[0.9rem] font-semibold text-white shadow-[0_0_20px_rgba(220,38,38,0.35)] transition hover:from-red-500 hover:to-orange-500"
                     >
                       Explore Organization Guide →
                     </Link>
@@ -112,25 +112,25 @@ export default async function ProductsPage() {
                       href="https://www.indichat.info/organization"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center rounded-[11px] border border-white/20 bg-white/5 px-5 text-[0.9rem] font-semibold text-white hover:bg-white/10"
+                      className="inline-flex h-11 items-center rounded-[11px] border border-red-200 bg-white px-5 text-[0.9rem] font-semibold text-red-700 transition hover:bg-red-50 dark:border-red-500/30 dark:bg-red-950/30 dark:text-white dark:hover:border-red-400/60 dark:hover:bg-red-950/50"
                     >
                       Visit indichat.info/organization ↗
                     </a>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                  <div className="mb-3 font-mono text-[0.72rem] text-emerald-300">
+                <div className="rounded-2xl border border-red-200/80 bg-white/80 p-5 dark:border-red-500/25 dark:bg-[#0a0306]/80">
+                  <div className="mb-3 font-mono text-[0.72rem] font-semibold text-orange-600 dark:text-orange-300">
                     6 VERIFIED SUITE MODULES
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     {SUITE_MODULES.map(([title, sub]) => (
                       <div
                         key={title}
-                        className="rounded-lg border border-white/10 bg-white/[0.04] p-3"
+                        className="rounded-lg border border-red-200/70 bg-red-50/40 p-3 transition hover:border-red-400 dark:border-red-500/20 dark:bg-[#14070d]/90 dark:hover:border-red-500/45"
                       >
-                        <strong className="block text-[0.86rem] text-white">{title}</strong>
-                        <div className="mt-0.5 text-[0.75rem] text-slate-400">{sub}</div>
+                        <strong className="block text-[0.86rem] text-slate-950 dark:text-white">{title}</strong>
+                        <div className="mt-0.5 text-[0.75rem] text-slate-600 dark:text-zinc-400">{sub}</div>
                       </div>
                     ))}
                   </div>
