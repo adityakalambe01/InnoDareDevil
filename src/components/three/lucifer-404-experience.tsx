@@ -107,13 +107,19 @@ export function Lucifer404Experience() {
         </div>
 
         <div
-          style={{ fontSize: "clamp(4.5rem, 12vw, 7.5rem)" }}
-          className="bg-gradient-to-b from-red-600 via-red-500 to-amber-500 bg-clip-text font-mono font-black leading-none tracking-[-0.06em] text-transparent drop-shadow-[0_0_32px_rgba(220,38,38,0.55)] dark:from-white dark:via-red-300 dark:to-red-700"
+          style={{
+            fontSize: "clamp(4.5rem, 12vw, 7.5rem)",
+            filter: "drop-shadow(0 0 32px rgba(220, 38, 38, 0.55))",
+          }}
+          className="bg-gradient-to-b from-red-600 via-red-500 to-amber-500 bg-clip-text font-mono font-black leading-none tracking-[-0.06em] text-transparent dark:from-white dark:via-red-300 dark:to-red-700"
         >
           404
         </div>
 
-        <p className="mt-2 font-mono text-xs font-bold uppercase tracking-[0.34em] text-red-600 dark:text-red-400 sm:text-sm">
+        <p
+          style={{ letterSpacing: "0.34em" }}
+          className="mt-2 font-mono text-xs font-bold uppercase text-red-600 dark:text-red-400 sm:text-sm"
+        >
           YOU HAVE LOST YOUR WAY.
         </p>
 
@@ -121,7 +127,7 @@ export function Lucifer404Experience() {
           &ldquo;EVEN THE DEVIL CAN&apos;T FIND THIS PAGE.&rdquo;
         </h1>
 
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-zinc-300/90 sm:text-base">
+        <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-600 dark:text-zinc-300 sm:text-base">
           The page you seek has vanished into the depths of the underworld. There is nothing here
           for you.
         </p>
@@ -140,8 +146,15 @@ export function Lucifer404Experience() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            style={{ minHeight: 48, paddingLeft: 28, paddingRight: 28 }}
-            className="inline-flex h-12 items-center justify-center rounded-[12px] border border-red-400/40 bg-gradient-to-r from-red-700 via-red-600 to-orange-600 px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_28px_rgba(220,38,38,0.5)] transition hover:-translate-y-0.5 hover:from-red-600 hover:to-orange-500"
+            style={{
+              minHeight: 48,
+              paddingLeft: 28,
+              paddingRight: 28,
+              letterSpacing: "0.16em",
+              background: "linear-gradient(90deg, #b91c1c 0%, #dc2626 50%, #ea580c 100%)",
+              boxShadow: "0 0 28px rgba(220, 38, 38, 0.5)",
+            }}
+            className="inline-flex h-12 items-center justify-center rounded-[12px] border border-red-400/40 px-7 font-mono text-xs font-bold uppercase text-white transition hover:-translate-y-0.5 hover:brightness-110"
           >
             RETURN TO THE LIVING WORLD
           </Link>
@@ -153,9 +166,12 @@ export function Lucifer404Experience() {
               minHeight: 48,
               paddingLeft: 28,
               paddingRight: 28,
+              letterSpacing: "0.16em",
               backgroundColor: "#12060a",
+              borderColor: "rgba(239, 68, 68, 0.5)",
+              boxShadow: "0 0 20px rgba(220, 38, 38, 0.22)",
             }}
-            className="inline-flex h-12 items-center justify-center rounded-[12px] border border-red-500/50 bg-[#12060a] px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-red-200 shadow-[0_0_20px_rgba(220,38,38,0.2)] transition hover:-translate-y-0.5 hover:border-red-400 hover:bg-red-950/70 hover:text-white"
+            className="inline-flex h-12 items-center justify-center rounded-[12px] border px-7 font-mono text-xs font-bold uppercase text-red-200 transition hover:-translate-y-0.5 hover:border-red-400 hover:bg-red-950/70 hover:text-white"
           >
             DESCEND INTO HELL
           </button>
