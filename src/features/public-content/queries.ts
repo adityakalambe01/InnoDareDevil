@@ -18,6 +18,35 @@ import {
 } from "@/models";
 import { buildLiteralSearchFilter, parseCollectionQuery } from "@/lib/query";
 import { connectToDatabase } from "@/lib/mongodb";
+import {
+  DEFAULT_HOME_ETHOS,
+  DEFAULT_HOME_HERO,
+  DEFAULT_HOME_INDUSTRIES,
+  DEFAULT_HOME_MARQUEE,
+  DEFAULT_HOME_PROCESS,
+  DEFAULT_HOME_SQUAD_BENEFITS,
+  DEFAULT_HOME_TECHNOLOGIES,
+} from "@/lib/site-defaults";
+
+function parseJsonSetting<T>(raw: string | undefined, fallback: T): T {
+  if (!raw) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export async function getSiteConfig<T>(key: string, fallback: T): Promise<T> {
+  try {
+    await connection();
+    await connectToDatabase();
+    const doc = await SiteSetting.findOne({ key }).select("value").lean();
+    return parseJsonSetting(doc?.value, fallback);
+  } catch {
+    return fallback;
+  }
+}
 
 function collectionQuery(input: Record<string, unknown>, sortFields: readonly [string, ...string[]], defaultOrder: "asc" | "desc" = "desc") {
   const sortBy = typeof input.sortBy === "string" && sortFields.includes(input.sortBy) ? input.sortBy : sortFields[0];
@@ -96,15 +125,46 @@ export async function getMaintenanceStatus(): Promise<{
 export async function getHomeContent() {
   await connection();
   await connectToDatabase();
-  const [services, products, projects, posts, testimonials, faqs] = await Promise.all([
+  const [services, products, projects, posts, testimonials, faqs, settingsDocs] = await Promise.all([
     Service.find({ status: "published" }).select("title slug summary sortOrder").sort({ sortOrder: 1, _id: 1 }).limit(6).lean(),
     Product.find({ publicationStatus: "published", featured: true }).select("name slug summary lifecycleStatus").sort({ sortOrder: 1, _id: 1 }).limit(4).lean(),
     PortfolioProject.find({ status: "published", featured: true }).select("title slug summary isSample").sort({ publishedAt: -1, _id: 1 }).limit(4).lean(),
     BlogPost.find({ status: "published" }).select("title slug excerpt tags readTimeMinutes").sort({ publishedAt: -1, _id: 1 }).limit(3).lean(),
     Testimonial.find({ status: "approved", publicationApproved: true }).select("quote authorName authorRole companyName sortOrder").sort({ sortOrder: 1, _id: 1 }).limit(3).lean(),
     FAQ.find({ status: "published" }).select("question answer sortOrder").sort({ sortOrder: 1, _id: 1 }).limit(6).lean(),
+    SiteSetting.find({
+      key: {
+        $in: [
+          "home.hero",
+          "home.marquee",
+          "home.ethos",
+          "home.industries",
+          "home.technologies",
+          "home.process",
+          "home.squadBenefits",
+        ],
+      },
+    })
+      .select("key value")
+      .lean(),
   ]);
-  return { services, products, projects, posts, testimonials, faqs };
+
+  const map = new Map(settingsDocs.map((d) => [d.key, d.value]));
+  return {
+    services,
+    products,
+    projects,
+    posts,
+    testimonials,
+    faqs,
+    hero: parseJsonSetting(map.get("home.hero"), DEFAULT_HOME_HERO),
+    marquee: parseJsonSetting(map.get("home.marquee"), DEFAULT_HOME_MARQUEE),
+    ethos: parseJsonSetting(map.get("home.ethos"), DEFAULT_HOME_ETHOS),
+    industries: parseJsonSetting(map.get("home.industries"), DEFAULT_HOME_INDUSTRIES),
+    technologies: parseJsonSetting(map.get("home.technologies"), DEFAULT_HOME_TECHNOLOGIES),
+    process: parseJsonSetting(map.get("home.process"), DEFAULT_HOME_PROCESS),
+    squadBenefits: parseJsonSetting(map.get("home.squadBenefits"), DEFAULT_HOME_SQUAD_BENEFITS),
+  };
 }
 
 export async function getPublishedService(slug: string) {

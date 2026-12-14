@@ -1,26 +1,18 @@
 import Link from "next/link";
-
-const industries = [
-  "SaaS & Dev Tools",
-  "Enterprise Comms",
-  "AI & Automation",
-  "Fintech & FinOps",
-  "Real Estate Tech",
-  "Healthcare",
-  "E-Commerce & Retail",
-  "Education & EdTech",
-  "Cloud Telemetry",
-  "Manufacturing",
-  "Legal & Compliance",
-  "Venture Startups",
-];
+import { getSiteConfig } from "@/features/public-content/queries";
+import { DEFAULT_HOME_INDUSTRIES, DEFAULT_PAGE_CONFIGS } from "@/lib/site-defaults";
 
 export const metadata = {
   title: "Industries",
   description: "Industries served by InnoDareDevil digital product and AI engineering teams.",
 };
 
-export default function IndustriesPage() {
+export default async function IndustriesPage() {
+  const [pageCfg, industriesCfg] = await Promise.all([
+    getSiteConfig("page.industries", DEFAULT_PAGE_CONFIGS["page.industries"]),
+    getSiteConfig("home.industries", DEFAULT_HOME_INDUSTRIES),
+  ]);
+
   return (
     <main id="top" className="flex-1 bg-white py-16 md:py-22">
       <div className="mx-auto max-w-[1260px] px-6">
@@ -29,25 +21,24 @@ export default function IndustriesPage() {
           <span>/</span>
           <span className="text-slate-900">Industries</span>
         </nav>
-        <span className="eyebrow-line">Operating Domains</span>
+        <span className="eyebrow-line">{pageCfg.eyebrow}</span>
         <h1 className="mt-3 text-[2.4rem] font-extrabold tracking-[-0.04em] text-slate-950 md:text-[3.2rem]">
-          Software Shaped Around Real Workflows.
+          {pageCfg.title}
         </h1>
         <p className="mt-3 max-w-[640px] text-[1.02rem] text-slate-600">
-          Digital products support distinct compliance, latency, and operational needs across these
-          domains.
+          {pageCfg.description}
         </p>
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((industry, index) => (
+          {industriesCfg.items.map((industry, index) => (
             <li
-              key={industry}
+              key={industry.name}
               className="rounded-[16px] border border-slate-200 bg-slate-50/80 p-5 shadow-xs"
             >
-              <span className="inline-block rounded-full bg-white px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold text-indigo-600 ring-1 ring-slate-200">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div className="mt-3 text-[1.02rem] font-bold text-slate-950">{industry}</div>
+              <div className="font-mono text-[0.68rem] font-bold text-indigo-600">
+                {String(index + 1).padStart(2, "0")} {"//"} {industry.tag}
+              </div>
+              <div className="mt-1.5 text-[1rem] font-bold text-slate-950">{industry.name}</div>
             </li>
           ))}
         </ul>

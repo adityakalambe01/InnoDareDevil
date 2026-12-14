@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { requireAdmin } from "@/lib/auth/permissions";
+import { SeedManager } from "@/components/admin/seed-manager";
 import { connectToDatabase } from "@/lib/mongodb";
 import {
   BlogPost,
@@ -268,6 +269,9 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Seed & Reset Content From Dashboard */}
+      <SeedManager />
 
       {/* Bottom Secondary Modules */}
       <div className="grid gap-4 sm:grid-cols-3">

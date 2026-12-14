@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactScopingForm } from "@/components/sections/contact-scoping-form";
+import { getSiteConfig } from "@/features/public-content/queries";
+import { DEFAULT_PAGE_CONFIGS } from "@/lib/site-defaults";
 
 export const metadata: Metadata = {
   title: "Contact & Project Scoping",
@@ -8,7 +10,9 @@ export const metadata: Metadata = {
     "Start a custom software, AI, or SaaS project with InnoDareDevil—or inquire about deploying IndiChat for Organization, ServerHeartbeat, or GitSQL.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const pageCfg = await getSiteConfig("page.contact", DEFAULT_PAGE_CONFIGS["page.contact"]);
+
   return (
     <main id="top" className="flex-1">
       <section className="border-b border-slate-200 bg-gradient-to-b from-white to-slate-50 py-16 md:py-22">
@@ -23,17 +27,12 @@ export default function ContactPage() {
             <span>/</span>
             <span className="text-slate-900">Contact</span>
           </nav>
-          <span className="eyebrow-line">01 // Project Scoping</span>
+          <span className="eyebrow-line">{pageCfg.eyebrow}</span>
           <h1 className="mt-3 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-slate-950 md:text-[3.5rem]">
-            What Are We
-            <br />
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-              Building Next?
-            </span>
+            {pageCfg.title}
           </h1>
           <p className="mt-4 max-w-[660px] text-[1.05rem] text-slate-600">
-            Share your technical goals, target stack, or interest in IndiChat for Organization—our
-            engineering team will review and respond with concrete next steps.
+            {pageCfg.description}
           </p>
         </div>
       </section>

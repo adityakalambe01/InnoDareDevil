@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "db:seed": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/seed.ts",
+    "db:seed": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx seed/index.ts",
     "db:indexes": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/ensure-indexes.ts",
     "auth:bootstrap": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/bootstrap-admin.ts",
     "auth:reset": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/bootstrap-admin.ts -- --reset",

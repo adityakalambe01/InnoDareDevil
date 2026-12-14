@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { DEFAULT_HOME_TECHNOLOGIES, type TechCategoryItem } from "@/lib/site-defaults";
 
 export function HeroStageWindow() {
   const [tab, setTab] = useState<"services" | "proof">("services");
@@ -415,111 +416,19 @@ export function OrgSimulatorWindow() {
   );
 }
 
-const TECH_CATEGORIES = [
-  {
-    id: "frontend",
-    label: "Front-End",
-    items: [
-      { name: "Next.js 16", tag: "SSR / RSC" },
-      { name: "React 19", tag: "UI CORE" },
-      { name: "Angular", tag: "ENTERPRISE" },
-      { name: "TypeScript", tag: "STRICT" },
-      { name: "Vue.js / Nuxt", tag: "WEB" },
-      { name: "Svelte", tag: "FAST UI" },
-      { name: "Tailwind CSS", tag: "DESIGN SYS" },
-      { name: "HTML5 / CSS3", tag: "STANDARDS" },
-    ],
-  },
-  {
-    id: "backend",
-    label: "Back-End",
-    items: [
-      { name: "Node.js", tag: "RUNTIME" },
-      { name: "Python / FastAPI", tag: "AI / API" },
-      { name: "Go", tag: "SYSTEMS" },
-      { name: "NestJS / Express", tag: "SERVICES" },
-      { name: "Java / Spring Boot", tag: "ENTERPRISE" },
-      { name: "GraphQL / REST", tag: "TYPED API" },
-      { name: "WebSockets / RTC", tag: "REAL-TIME" },
-      { name: "Zod / OpenAPI", tag: "CONTRACTS" },
-    ],
-  },
-  {
-    id: "ai",
-    label: "Artificial Intelligence",
-    items: [
-      { name: "OpenAI APIs", tag: "GPT / REASON" },
-      { name: "Anthropic Claude", tag: "AGENTS" },
-      { name: "Google Gemini", tag: "MULTIMODAL" },
-      { name: "LangChain", tag: "PIPELINES" },
-      { name: "LlamaIndex", tag: "RAG INDEX" },
-      { name: "AWS Bedrock", tag: "MANAGED" },
-      { name: "Pinecone / pgvector", tag: "VECTORS" },
-      { name: "PyTorch / HuggingFace", tag: "ML MODELS" },
-    ],
-  },
-  {
-    id: "mobile",
-    label: "Mobile & Desktop",
-    items: [
-      { name: "React Native", tag: "iOS / ANDROID" },
-      { name: "Flutter", tag: "CROSS-OS" },
-      { name: "Electron", tag: "DESKTOP" },
-      { name: "PWA", tag: "OFFLINE WEB" },
-      { name: "Swift / iOS", tag: "NATIVE" },
-      { name: "Kotlin / Android", tag: "NATIVE" },
-    ],
-  },
-  {
-    id: "databases",
-    label: "Databases",
-    items: [
-      { name: "PostgreSQL", tag: "RELATIONAL" },
-      { name: "MongoDB", tag: "DOCUMENT" },
-      { name: "GitSQL Wire", tag: "IN-HOUSE" },
-      { name: "Redis", tag: "CACHE / PUBSUB" },
-      { name: "Supabase", tag: "PG PLATFORM" },
-      { name: "DynamoDB", tag: "SERVERLESS" },
-      { name: "Elasticsearch", tag: "SEARCH" },
-      { name: "MySQL", tag: "SQL" },
-    ],
-  },
-  {
-    id: "qa",
-    label: "Testing & QA",
-    items: [
-      { name: "Playwright", tag: "E2E GATES" },
-      { name: "Cypress", tag: "WEB QA" },
-      { name: "Jest / Vitest", tag: "UNIT / INT" },
-      { name: "Appium", tag: "MOBILE QA" },
-      { name: "JMeter / k6", tag: "LOAD TEST" },
-      { name: "OWASP ZAP", tag: "SECURITY" },
-    ],
-  },
-  {
-    id: "cloud",
-    label: "Cloud & DevOps",
-    items: [
-      { name: "AWS", tag: "CLOUD" },
-      { name: "Google Cloud", tag: "GCP" },
-      { name: "Microsoft Azure", tag: "ENTERPRISE" },
-      { name: "Docker & K8s", tag: "CONTAINERS" },
-      { name: "Terraform", tag: "IAC" },
-      { name: "Cloudflare", tag: "EDGE / DNS" },
-      { name: "GitHub Actions", tag: "CI / CD" },
-      { name: "ServerHeartbeat", tag: "PROBES" },
-    ],
-  },
-] as const;
-
-export function TechStackTabs() {
-  const [activeId, setActiveId] = useState<(typeof TECH_CATEGORIES)[number]["id"]>("frontend");
-  const current = TECH_CATEGORIES.find((c) => c.id === activeId) ?? TECH_CATEGORIES[0];
+export function TechStackTabs({
+  categories = DEFAULT_HOME_TECHNOLOGIES.categories,
+}: {
+  categories?: TechCategoryItem[];
+}) {
+  const list = categories.length > 0 ? categories : DEFAULT_HOME_TECHNOLOGIES.categories;
+  const [activeId, setActiveId] = useState<string>(list[0]?.id ?? "frontend");
+  const current = list.find((c) => c.id === activeId) ?? list[0];
 
   return (
     <div>
       <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Technology Categories">
-        {TECH_CATEGORIES.map((cat) => {
+        {list.map((cat) => {
           const isActive = cat.id === activeId;
           return (
             <button

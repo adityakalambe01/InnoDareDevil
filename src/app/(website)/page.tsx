@@ -6,45 +6,21 @@ import { HeroStageWindow, OrgSimulatorWindow, TechStackTabs } from "@/components
 import { ContactScopingForm } from "@/components/sections/contact-scoping-form";
 import { FaqAccordion } from "@/components/sections/faq-accordion";
 import { getHomeContent } from "@/features/public-content/queries";
+import {
+  DEFAULT_HOME_ETHOS,
+  DEFAULT_HOME_HERO,
+  DEFAULT_HOME_INDUSTRIES,
+  DEFAULT_HOME_MARQUEE,
+  DEFAULT_HOME_PROCESS,
+  DEFAULT_HOME_SQUAD_BENEFITS,
+  DEFAULT_HOME_TECHNOLOGIES,
+} from "@/lib/site-defaults";
 
 export const metadata: Metadata = {
   title: "InnoDareDevil | Fearless Software, AI Engineering & Flagship Platforms",
   description:
     "InnoDareDevil — Innovative, Challenge-Ready, Fearless Engineering. Custom software, AI systems, SaaS, and cloud platforms proven by IndiChat for Organization, IndiChat, ServerHeartbeat, and GitSQL.",
 };
-
-const MARQUEE_ITEMS = [
-  { label: "IndiChat Organization", dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]" },
-  { label: "IndiChat E2EE", dot: "bg-sky-400 shadow-[0_0_8px_#38bdf8]" },
-  { label: "ServerHeartbeat", dot: "bg-sky-400 shadow-[0_0_8px_#38bdf8]" },
-  { label: "GitSQL Wire v3.0", dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]" },
-  { label: "Next.js 16 + React", dot: "bg-red-500 shadow-[0_0_8px_#ef4444]" },
-  { label: "TypeScript Strict", dot: "bg-red-500 shadow-[0_0_8px_#ef4444]" },
-  { label: "OpenAI · Claude · Gemini", dot: "bg-indigo-400 shadow-[0_0_8px_#818cf8]" },
-  { label: "MongoDB · PostgreSQL", dot: "bg-red-500 shadow-[0_0_8px_#ef4444]" },
-  { label: "Docker · Kubernetes", dot: "bg-amber-400 shadow-[0_0_8px_#fbbf24]" },
-  { label: "WebRTC P2P · E2EE", dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]" },
-  { label: "Playwright E2E + OWASP", dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]" },
-];
-
-const INDUSTRIES_LIST = [
-  { name: "Artificial Intelligence", tag: "RAG / AGENTS", href: "/services#ai" },
-  { name: "B2B SaaS", tag: "MULTI-TENANT", href: "/services#saas" },
-  { name: "FinTech & Lending", tag: "LEDGER", href: "/industries" },
-  { name: "Enterprise Comms", tag: "E2EE / RTC", href: "/services#realtime" },
-  { name: "Healthcare & MedTech", tag: "COMPLIANCE", href: "/industries" },
-  { name: "E-Commerce & Retail", tag: "HIGH SCALE", href: "/industries" },
-  { name: "EdTech & AI LMS", tag: "ADAPTIVE", href: "/industries" },
-  { name: "Cloud FinOps", tag: "TELEMETRY", href: "/services#cloud" },
-  { name: "Insurance Tech", tag: "WORKFLOW", href: "/industries" },
-  { name: "LegalTech & Docs", tag: "E-SIGN", href: "/industries" },
-  { name: "PropTech & Real Estate", tag: "CRM OPS", href: "/industries" },
-  { name: "DevTools & Databases", tag: "WIRE / CLI", href: "/products#git-sql" },
-  { name: "Logistics & Supply", tag: "TRACKING", href: "/industries" },
-  { name: "Media & Streaming", tag: "LOW LATENCY", href: "/services#realtime" },
-  { name: "Cybersecurity", tag: "ZERO TRUST", href: "/services#cloud" },
-  { name: "Manufacturing", tag: "IOT / ERP", href: "/industries" },
-];
 
 const DEFAULT_FAQS = [
   {
@@ -80,9 +56,23 @@ export default async function HomePage() {
   let dbPosts: Array<{ id: string; title: string; slug: string; excerpt: string; tag: string }> = [];
   let dbTestimonials: Array<{ id: string; quote: string; authorName: string; authorRole?: string; companyName?: string }> = [];
   let dbFaqs: Array<{ q: string; a: string }> = [];
+  let heroCfg = DEFAULT_HOME_HERO;
+  let marqueeCfg = DEFAULT_HOME_MARQUEE;
+  let ethosCfg = DEFAULT_HOME_ETHOS;
+  let industriesCfg = DEFAULT_HOME_INDUSTRIES;
+  let techCfg = DEFAULT_HOME_TECHNOLOGIES;
+  let processCfg = DEFAULT_HOME_PROCESS;
+  let squadCfg = DEFAULT_HOME_SQUAD_BENEFITS;
 
   try {
     const home = await getHomeContent();
+    heroCfg = home.hero;
+    marqueeCfg = home.marquee;
+    ethosCfg = home.ethos;
+    industriesCfg = home.industries;
+    techCfg = home.technologies;
+    processCfg = home.process;
+    squadCfg = home.squadBenefits;
     dbServices = home.services.map((s) => ({
       id: s._id.toString(),
       title: s.title,
@@ -135,24 +125,24 @@ export default async function HomePage() {
             <Reveal>
               <div className="mb-5 flex flex-wrap items-center gap-2.5">
                 <span className="rounded-full border border-red-200 bg-red-50 px-3 py-1 font-mono text-[0.72rem] font-bold tracking-[0.04em] text-red-700 dark:border-red-400/40 dark:bg-red-500/15 dark:text-red-300">
-                  INNO · DARE · DEVIL // FEARLESS ENGINEERING
+                  {heroCfg.badge}
                 </span>
                 <Link
-                  href="/indichat-organization"
+                  href={heroCfg.flagshipHref}
                   className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[0.72rem] font-bold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
                 >
                   <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse dark:bg-emerald-400" />
-                  Flagship: IndiChat Organization →
+                  {heroCfg.flagshipLabel}
                 </Link>
               </div>
 
               <h1 className="text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-slate-950 dark:text-white sm:text-[3.35rem] lg:text-[3.95rem]">
-                Engineering
+                {heroCfg.headlineLine1}
                 <br />
-                Software &amp; AI
+                {heroCfg.headlineLine2}
                 <br />
                 <span className="bg-gradient-to-r from-red-600 via-indigo-600 to-amber-500 bg-clip-text text-transparent dark:from-white dark:via-red-300 dark:to-amber-400">
-                  Without Fear.
+                  {heroCfg.headlineAccent}
                 </span>
               </h1>
 
@@ -160,29 +150,20 @@ export default async function HomePage() {
                 <span>We build</span>
                 <span className="hero-rotator">
                   <span className="hero-rotator-track">
-                    <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
-                      Applied AI &amp; RAG Systems
-                    </span>
-                    <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
-                      Multi-Tenant SaaS Platforms
-                    </span>
-                    <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
-                      Real-Time E2EE Workspaces
-                    </span>
-                    <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
-                      Cloud &amp; DevOps Telemetry
-                    </span>
-                    <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
-                      Custom Product MVPs
-                    </span>
+                    {heroCfg.rotatingCapabilities.map((cap) => (
+                      <span
+                        key={cap}
+                        className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300"
+                      >
+                        {cap}
+                      </span>
+                    ))}
                   </span>
                 </span>
               </div>
 
               <p className="mt-4 max-w-[560px] text-[1.02rem] leading-[1.68] text-slate-600 dark:text-slate-400">
-                Innovative by craft, ready for any technical challenge, and fearless in execution.
-                We partner with ambitious founders and enterprises to ship production systems—backed
-                by 4 live platforms we operate ourselves.
+                {heroCfg.lead}
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
@@ -265,10 +246,10 @@ export default async function HomePage() {
       {/* SECTION 01: ECOSYSTEM & LIVE PLATFORM TRUST MARQUEE */}
       <section className="overflow-hidden border-b border-slate-200 bg-slate-50 py-6 dark:border-white/10 dark:bg-[#0a0b12]">
         <div className="mb-3.5 text-center font-mono text-[0.72rem] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
-          Live Production Platforms &amp; Core Engineering Standards
+          {marqueeCfg.label}
         </div>
         <div className="trust-marquee">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+          {[...marqueeCfg.items, ...marqueeCfg.items].map((item, i) => (
             <span
               key={`${item.label}-${i}`}
               className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-2 font-mono text-[0.78rem] font-semibold text-slate-800 shadow-2xs dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
@@ -285,107 +266,70 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1260px] px-6">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <Reveal>
-              <span className="eyebrow-line eyebrow-crimson">01 // Why InnoDareDevil</span>
+              <span className="eyebrow-line eyebrow-crimson">{ethosCfg.eyebrow}</span>
               <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.6rem]">
-                Innovative. Challenge-Ready.
+                {ethosCfg.headingLine1}
                 <br />
-                Fearless Like Lucifer.
+                {ethosCfg.headingLine2}
               </h2>
             </Reveal>
-            <p className="max-w-[460px] text-[0.98rem] text-slate-600">
-              Our name is our engineering code. We don&apos;t hide behind layers of account managers
-              or safe templates—we take on the hardest systems and ship them.
-            </p>
+            <p className="max-w-[460px] text-[0.98rem] text-slate-600">{ethosCfg.lead}</p>
           </div>
 
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            <div className="relative overflow-hidden rounded-[20px] border border-indigo-200 bg-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-indigo-400 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0d0f18] dark:to-[#07080d] dark:text-white dark:hover:border-indigo-400/60">
-              <span className="inline-block rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-indigo-700 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-200">
-                01 // INNO — INNOVATIVE
-              </span>
-              <h3 className="mt-4 text-[1.35rem] font-bold">Invent What Others Only Pitch</h3>
-              <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600 dark:text-slate-400">
-                From Git-backed relational SQL wire protocols to 5-in-1 E2EE team workspaces and
-                citation-grounded RAG engines, we engineer original software—not cookie-cutter
-                clones.
-              </p>
-              <span className="pointer-events-none absolute right-4 -bottom-3 select-none text-[4.2rem] font-black tracking-tighter text-indigo-950/[0.04] dark:text-white/[0.04]">
-                INNO
-              </span>
-            </div>
-
-            <div className="relative overflow-hidden rounded-[20px] border border-amber-200 bg-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-amber-400 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0d0f18] dark:to-[#07080d] dark:text-white dark:hover:border-amber-400/60">
-              <span className="inline-block rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-300">
-                02 // DARE — READY FOR CHALLENGES
-              </span>
-              <h3 className="mt-4 text-[1.35rem] font-bold">Bring Your Hardest Brief</h3>
-              <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600 dark:text-slate-400">
-                Legacy monolith rescue, multi-tenant RBAC isolation, low-latency WebRTC, or
-                zero-downtime data migrations—we step up when timelines and stakes are high.
-              </p>
-              <span className="pointer-events-none absolute right-4 -bottom-3 select-none text-[4.2rem] font-black tracking-tighter text-amber-950/[0.04] dark:text-white/[0.04]">
-                DARE
-              </span>
-            </div>
-
-            <div className="relative overflow-hidden rounded-[20px] border border-red-200 bg-gradient-to-br from-red-50/70 to-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-red-400 dark:border-red-500/25 dark:from-[#120b10] dark:to-[#07080d] dark:text-white dark:hover:border-red-500/75 dark:hover:shadow-[0_22px_50px_-14px_rgba(239,68,68,0.28)]">
-              <span className="inline-block rounded-full border border-red-200 bg-red-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-700 dark:border-red-400/40 dark:bg-red-500/15 dark:text-red-300">
-                03 // DEVIL — FEARLESS EXECUTION
-              </span>
-              <h3 className="mt-4 text-[1.35rem] font-bold">Zero Fear. Pure Ownership.</h3>
-              <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600 dark:text-slate-400">
-                Unshakeable under production pressure. Direct senior builders, radical honesty on
-                architecture trade-offs, strict security boundaries, and 100% IP in your hands.
-              </p>
-              <span className="pointer-events-none absolute right-4 -bottom-3 select-none text-[4.2rem] font-black tracking-tighter text-red-600/[0.06]">
-                DEVIL
-              </span>
-            </div>
+            {ethosCfg.triad.map((card) => (
+              <div
+                key={card.code}
+                className={
+                  card.tone === "crimson"
+                    ? "relative overflow-hidden rounded-[20px] border border-red-200 bg-gradient-to-br from-red-50/70 to-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-red-400 dark:border-red-500/25 dark:from-[#120b10] dark:to-[#07080d] dark:text-white dark:hover:border-red-500/75 dark:hover:shadow-[0_22px_50px_-14px_rgba(239,68,68,0.28)]"
+                    : card.tone === "amber"
+                      ? "relative overflow-hidden rounded-[20px] border border-amber-200 bg-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-amber-400 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0d0f18] dark:to-[#07080d] dark:text-white dark:hover:border-amber-400/60"
+                      : "relative overflow-hidden rounded-[20px] border border-indigo-200 bg-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-indigo-400 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0d0f18] dark:to-[#07080d] dark:text-white dark:hover:border-indigo-400/60"
+                }
+              >
+                <span
+                  className={
+                    card.tone === "crimson"
+                      ? "inline-block rounded-full border border-red-200 bg-red-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-700 dark:border-red-400/40 dark:bg-red-500/15 dark:text-red-300"
+                      : card.tone === "amber"
+                        ? "inline-block rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-300"
+                        : "inline-block rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-indigo-700 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-200"
+                  }
+                >
+                  {card.code}
+                </span>
+                <h3 className="mt-4 text-[1.35rem] font-bold">{card.title}</h3>
+                <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600 dark:text-slate-400">
+                  {card.desc}
+                </p>
+                <span className="pointer-events-none absolute right-4 -bottom-3 select-none text-[4.2rem] font-black tracking-tighter text-slate-950/[0.04] dark:text-white/[0.04]">
+                  {card.watermark}
+                </span>
+              </div>
+            ))}
           </div>
 
           <div className="mt-6 grid gap-5 md:grid-cols-3">
-            <div className="rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex items-center justify-between gap-2">
-                <strong className="text-[1.05rem] font-bold text-slate-950">
-                  4 Live Production Systems
-                </strong>
-                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-emerald-700">
-                  PROVEN
-                </span>
+            {ethosCfg.guarantees.map((g) => (
+              <div key={g.title} className="rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <strong className="text-[1.05rem] font-bold text-slate-950">{g.title}</strong>
+                  <span
+                    className={
+                      g.tone === "emerald"
+                        ? "rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-emerald-700"
+                        : g.tone === "crimson"
+                          ? "rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-red-700"
+                          : "rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-indigo-700"
+                    }
+                  >
+                    {g.badge}
+                  </span>
+                </div>
+                <p className="mt-2.5 text-[0.88rem] text-slate-600">{g.desc}</p>
               </div>
-              <p className="mt-2.5 text-[0.88rem] text-slate-600">
-                We run our own SaaS, E2EE messaging, SQL wire, and uptime telemetry products in
-                production.
-              </p>
-            </div>
-            <div className="rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex items-center justify-between gap-2">
-                <strong className="text-[1.05rem] font-bold text-slate-950">
-                  NDA &amp; 100% IP Ownership
-                </strong>
-                <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-red-700">
-                  CONTRACTUAL
-                </span>
-              </div>
-              <p className="mt-2.5 text-[0.88rem] text-slate-600">
-                Mutual NDA before scoping and full source, database schema, and cloud ownership from
-                commit one.
-              </p>
-            </div>
-            <div className="rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex items-center justify-between gap-2">
-                <strong className="text-[1.05rem] font-bold text-slate-950">
-                  Playwright &amp; OWASP Gates
-                </strong>
-                <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-indigo-700">
-                  VERIFIED
-                </span>
-              </div>
-              <p className="mt-2.5 text-[0.88rem] text-slate-600">
-                Strict TypeScript, Zod validation, CSRF/RBAC enforcement, and automated E2E
-                regression suites.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -657,19 +601,16 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1260px] px-6">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <Reveal>
-              <span className="eyebrow-line eyebrow-crimson">03 // Industries</span>
+              <span className="eyebrow-line eyebrow-crimson">{industriesCfg.eyebrow}</span>
               <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.6rem]">
-                Your Industry, Our Fearless Execution.
+                {industriesCfg.heading}
               </h2>
             </Reveal>
-            <p className="max-w-[450px] text-[0.98rem] text-slate-600">
-              Every sector has strict compliance, latency, and UX demands. We pair domain-aware
-              architecture with battle-tested code.
-            </p>
+            <p className="max-w-[450px] text-[0.98rem] text-slate-600">{industriesCfg.lead}</p>
           </div>
 
           <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
-            {INDUSTRIES_LIST.map((ind) => (
+            {industriesCfg.items.map((ind) => (
               <Link
                 key={ind.name}
                 href={ind.href}
@@ -690,18 +631,15 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1260px] px-6">
           <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <Reveal>
-              <span className="eyebrow-line">04 // Technology Stack</span>
+              <span className="eyebrow-line">{techCfg.eyebrow}</span>
               <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.6rem]">
-                Technologies &amp; Platforms We Command.
+                {techCfg.heading}
               </h2>
             </Reveal>
-            <p className="max-w-[450px] text-[0.98rem] text-slate-600">
-              From modern TypeScript front-ends and AI agent frameworks to relational wire protocols
-              and Kubernetes clusters.
-            </p>
+            <p className="max-w-[450px] text-[0.98rem] text-slate-600">{techCfg.lead}</p>
           </div>
 
-          <TechStackTabs />
+          <TechStackTabs categories={techCfg.categories} />
         </div>
       </section>
 
@@ -971,9 +909,9 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1260px] px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <Reveal>
-              <span className="eyebrow-line eyebrow-crimson">06 // How We Work</span>
+              <span className="eyebrow-line eyebrow-crimson">{processCfg.eyebrow}</span>
               <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.6rem]">
-                Get Started in 4 Fearless Steps.
+                {processCfg.heading}
               </h2>
             </Reveal>
             <Link
@@ -985,27 +923,22 @@ export default async function HomePage() {
           </div>
 
           <StaggerGroup className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["STEP 01", "Share Requirements", "Tell us your product goals, technical constraints, and compliance needs under mutual NDA.", "crimson"],
-              ["STEP 02", "Meet Your Squad", "We pair you directly with senior full-stack, AI, and cloud engineers matched to your stack.", "indigo"],
-              ["STEP 03", "Build & Ship Sprints", "Rapid typed schemas, continuous live previews, strict TypeScript checks, and weekly demos.", "indigo"],
-              ["STEP 04", "Scale & Own 100% IP", "Playwright E2E validation, telemetry watchdogs, and complete repository ownership.", "emerald"],
-            ].map(([step, title, desc, tone]) => (
-              <StaggerItem key={String(step)}>
+            {processCfg.steps.map((s) => (
+              <StaggerItem key={s.step}>
                 <div className="h-full rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs">
                   <span
                     className={
-                      tone === "crimson"
+                      s.tone === "crimson"
                         ? "inline-block rounded-full border border-red-200 bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-red-700"
-                        : tone === "emerald"
+                        : s.tone === "emerald"
                           ? "inline-block rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-emerald-700"
                           : "inline-block rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-indigo-700"
                     }
                   >
-                    {step}
+                    {s.step}
                   </span>
-                  <h3 className="mt-4 text-[1.12rem] font-bold text-slate-950">{title}</h3>
-                  <p className="mt-2 text-[0.9rem] text-slate-600">{desc}</p>
+                  <h3 className="mt-4 text-[1.12rem] font-bold text-slate-950">{s.title}</h3>
+                  <p className="mt-2 text-[0.9rem] text-slate-600">{s.desc}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -1014,21 +947,20 @@ export default async function HomePage() {
           <div className="cta-banner-devil mt-8 flex flex-wrap items-center justify-between gap-6 rounded-[24px] p-7 text-white md:p-9">
             <div>
               <span className="inline-block rounded-full border border-red-400/40 bg-red-500/15 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-300">
-                48-HOUR SQUAD ALLOCATION
+                {processCfg.banner.badge}
               </span>
               <h3 className="mt-3 text-[1.45rem] font-extrabold md:text-[1.85rem]">
-                Ready to Build Without Fear?
+                {processCfg.banner.title}
               </h3>
               <p className="mt-1.5 max-w-[560px] text-[0.95rem] text-slate-300">
-                Bring your hardest product challenge. We&apos;ll scope the architecture and assemble
-                your squad in 48 hours.
+                {processCfg.banner.desc}
               </p>
             </div>
             <a
               href="#inquiry"
               className="inline-flex h-11 items-center rounded-[11px] bg-gradient-to-r from-red-600 to-red-700 px-6 text-[0.92rem] font-semibold text-white shadow-[0_10px_28px_-6px_rgba(239,68,68,0.55)] transition hover:-translate-y-0.5 hover:brightness-110"
             >
-              Start Scoping Now →
+              {processCfg.banner.ctaLabel}
             </a>
           </div>
         </div>
@@ -1158,16 +1090,11 @@ export default async function HomePage() {
         <div className="mx-auto mb-10 max-w-[1260px] px-6">
           <div className="flex flex-wrap items-center justify-between gap-7">
             <div>
-              <span className="eyebrow-line eyebrow-crimson-dark">
-                08 // Dedicated Remote Squads
-              </span>
+              <span className="eyebrow-line eyebrow-crimson-dark">{squadCfg.eyebrow}</span>
               <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-white md:text-[2.5rem]">
-                Build Your Fearless Engineering Team in 48 Hours.
+                {squadCfg.heading}
               </h2>
-              <p className="mt-2.5 max-w-[620px] text-[1rem] text-slate-400">
-                Skip months of recruiting friction. Plug senior full-stack, AI, and cloud builders
-                directly into your Slack, GitHub, and sprint cadence.
-              </p>
+              <p className="mt-2.5 max-w-[620px] text-[1rem] text-slate-400">{squadCfg.lead}</p>
             </div>
             <Link
               href="/contact"
@@ -1178,20 +1105,13 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              ["48-Hr Fast Onboarding", "Matched with senior builders who ship from week one."],
-              ["NDA Protected Contract", "Mutual confidentiality signed before technical discovery."],
-              ["100% IP-Rights Ownership", "Every line of code, model prompt, and schema is yours."],
-              ["Flexible Engagement", "Dedicated squad, fixed-scope MVP, or architecture sprint."],
-              ["Timezone Compatibility", "Daily overlap for US, EU, UK, and APAC teams."],
-              ["Zero-Fear QA Gates", "Playwright E2E, strict types, and OWASP checks included."],
-            ].map(([title, desc]) => (
+            {squadCfg.benefits.map((b) => (
               <div
-                key={title}
+                key={b.title}
                 className="rounded-xl border border-white/10 bg-white/[0.04] p-4"
               >
-                <strong className="block text-[0.92rem] text-white">{title}</strong>
-                <span className="mt-1 block text-[0.8rem] text-slate-400">{desc}</span>
+                <strong className="block text-[0.92rem] text-white">{b.title}</strong>
+                <span className="mt-1 block text-[0.8rem] text-slate-400">{b.desc}</span>
               </div>
             ))}
           </div>
