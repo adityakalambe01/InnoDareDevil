@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { Suspense } from "react";
 import { DevilCursor } from "@/components/ui/devil-cursor";
 import { getServerEnvironment } from "@/lib/env";
 import "./globals.css";
@@ -50,7 +51,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="idd-theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}
         </Script>
-        <DevilCursor />
+        <Suspense fallback={null}>
+          <DevilCursor />
+        </Suspense>
         {children}
       </body>
     </html>
