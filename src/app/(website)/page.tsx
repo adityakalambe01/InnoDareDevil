@@ -77,6 +77,7 @@ export default async function HomePage() {
   let dbServices: Array<{ id: string; title: string; slug: string; summary: string; sortOrder: number }> = [];
   let dbProducts: Array<{ id: string; name: string; slug: string; summary: string; lifecycleStatus: string }> = [];
   let dbProjects: Array<{ id: string; title: string; slug: string; summary: string; isSample: boolean }> = [];
+  let dbPosts: Array<{ id: string; title: string; slug: string; excerpt: string; tag: string }> = [];
   let dbTestimonials: Array<{ id: string; quote: string; authorName: string; authorRole?: string; companyName?: string }> = [];
   let dbFaqs: Array<{ q: string; a: string }> = [];
 
@@ -102,6 +103,13 @@ export default async function HomePage() {
       slug: p.slug,
       summary: p.summary,
       isSample: Boolean(p.isSample),
+    }));
+    dbPosts = home.posts.map((p) => ({
+      id: p._id.toString(),
+      title: p.title,
+      slug: p.slug,
+      excerpt: p.excerpt,
+      tag: Array.isArray(p.tags) && p.tags[0] ? String(p.tags[0]).toUpperCase() : "INSIGHT",
     }));
     dbTestimonials = home.testimonials.map((t) => ({
       id: t._id.toString(),
@@ -1045,40 +1053,50 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {[
-              {
-                tag: "E2EE WORKSPACE",
-                read: "6 min read",
-                title: "IndiChat Organization: Unifying 5 Team Tools in 1 Private App",
-                desc: "Combining channels, huddles, browser video with waiting rooms, live docs/Kanban, and consent-first 12-digit IT help under one E2EE roof.",
-                href: "/indichat-organization",
-                tone: "emerald",
-              },
-              {
-                tag: "DEVTOOLS / SQL",
-                read: "7 min read",
-                title: "GitSQL: PostgreSQL Wire v3.0 Protocol Over GitHub Repositories",
-                desc: "Implementing :5432/:6432 wire compatibility, PR-based schema diffs, and 8-tier RBAC so teams query Git repos like standard Postgres.",
-                href: "/products#git-sql",
-                tone: "indigo",
-              },
-              {
-                tag: "OBSERVABILITY",
-                read: "5 min read",
-                title: "ServerHeartbeat: Multi-Resolver DNS & Self-Hosted Probe Telemetry",
-                desc: "Unified HTTP/TCP/SSL probes, Cloudflare/DigitalOcean/Porkbun DNS automation, and cron watchdogs with sub-40ms check pipelines.",
-                href: "/products#server-heartbeat",
-                tone: "crimson",
-              },
-              {
-                tag: "SAAS BLUEPRINT",
-                read: "8 min read",
-                title: "Multi-Tenant B2B SaaS Reference Stack with Zod & Audit Trails",
-                desc: "A hardened Next.js + MongoDB/PostgreSQL blueprint featuring strict tenant isolation, SHA-256 audit logs, and Playwright CI gates.",
-                href: "/work",
-                tone: "indigo",
-              },
-            ].map((cs) => (
+            {(dbProjects.length > 0
+              ? dbProjects.map((p) => ({
+                  tag: p.isSample ? "SAMPLE BLUEPRINT" : "CASE STUDY",
+                  read: "Architecture",
+                  title: p.title,
+                  desc: p.summary,
+                  href: `/portfolio/${p.slug}`,
+                  tone: p.isSample ? "indigo" : "emerald",
+                }))
+              : [
+                  {
+                    tag: "E2EE WORKSPACE",
+                    read: "6 min read",
+                    title: "IndiChat Organization: Unifying 5 Team Tools in 1 Private App",
+                    desc: "Combining channels, huddles, browser video with waiting rooms, live docs/Kanban, and consent-first 12-digit IT help under one E2EE roof.",
+                    href: "/indichat-organization",
+                    tone: "emerald",
+                  },
+                  {
+                    tag: "DEVTOOLS / SQL",
+                    read: "7 min read",
+                    title: "GitSQL: PostgreSQL Wire v3.0 Protocol Over GitHub Repositories",
+                    desc: "Implementing :5432/:6432 wire compatibility, PR-based schema diffs, and 8-tier RBAC so teams query Git repos like standard Postgres.",
+                    href: "/products#git-sql",
+                    tone: "indigo",
+                  },
+                  {
+                    tag: "OBSERVABILITY",
+                    read: "5 min read",
+                    title: "ServerHeartbeat: Multi-Resolver DNS & Self-Hosted Probe Telemetry",
+                    desc: "Unified HTTP/TCP/SSL probes, Cloudflare/DigitalOcean/Porkbun DNS automation, and cron watchdogs with sub-40ms check pipelines.",
+                    href: "/products#server-heartbeat",
+                    tone: "crimson",
+                  },
+                  {
+                    tag: "SAAS BLUEPRINT",
+                    read: "8 min read",
+                    title: "Multi-Tenant B2B SaaS Reference Stack with Zod & Audit Trails",
+                    desc: "A hardened Next.js + MongoDB/PostgreSQL blueprint featuring strict tenant isolation, SHA-256 audit logs, and Playwright CI gates.",
+                    href: "/work",
+                    tone: "indigo",
+                  },
+                ]
+            ).map((cs) => (
               <article
                 key={cs.title}
                 className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-7 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300"
@@ -1224,26 +1242,34 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {[
-              {
-                tag: "E2EE WORKSPACE",
-                title: "Why We Built 5 Team Tools Into One E2EE App",
-                desc: "Separating personal chats from work while unifying channels, WebRTC meetings, live docs/Kanban, and consent-first 12-digit IT help.",
-                href: "/insights",
-              },
-              {
-                tag: "DATABASE WIRE",
-                title: "Running PostgreSQL Wire v3.0 Over GitHub Repos",
-                desc: "How GitSQL brings PR-based schema diffs, branch isolation, and 8-tier RBAC to standard :5432/:6432 SQL clients.",
-                href: "/insights",
-              },
-              {
-                tag: "SECURITY & AI",
-                title: "Zero-Fear Production Guardrails for Next.js & RAG",
-                desc: "Why Zod boundary validation, HTTP-only cookies, cited RAG retrieval, and Playwright E2E gates prevent costly regressions.",
-                href: "/insights",
-              },
-            ].map((post) => (
+            {(dbPosts.length > 0
+              ? dbPosts.map((p) => ({
+                  tag: p.tag,
+                  title: p.title,
+                  desc: p.excerpt,
+                  href: `/blog/${p.slug}`,
+                }))
+              : [
+                  {
+                    tag: "E2EE WORKSPACE",
+                    title: "Why We Built 5 Team Tools Into One E2EE App",
+                    desc: "Separating personal chats from work while unifying channels, WebRTC meetings, live docs/Kanban, and consent-first 12-digit IT help.",
+                    href: "/insights",
+                  },
+                  {
+                    tag: "DATABASE WIRE",
+                    title: "Running PostgreSQL Wire v3.0 Over GitHub Repos",
+                    desc: "How GitSQL brings PR-based schema diffs, branch isolation, and 8-tier RBAC to standard :5432/:6432 SQL clients.",
+                    href: "/insights",
+                  },
+                  {
+                    tag: "SECURITY & AI",
+                    title: "Zero-Fear Production Guardrails for Next.js & RAG",
+                    desc: "Why Zod boundary validation, HTTP-only cookies, cited RAG retrieval, and Playwright E2E gates prevent costly regressions.",
+                    href: "/insights",
+                  },
+                ]
+            ).map((post) => (
               <Link
                 key={post.title}
                 href={post.href}

@@ -96,14 +96,15 @@ export async function getMaintenanceStatus(): Promise<{
 export async function getHomeContent() {
   await connection();
   await connectToDatabase();
-  const [services, products, projects, testimonials, faqs] = await Promise.all([
+  const [services, products, projects, posts, testimonials, faqs] = await Promise.all([
     Service.find({ status: "published" }).select("title slug summary sortOrder").sort({ sortOrder: 1, _id: 1 }).limit(6).lean(),
-    Product.find({ publicationStatus: "published", featured: true }).select("name slug summary lifecycleStatus").sort({ sortOrder: 1, _id: 1 }).limit(3).lean(),
-    PortfolioProject.find({ status: "published", featured: true }).select("title slug summary isSample").sort({ publishedAt: -1, _id: 1 }).limit(3).lean(),
+    Product.find({ publicationStatus: "published", featured: true }).select("name slug summary lifecycleStatus").sort({ sortOrder: 1, _id: 1 }).limit(4).lean(),
+    PortfolioProject.find({ status: "published", featured: true }).select("title slug summary isSample").sort({ publishedAt: -1, _id: 1 }).limit(4).lean(),
+    BlogPost.find({ status: "published" }).select("title slug excerpt tags readTimeMinutes").sort({ publishedAt: -1, _id: 1 }).limit(3).lean(),
     Testimonial.find({ status: "approved", publicationApproved: true }).select("quote authorName authorRole companyName sortOrder").sort({ sortOrder: 1, _id: 1 }).limit(3).lean(),
-    FAQ.find({ status: "published" }).select("question answer sortOrder").sort({ sortOrder: 1, _id: 1 }).limit(5).lean(),
+    FAQ.find({ status: "published" }).select("question answer sortOrder").sort({ sortOrder: 1, _id: 1 }).limit(6).lean(),
   ]);
-  return { services, products, projects, testimonials, faqs };
+  return { services, products, projects, posts, testimonials, faqs };
 }
 
 export async function getPublishedService(slug: string) {
