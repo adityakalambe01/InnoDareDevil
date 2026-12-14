@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import {
   BlogCategory,
   BlogPost,
@@ -71,7 +72,7 @@ export async function runSeedTarget(
       await Promise.all([
         NavigationItem.deleteMany({}),
         SiteSetting.deleteMany({
-          key: {
+          key: mongoose.trusted({
             $in: [
               "site.name",
               "site.tagline",
@@ -81,7 +82,7 @@ export async function runSeedTarget(
               "seo.defaultTitle",
               "seo.defaultDescription",
             ],
-          },
+          }),
         }),
       ]);
     }
@@ -97,7 +98,7 @@ export async function runSeedTarget(
 
   if (target === "all" || target === "home") {
     if (override) {
-      await SiteSetting.deleteMany({ key: { $in: Object.keys(HOME_SECTION_DEFAULTS) } });
+      await SiteSetting.deleteMany({ key: mongoose.trusted({ $in: Object.keys(HOME_SECTION_DEFAULTS) }) });
     }
     await seedHomePage();
     if (target === "home") {
@@ -132,7 +133,7 @@ export async function runSeedTarget(
       await Promise.all([
         Product.deleteMany({}),
         ProductCategory.deleteMany({}),
-        SiteSetting.deleteMany({ key: { $in: ["page.products", "page.indichatOrg"] } }),
+        SiteSetting.deleteMany({ key: mongoose.trusted({ $in: ["page.products", "page.indichatOrg"] }) }),
       ]);
     }
     await seedProductsPage();
@@ -187,7 +188,7 @@ export async function runSeedTarget(
         FAQ.deleteMany({}),
         Testimonial.deleteMany({}),
         Career.deleteMany({}),
-        SiteSetting.deleteMany({ key: { $in: ["page.about", "page.industries", "page.contact"] } }),
+        SiteSetting.deleteMany({ key: mongoose.trusted({ $in: ["page.about", "page.industries", "page.contact"] }) }),
       ]);
     }
     await seedAboutAndMiscPages();

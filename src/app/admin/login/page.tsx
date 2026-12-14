@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { LoginForm } from "@/components/admin/login-form";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { readAdminSession } from "@/lib/auth/session";
@@ -6,6 +7,7 @@ import { readAdminSession } from "@/lib/auth/session";
 export const metadata = { title: "Admin sign in" };
 
 export default async function AdminLoginPage() {
+  await connection();
   if (await readAdminSession()) redirect("/admin/dashboard");
 
   return (

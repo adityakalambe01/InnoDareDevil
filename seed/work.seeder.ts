@@ -64,7 +64,7 @@ export async function seedWorkPage() {
       {
         $setOnInsert: {
           ...proj,
-          category: defaultCat._id,
+          categories: [defaultCat._id],
           status: "published",
           publishedAt: new Date(),
         },

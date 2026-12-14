@@ -62,7 +62,6 @@ const CAREERS = [
   {
     title: "Senior Full-Stack Engineer (Next.js / TypeScript)",
     slug: "senior-full-stack-engineer-nextjs",
-    department: "Product Engineering",
     location: "Remote",
     employmentType: "full-time" as const,
     summary: "Build high-scale SaaS, real-time E2EE apps, and AI-powered web platforms with strict TypeScript and Playwright QA.",
@@ -72,7 +71,6 @@ const CAREERS = [
   {
     title: "Applied AI & RAG Systems Engineer",
     slug: "applied-ai-rag-systems-engineer",
-    department: "AI Engineering",
     location: "Remote",
     employmentType: "full-time" as const,
     summary: "Design citation-backed RAG pipelines, vector indexing, and deterministic agent workflows across OpenAI, Claude, and Gemini.",

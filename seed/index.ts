@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import { connectToDatabase } from "../src/lib/mongodb";
 import { seedAdminFromEnv } from "../src/lib/auth/seed-admin";
 import {
@@ -34,7 +35,7 @@ async function clearSeededContent() {
     Career.deleteMany({}),
     NavigationItem.deleteMany({}),
     SiteSetting.deleteMany({
-      key: { $nin: ["site.maintenanceEnabled", "site.maintenanceMessage", "site.maintenanceEta"] },
+      key: mongoose.trusted({ $nin: ["site.maintenanceEnabled", "site.maintenanceMessage", "site.maintenanceEta"] }),
     }),
     ServiceCategory.deleteMany({}),
     ProductCategory.deleteMany({}),

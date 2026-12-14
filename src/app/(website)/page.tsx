@@ -94,13 +94,16 @@ export default async function HomePage() {
       summary: p.summary,
       isSample: Boolean(p.isSample),
     }));
-    dbPosts = home.posts.map((p) => ({
-      id: p._id.toString(),
-      title: p.title,
-      slug: p.slug,
-      excerpt: p.excerpt,
-      tag: Array.isArray(p.tags) && p.tags[0] ? String(p.tags[0]).toUpperCase() : "INSIGHT",
-    }));
+    dbPosts = home.posts.map((p) => {
+      const cat = p.category as { name?: string } | null | undefined;
+      return {
+        id: p._id.toString(),
+        title: p.title,
+        slug: p.slug,
+        excerpt: p.excerpt,
+        tag: cat?.name ? cat.name.toUpperCase() : "INSIGHT",
+      };
+    });
     dbTestimonials = home.testimonials.map((t) => ({
       id: t._id.toString(),
       quote: t.quote,
