@@ -61,17 +61,17 @@ export default async function HomePage() {
   return (
     <main id="top" className="flex-1">
       {/* SECTION 00: STUDIO HERO */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-[radial-gradient(ellipse_65%_50%_at_85%_10%,rgba(79,70,229,0.08),transparent_70%),linear-gradient(180deg,#ffffff_0%,#f8fafc_100%)] py-14 md:py-20">
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-[radial-gradient(ellipse_65%_50%_at_85%_10%,rgba(79,70,229,0.08),transparent_70%),linear-gradient(180deg,#ffffff_0%,#f8fafc_100%)] py-14 dark:border-white/10 dark:bg-[radial-gradient(ellipse_65%_50%_at_85%_10%,rgba(99,102,241,0.14),transparent_70%),linear-gradient(180deg,#07090f_0%,#0b101a_100%)] md:py-20">
         <div className="mx-auto max-w-[1260px] px-6">
           <div className="grid items-center gap-10 lg:grid-cols-[1.06fr_0.94fr]">
             <Reveal>
               <div className="mb-5 flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-[0.72rem] font-bold tracking-[0.04em] text-indigo-700">
+                <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-[0.72rem] font-bold tracking-[0.04em] text-indigo-700 dark:border-indigo-400/30 dark:bg-indigo-500/15 dark:text-indigo-200">
                   INNODAREDEVIL // DARE TO INNOVATE. BUILD BEYOND.
                 </span>
                 <Link
                   href="/indichat-organization"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[0.72rem] font-bold text-emerald-700 transition hover:bg-emerald-100"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[0.72rem] font-bold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
                 >
                   <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                   Flagship: IndiChat Organization →
@@ -103,7 +103,7 @@ export default async function HomePage() {
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex h-11 items-center rounded-[11px] border border-slate-300 bg-white px-5 text-[0.92rem] font-semibold text-slate-900 transition hover:bg-slate-50"
+                  className="inline-flex h-11 items-center rounded-[11px] border border-slate-300 bg-white px-5 text-[0.92rem] font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
                 >
                   Explore Services →
                 </Link>
