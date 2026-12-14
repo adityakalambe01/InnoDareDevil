@@ -21,7 +21,7 @@ export function PublicFooter() {
               Dare to Innovate. Build Beyond. Custom software, SaaS, AI &amp; cloud engineering
               proven by our live platforms.
             </p>
-            <p className="mt-3.5 font-mono text-[0.72rem] text-slate-500">
+            <p className="mt-3.5 font-mono text-[0.72rem] text-slate-400">
               IndiChat Organization · IndiChat · ServerHeartbeat · GitSQL
             </p>
           </div>
@@ -159,11 +159,15 @@ export function PublicFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-[0.84rem] text-slate-500 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-[0.84rem] text-slate-400 sm:flex-row sm:items-center">
           <span>© 2026 InnoDareDevil · Dare to Innovate. Build Beyond.</span>
-          <a href="#top" className="font-semibold text-white hover:underline">
-            Back to top ↑
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy" className="hover:text-white">Privacy</Link>
+            <Link href="/terms" className="hover:text-white">Terms</Link>
+            <a href="#top" className="font-semibold text-white hover:underline">
+              Back to top ↑
+            </a>
+          </div>
         </div>
       </div>
     </footer>

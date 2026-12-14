@@ -134,9 +134,12 @@ export async function listPublishedPosts(input: Record<string, unknown> = {}) {
   const query = collectionQuery(input, ["publishedAt", "title"]);
   const categorySlug = stringFilter(input, "category");
   const category = categorySlug ? await BlogCategory.findOne({ slug: categorySlug, status: "active" }).select("_id").lean() : null;
+  const now = new Date();
   const filter = {
-    status: "published",
-    publishedAt: mongoose.trusted({ $lte: new Date() }),
+    $or: [
+      { status: "published", publishedAt: mongoose.trusted({ $lte: now }) },
+      { status: "scheduled", scheduledAt: mongoose.trusted({ $lte: now }) },
+    ],
     ...(categorySlug ? { category: category?._id ?? mongoose.trusted({ $in: [] }) } : {}),
     ...(query.search ? buildLiteralSearchFilter(BlogPost.schema, ["title", "excerpt"], query.search) : {}),
   };
@@ -150,8 +153,15 @@ export async function listPublishedPosts(input: Record<string, unknown> = {}) {
 export async function getPublishedPost(slug: string) {
   await connection();
   await connectToDatabase();
-  return BlogPost.findOne({ slug, status: "published", publishedAt: mongoose.trusted({ $lte: new Date() }) })
-    .select("title slug excerpt content contentFormat category tags author featuredImage publishedAt seo")
+  const now = new Date();
+  return BlogPost.findOne({
+    slug,
+    $or: [
+      { status: "published", publishedAt: mongoose.trusted({ $lte: now }) },
+      { status: "scheduled", scheduledAt: mongoose.trusted({ $lte: now }) },
+    ],
+  })
+    .select("title slug excerpt content contentFormat category tags author featuredImage publishedAt scheduledAt seo")
     .populate("category", "name slug")
     .populate("tags", "name slug")
     .populate("author", "name")

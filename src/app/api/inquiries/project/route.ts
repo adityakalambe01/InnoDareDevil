@@ -4,6 +4,7 @@ import { ProjectInquiry } from "@/models";
 import { connectToDatabase } from "@/lib/mongodb";
 import { isSameOriginRequest } from "@/lib/auth/csrf";
 import { inquiryRateLimitKeys, consumeRateLimitAttempt } from "@/lib/auth/rate-limit";
+import { sendInquiryNotification } from "@/lib/notifications/email";
 import { toPublicError } from "@/lib/errors";
 
 const projectInquirySchema = z.object({
@@ -15,6 +16,8 @@ const projectInquirySchema = z.object({
   budget: z.string().trim().max(80).optional().default(""),
   timeline: z.string().trim().max(120).optional().default(""),
   message: z.string().trim().min(20).max(20_000),
+  ndaRequested: z.boolean().optional().default(false),
+  source: z.enum(["website-contact-form", "homepage-inquiry"]).optional().default("website-contact-form"),
   consent: z.literal(true),
   website: z.string().max(500).optional().default(""),
 }).strict();
@@ -38,7 +41,7 @@ export async function POST(request: Request) {
 
     await consumeRateLimitAttempt(inquiryRateLimitKeys(request, body.email));
     await connectToDatabase();
-    await ProjectInquiry.create({
+    const created = await ProjectInquiry.create({
       fullName: body.fullName,
       email: body.email,
       phone: body.phone,
@@ -46,9 +49,17 @@ export async function POST(request: Request) {
       projectType: body.projectType,
       budget: body.budget,
       timeline: body.timeline,
-      message: body.message,
+      message: body.ndaRequested ? `[Mutual NDA Requested]\n\n${body.message}` : body.message,
       consentedAt: new Date(),
-      source: "website-contact-form",
+      source: body.source,
+    });
+    await sendInquiryNotification({
+      inquiryId: String(created._id),
+      fullName: body.fullName,
+      email: body.email,
+      projectType: body.projectType,
+      source: body.source,
+      ndaRequested: body.ndaRequested,
     });
     return NextResponse.json({ accepted: true }, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch (error) {

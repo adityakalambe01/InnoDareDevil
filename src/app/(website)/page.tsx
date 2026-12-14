@@ -3,6 +3,9 @@ import Link from "next/link";
 import { Cloud, Code2, Cpu, LayoutGrid, ShieldCheck, Users } from "lucide-react";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { HeroStageWindow, OrgSimulatorWindow } from "@/components/sections/home-interactive";
+import { ContactScopingForm } from "@/components/sections/contact-scoping-form";
+import { FaqAccordion } from "@/components/sections/faq-accordion";
+import { getHomeContent } from "@/features/public-content/queries";
 
 export const metadata: Metadata = {
   title: "InnoDareDevil | Software, AI Engineering & Flagship Platforms",
@@ -10,7 +13,51 @@ export const metadata: Metadata = {
     "InnoDareDevil partners with startups and enterprises to engineer custom software, AI systems, SaaS, and cloud platforms—proven by IndiChat for Organization, IndiChat, ServerHeartbeat, and GitSQL.",
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  let dbServices: Array<{ id: string; title: string; slug: string; summary: string; sortOrder: number }> = [];
+  let dbProducts: Array<{ id: string; name: string; slug: string; summary: string; lifecycleStatus: string }> = [];
+  let dbProjects: Array<{ id: string; title: string; slug: string; summary: string; isSample: boolean }> = [];
+  let dbTestimonials: Array<{ id: string; quote: string; authorName: string; authorRole?: string; companyName?: string }> = [];
+  let dbFaqs: Array<{ q: string; a: string }> = [];
+
+  try {
+    const home = await getHomeContent();
+    dbServices = home.services.map((s) => ({
+      id: s._id.toString(),
+      title: s.title,
+      slug: s.slug,
+      summary: s.summary,
+      sortOrder: s.sortOrder,
+    }));
+    dbProducts = home.products.map((p) => ({
+      id: p._id.toString(),
+      name: p.name,
+      slug: p.slug,
+      summary: p.summary,
+      lifecycleStatus: p.lifecycleStatus,
+    }));
+    dbProjects = home.projects.map((p) => ({
+      id: p._id.toString(),
+      title: p.title,
+      slug: p.slug,
+      summary: p.summary,
+      isSample: Boolean(p.isSample),
+    }));
+    dbTestimonials = home.testimonials.map((t) => ({
+      id: t._id.toString(),
+      quote: t.quote,
+      authorName: t.authorName,
+      authorRole: t.authorRole ?? undefined,
+      companyName: t.companyName ?? undefined,
+    }));
+    dbFaqs = home.faqs.map((f) => ({
+      q: f.question,
+      a: f.answer,
+    }));
+  } catch {
+    // Graceful fallback to preview cards when MongoDB is unavailable
+  }
+
   return (
     <main id="top" className="flex-1">
       {/* SECTION 00: STUDIO HERO */}
@@ -145,7 +192,34 @@ export default function HomePage() {
           </div>
 
           <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <StaggerItem>
+            {dbServices.length > 0 ? (
+              dbServices.map((svc, idx) => (
+                <StaggerItem key={svc.id}>
+                  <Link
+                    href={`/services#${svc.slug}`}
+                    className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                          <Code2 className="h-5 w-5" />
+                        </div>
+                        <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-indigo-700">
+                          {String(idx + 1).padStart(2, "0")} · Published
+                        </span>
+                      </div>
+                      <h3 className="mt-4 text-[1.15rem] font-bold text-slate-950">{svc.title}</h3>
+                      <p className="mt-2 text-[0.92rem] text-slate-600">{svc.summary}</p>
+                    </div>
+                    <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[0.75rem] text-indigo-600">
+                      sortOrder: {svc.sortOrder} · Explore →
+                    </div>
+                  </Link>
+                </StaggerItem>
+              ))
+            ) : (
+              <>
+                <StaggerItem>
               <Link
                 href="/services#product-engineering"
                 className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
@@ -316,7 +390,7 @@ export default function HomePage() {
               </Link>
             </StaggerItem>
 
-            <StaggerItem>
+                <StaggerItem>
               <Link
                 href="/services#squads"
                 className="flex h-full flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
@@ -347,6 +421,8 @@ export default function HomePage() {
                 </div>
               </Link>
             </StaggerItem>
+              </>
+            )}
           </StaggerGroup>
         </div>
       </section>
@@ -457,7 +533,35 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          {/* Sibling 3 Live Products */}
+          {/* Sibling 3 Live Products (or DB Featured Products when populated) */}
+          {dbProducts.length > 0 && (
+            <div className="mt-7 grid gap-6 lg:grid-cols-3">
+              {dbProducts.map((prod) => (
+                <article
+                  key={prod.id}
+                  className="flex flex-col justify-between rounded-[18px] border border-emerald-400/25 bg-[#0d111a] p-6"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-[1.2rem] font-bold text-white">{prod.name}</h3>
+                      <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold uppercase text-emerald-300">
+                        {prod.lifecycleStatus}
+                      </span>
+                    </div>
+                    <p className="mt-2.5 text-[0.89rem] text-slate-400">{prod.summary}</p>
+                  </div>
+                  <div className="mt-5">
+                    <Link
+                      href={`/products/${prod.slug}`}
+                      className="inline-flex h-8 items-center rounded-lg border border-white/15 bg-white/5 px-3 text-[0.8rem] font-semibold text-white hover:bg-white/10"
+                    >
+                      Inspect Product →
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
           <div className="mt-7 grid gap-6 lg:grid-cols-3">
             <article className="flex flex-col justify-between rounded-[18px] border border-white/10 bg-[#0d111a] p-6">
               <div>
@@ -638,6 +742,25 @@ export default function HomePage() {
                   Explore deep dives on IndiChat Organization, ServerHeartbeat, GitSQL, and labeled
                   client SaaS reference stacks.
                 </p>
+                {dbProjects.length > 0 && (
+                  <ul className="mt-4 space-y-2">
+                    {dbProjects.map((proj) => (
+                      <li key={proj.id}>
+                        <Link
+                          href={`/portfolio/${proj.slug}`}
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:underline"
+                        >
+                          {proj.title}
+                          {proj.isSample && (
+                            <span className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[0.65rem] text-amber-800">
+                              Sample
+                            </span>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
               <Link
                 href="/work"
@@ -666,12 +789,40 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+
+          {dbTestimonials.length > 0 && (
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {dbTestimonials.map((t) => (
+                <blockquote
+                  key={t.id}
+                  className="rounded-[18px] border border-slate-200 bg-slate-50 p-6"
+                >
+                  <p className="text-[0.94rem] leading-relaxed text-slate-700">&ldquo;{t.quote}&rdquo;</p>
+                  <footer className="mt-4 font-mono text-[0.76rem] font-semibold text-slate-900">
+                    {t.authorName}
+                    {t.authorRole || t.companyName
+                      ? ` · ${[t.authorRole, t.companyName].filter(Boolean).join(", ")}`
+                      : ""}
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          )}
+
+          {dbFaqs.length > 0 && (
+            <div className="mt-10">
+              <h3 className="mb-4 text-[1.25rem] font-bold text-slate-950">
+                Frequently Asked Questions
+              </h3>
+              <FaqAccordion items={dbFaqs} />
+            </div>
+          )}
         </div>
       </section>
 
-      {/* SECTION 04: CLOSING CTA */}
-      <section className="bg-[#07090f] py-20 text-white">
-        <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-7 px-6">
+      {/* SECTION 04: CLOSING CTA & INQUIRY SCOPING */}
+      <section id="inquiry" className="bg-[#07090f] py-20 text-white">
+        <div className="mx-auto mb-14 flex max-w-[1260px] flex-wrap items-center justify-between gap-7 px-6">
           <div>
             <span className="eyebrow-line eyebrow-line-dark">04 // Start a Conversation</span>
             <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-white md:text-[2.5rem]">
@@ -687,7 +838,7 @@ export default function HomePage() {
               href="/contact"
               className="inline-flex h-11 items-center rounded-[11px] bg-indigo-600 px-6 text-[0.92rem] font-semibold text-white transition hover:bg-indigo-500"
             >
-              Start Project Scoping →
+              Open Full Contact Page →
             </Link>
             <Link
               href="/about"
@@ -697,6 +848,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
+        <ContactScopingForm source="homepage-inquiry" />
       </section>
     </main>
   );

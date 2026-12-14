@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ServicesGrid } from "@/components/sections/services-grid";
+import { ServicesGrid, type PublicServiceItem } from "@/components/sections/services-grid";
+import { listPublishedServices } from "@/features/public-content/queries";
 
 export const metadata: Metadata = {
   title: "Engineering Services",
@@ -29,13 +30,38 @@ const ENGAGEMENT_ROWS = [
   ],
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  let dbServices: PublicServiceItem[] | undefined;
+  try {
+    const res = await listPublishedServices({ limit: 50, sortBy: "sortOrder", order: "asc" });
+    if (res.items.length > 0) {
+      dbServices = res.items.map((item) => ({
+        id: item._id.toString(),
+        title: item.title,
+        slug: item.slug,
+        summary: item.summary,
+        sortOrder: item.sortOrder,
+        categoryName:
+          item.category && typeof item.category === "object" && "name" in item.category
+            ? String(item.category.name)
+            : undefined,
+      }));
+    }
+  } catch {
+    // Graceful fallback to static preview tracks when MongoDB is unavailable
+  }
+
   return (
     <main id="top" className="flex-1">
       <section className="border-b border-slate-200 bg-gradient-to-b from-white to-slate-50 py-16 md:py-22">
         <div className="mx-auto max-w-[1260px] px-6">
-          <nav className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-500" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-slate-950">Home</Link>
+          <nav
+            className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-500"
+            aria-label="Breadcrumb"
+          >
+            <Link href="/" className="hover:text-slate-950">
+              Home
+            </Link>
             <span>/</span>
             <span className="text-slate-900">Services</span>
           </nav>
@@ -70,7 +96,7 @@ export default function ServicesPage() {
 
       <section className="bg-slate-50 py-16 md:py-20">
         <div className="mx-auto max-w-[1260px] px-6">
-          <ServicesGrid />
+          <ServicesGrid dbServices={dbServices} />
         </div>
       </section>
 

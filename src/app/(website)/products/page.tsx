@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
-import { ProductsCatalog } from "@/components/sections/products-catalog";
+import { ProductsCatalog, type PublicProductCard } from "@/components/sections/products-catalog";
+import { listPublishedProducts } from "@/features/public-content/queries";
 
 export const metadata: Metadata = {
   title: "Products Portfolio",
@@ -25,7 +26,33 @@ const GITSQL_PLANS = [
   ["Enterprise Dedicated", "$499/mo", "Up to 250", "2 TB dedicated", "250 seats · TOTP MFA, IP allowlist & custom SLAs"],
 ];
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  let dbProducts: PublicProductCard[] | undefined;
+  try {
+    const res = await listPublishedProducts({ limit: 50, sortBy: "sortOrder", order: "asc" });
+    if (res.items.length > 0) {
+      dbProducts = res.items.map((item) => {
+        const cats = (item.categories ?? []) as Array<{ name?: string; slug?: string }>;
+        const firstCat = cats[0]?.name ?? "Platform";
+        const isInfra = /devops|data|sql|infra/i.test(firstCat) || /heartbeat|sql/i.test(item.name);
+        return {
+          id: item._id.toString(),
+          name: item.name,
+          slug: item.slug,
+          summary: item.summary,
+          categoryTag: isInfra ? "infra" : "comms",
+          categoryLabel: firstCat,
+          lifecycleStatus: item.lifecycleStatus,
+          productUrl: (item as { productUrl?: string }).productUrl,
+          sortOrder: item.sortOrder,
+          featured: item.featured,
+        };
+      });
+    }
+  } catch {
+    // Graceful fallback to the 4 default live products when MongoDB is unavailable
+  }
+
   return (
     <main id="top" className="flex-1">
       {/* Dark Page Hero */}
@@ -117,7 +144,7 @@ export default function ProductsPage() {
       {/* Filterable Product Catalog */}
       <section className="bg-slate-50 py-16 md:py-20">
         <div className="mx-auto max-w-[1260px] px-6">
-          <ProductsCatalog />
+          <ProductsCatalog dbProducts={dbProducts} />
         </div>
       </section>
 

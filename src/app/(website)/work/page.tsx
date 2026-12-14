@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductionStackGrid, WorkCaseFrame } from "@/components/sections/work-showcase";
+import { listPublishedProjects } from "@/features/public-content/queries";
 
 export const metadata: Metadata = {
   title: "Work & Architecture Showcase",
@@ -23,7 +24,26 @@ const DOMAINS = [
   "Venture Startups",
 ];
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  let publishedCases: Array<{ id: string; title: string; slug: string; summary: string; isSample: boolean; clientName?: string }> = [];
+  try {
+    const res = await listPublishedProjects({ limit: 6 });
+    publishedCases = res.items.map((item) => ({
+      id: item._id.toString(),
+      title: item.title,
+      slug: item.slug,
+      summary: item.summary,
+      isSample: Boolean(item.isSample),
+      clientName:
+        (item as { clientNameApproved?: boolean; clientName?: string }).clientNameApproved &&
+        (item as { clientName?: string }).clientName
+          ? (item as { clientName?: string }).clientName
+          : undefined,
+    }));
+  } catch {
+    // Graceful fallback when MongoDB is unavailable
+  }
+
   return (
     <main id="top" className="flex-1">
       <section className="border-b border-slate-200 bg-gradient-to-b from-white to-slate-50 py-16 md:py-22">
@@ -63,6 +83,32 @@ export default function WorkPage() {
             </p>
           </div>
           <WorkCaseFrame />
+          {publishedCases.length > 0 && (
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {publishedCases.map((c) => (
+                <Link
+                  key={c.id}
+                  href={`/portfolio/${c.slug}`}
+                  className="rounded-[18px] border border-slate-200 bg-slate-50 p-6 transition hover:border-indigo-300 hover:bg-white hover:shadow-md"
+                >
+                  <div className="flex flex-wrap gap-2">
+                    {c.isSample && (
+                      <span className="rounded-full bg-amber-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-amber-700">
+                        Sample
+                      </span>
+                    )}
+                    {c.clientName && (
+                      <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-indigo-700">
+                        {c.clientName}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-3 text-[1.1rem] font-bold text-slate-950">{c.title}</h3>
+                  <p className="mt-2 text-[0.88rem] text-slate-600">{c.summary}</p>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

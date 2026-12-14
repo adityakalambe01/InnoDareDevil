@@ -283,7 +283,7 @@ export function OrgSimulatorWindow() {
               className="grid gap-3 sm:grid-cols-[130px_1fr]"
             >
               <div className="border-white/10 pr-3 text-[0.78rem] sm:border-r">
-                <div className="mb-2 font-mono text-[0.68rem] text-slate-500">WORK ROOMS</div>
+                <div className="mb-2 font-mono text-[0.68rem] text-slate-400">WORK ROOMS</div>
                 <div className="rounded-md bg-emerald-500/15 px-2.5 py-1.5 font-semibold text-emerald-300">
                   # product-launch
                 </div>
@@ -302,7 +302,7 @@ export function OrgSimulatorWindow() {
                 </div>
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-[0.83rem]">
                   <strong className="text-emerald-300">Design Lead:</strong> Uploaded Q4 rollout
-                  specs and pinned checklist. <span className="text-slate-500">· 3 replies</span>
+                  specs and pinned checklist. <span className="text-slate-400">· 3 replies</span>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-[0.83rem]">
                   <strong className="text-sky-300">Platform Eng:</strong> Waiting rooms &amp;

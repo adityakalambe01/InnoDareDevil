@@ -7,7 +7,15 @@ import { Select, Textarea } from "@/components/ui/input";
 
 const statuses = ["new", "contacted", "in-discussion", "proposal-sent", "converted", "rejected", "closed"] as const;
 
-export function InquiryControls({ id, status }: { id: string; status: string }) {
+export function InquiryControls({
+  id,
+  status,
+  inquiryType = "project",
+}: {
+  id: string;
+  status: string;
+  inquiryType?: "project" | "contact";
+}) {
   const router = useRouter();
   const [nextStatus, setNextStatus] = useState(status);
   const [note, setNote] = useState("");
@@ -22,7 +30,7 @@ export function InquiryControls({ id, status }: { id: string; status: string }) 
       const response = await fetch(`/api/admin/inquiries/${encodeURIComponent(id)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "project", ...(nextStatus !== status ? { status: nextStatus } : {}), ...(note.trim() ? { note: note.trim() } : {}) }),
+        body: JSON.stringify({ type: inquiryType, ...(nextStatus !== status ? { status: nextStatus } : {}), ...(note.trim() ? { note: note.trim() } : {}) }),
       });
       const result = await response.json() as { error?: { message?: string } };
       if (!response.ok) throw new Error(result.error?.message ?? "The inquiry could not be updated.");

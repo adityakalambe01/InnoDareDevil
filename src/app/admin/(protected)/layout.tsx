@@ -5,15 +5,44 @@ import { ToastProvider } from "@/components/ui/toast";
 import { readAdminSession } from "@/lib/auth/session";
 import type { ReactNode } from "react";
 
+const ADMIN_LINKS = [
+  { href: "/admin/dashboard", label: "Dashboard" },
+  { href: "/admin/services", label: "Services" },
+  { href: "/admin/products", label: "Products" },
+  { href: "/admin/portfolio", label: "Portfolio" },
+  { href: "/admin/blog", label: "Blog" },
+  { href: "/admin/inquiries", label: "Inquiries" },
+  { href: "/admin/content", label: "Content" },
+  { href: "/admin/system", label: "System" },
+];
+
 export default async function ProtectedAdminLayout({ children }: { children: ReactNode }) {
-  if (!await readAdminSession()) redirect("/admin/login");
+  if (!(await readAdminSession())) redirect("/admin/login");
 
   return (
     <ToastProvider>
-      <div className="min-h-screen">
-        <header className="flex items-center justify-between border-b border-white/10 px-6 py-5 lg:px-10">
-          <Link className="font-semibold tracking-tight" href="/admin/dashboard">InnoDareDevil <span className="ml-2 text-xs font-normal text-white/45">Admin</span></Link>
-          <LogoutButton />
+      <div className="min-h-screen bg-[#07090f] text-slate-100">
+        <header className="border-b border-white/10 px-6 py-4 lg:px-10">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-6">
+              <Link className="font-semibold tracking-tight text-white" href="/admin/dashboard">
+                InnoDareDevil{" "}
+                <span className="ml-2 text-xs font-normal text-slate-400">Admin</span>
+              </Link>
+              <nav className="flex flex-wrap items-center gap-3 text-sm text-slate-300" aria-label="Admin Navigation">
+                {ADMIN_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="rounded-md px-2.5 py-1 transition hover:bg-white/10 hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+            <LogoutButton />
+          </div>
         </header>
         <main className="mx-auto max-w-7xl px-6 py-10 lg:px-10">{children}</main>
       </div>

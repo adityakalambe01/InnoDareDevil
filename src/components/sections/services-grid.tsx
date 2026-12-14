@@ -82,8 +82,67 @@ const TRACKS = [
   },
 ];
 
-export function ServicesGrid() {
+export interface PublicServiceItem {
+  id: string;
+  title: string;
+  slug: string;
+  summary: string;
+  categoryName?: string;
+  technologies?: string[];
+  sortOrder: number;
+}
+
+export function ServicesGrid({ dbServices }: { dbServices?: PublicServiceItem[] }) {
   const [filter, setFilter] = useState<ServiceFilter>("all");
+
+  if (dbServices && dbServices.length > 0) {
+    return (
+      <div>
+        <div>
+          <span className="eyebrow-line">02 // Practice Areas</span>
+          <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 md:text-[2.5rem]">
+            Engineering Services.
+          </h2>
+        </div>
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {dbServices.map((svc, idx) => (
+            <motion.article
+              key={svc.id}
+              id={svc.slug}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <Code2 className="h-5 w-5" />
+                  </div>
+                  <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-semibold text-indigo-700">
+                    {String(idx + 1).padStart(2, "0")} · {svc.categoryName || "Engineering"}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-[1.28rem] font-bold text-slate-950">{svc.title}</h3>
+                <p className="mt-2 text-[0.93rem] text-slate-600">{svc.summary}</p>
+              </div>
+              {svc.technologies && svc.technologies.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {svc.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[0.72rem] font-medium text-slate-700"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   const visible = TRACKS.filter((t) => filter === "all" || t.tags.includes(filter));
 

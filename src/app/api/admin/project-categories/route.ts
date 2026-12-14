@@ -1,0 +1,55 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { ProjectCategory } from "@/models";
+import { connectToDatabase } from "@/lib/mongodb";
+import { isSameOriginRequest } from "@/lib/auth/csrf";
+import { requireAdmin } from "@/lib/auth/permissions";
+import { readJsonBody } from "@/lib/http";
+import { toPublicError } from "@/lib/errors";
+import { slugify } from "@/lib/slug";
+
+const createSchema = z
+  .object({
+    name: z.string().trim().min(2).max(120),
+    slug: z.string().trim().min(2).max(120).optional(),
+    description: z.string().trim().max(2000).optional().default(""),
+    sortOrder: z.coerce.number().int().min(0).max(100_000).optional().default(0),
+    status: z.enum(["active", "inactive"]).optional().default("active"),
+  })
+  .strict();
+
+export async function GET() {
+  try {
+    await requireAdmin("portfolio:read");
+    await connectToDatabase();
+    const items = await ProjectCategory.find({})
+      .select("name slug description sortOrder status createdAt updatedAt")
+      .sort({ sortOrder: 1, name: 1 })
+      .lean();
+    return NextResponse.json({ items }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    const publicError = toPublicError(error);
+    return NextResponse.json({ error: { code: publicError.code, message: publicError.message } }, { status: publicError.status });
+  }
+}
+
+export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Request origin is not allowed." } }, { status: 403 });
+  }
+  try {
+    await requireAdmin("portfolio:write");
+    const { data, errorResponse } = await readJsonBody(request, 16_384);
+    if (errorResponse) return errorResponse;
+    const body = createSchema.parse(data);
+    await connectToDatabase();
+    const item = await ProjectCategory.create({ ...body, slug: slugify(body.slug || body.name) });
+    return NextResponse.json({ item }, { status: 201, headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return NextResponse.json({ error: { code: "VALIDATION_ERROR", message: "Invalid project category payload." } }, { status: 400 });
+    }
+    const publicError = toPublicError(error);
+    return NextResponse.json({ error: { code: publicError.code, message: publicError.message } }, { status: publicError.status });
+  }
+}

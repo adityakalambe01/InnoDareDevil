@@ -1,19 +1,117 @@
-import { requireAdmin } from "@/lib/auth/permissions";
 import Link from "next/link";
+import { connection } from "next/server";
+import { requireAdmin } from "@/lib/auth/permissions";
+import { connectToDatabase } from "@/lib/mongodb";
+import {
+  BlogPost,
+  Career,
+  FAQ,
+  PortfolioProject,
+  Product,
+  ProjectInquiry,
+  Service,
+  Testimonial,
+} from "@/models";
 
-export const metadata = { title: "Dashboard" };
+export const metadata = { title: "Dashboard | Admin" };
 
 export default async function AdminDashboardPage() {
   const admin = await requireAdmin("dashboard:read");
+  await connection();
+  await connectToDatabase();
+
+  const [services, products, portfolio, posts, newInquiries, faqs, testimonials, careers] =
+    await Promise.all([
+      Service.countDocuments({}),
+      Product.countDocuments({}),
+      PortfolioProject.countDocuments({}),
+      BlogPost.countDocuments({}),
+      ProjectInquiry.countDocuments({ status: "new" }),
+      FAQ.countDocuments({}),
+      Testimonial.countDocuments({}),
+      Career.countDocuments({ status: "open" }),
+    ]);
+
+  const kpis = [
+    { label: "Services", value: services, href: "/admin/services" },
+    { label: "Products", value: products, href: "/admin/products" },
+    { label: "Portfolio", value: portfolio, href: "/admin/portfolio" },
+    { label: "Blog Posts", value: posts, href: "/admin/blog" },
+    { label: "New Inquiries", value: newInquiries, href: "/admin/inquiries" },
+    { label: "FAQs", value: faqs, href: "/admin/content" },
+    { label: "Testimonials", value: testimonials, href: "/admin/content" },
+    { label: "Open Roles", value: careers, href: "/admin/content" },
+  ];
 
   return (
-    <section>
-      <p className="text-xs uppercase tracking-[.22em] text-violet-200">Administration</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight">Welcome, {admin.name}</h1>
-      <p className="mt-4 max-w-2xl text-white/60">
-        Your secure admin workspace is ready. Content management modules will be added in their planned phases.
-      </p>
-      {admin.permissions.includes("inquiries:read") && <Link className="secondary-button mt-6 inline-flex rounded-xl px-4 py-3 text-sm font-medium" href="/admin/inquiries">Project inquiries →</Link>}
+    <section className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-indigo-300">
+            Administration
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white md:text-4xl">
+            Welcome, {admin.name}
+          </h1>
+          <p className="mt-2 text-sm text-slate-400">
+            Overview of published &amp; draft modules, incoming inquiries, and system configuration.
+          </p>
+        </div>
+        {newInquiries > 0 && (
+          <Link
+            href="/admin/inquiries?status=new"
+            className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            {newInquiries} new {newInquiries === 1 ? "inquiry" : "inquiries"} awaiting review →
+          </Link>
+        )}
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {kpis.map((kpi) => (
+          <Link
+            key={kpi.label}
+            href={kpi.href}
+            className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-indigo-400/40 hover:bg-white/[0.06]"
+          >
+            <div className="font-mono text-xs uppercase tracking-wider text-slate-400">
+              {kpi.label}
+            </div>
+            <div className="mt-2 text-3xl font-bold text-white">{kpi.value}</div>
+          </Link>
+        ))}
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Link
+          href="/admin/services"
+          className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-indigo-400/40"
+        >
+          <div className="font-semibold text-white">Services &amp; Products</div>
+          <p className="mt-1 text-xs text-slate-400">
+            Manage services, 4 live products, pricing, and roadmap status.
+          </p>
+        </Link>
+        <Link
+          href="/admin/content"
+          className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-indigo-400/40"
+        >
+          <div className="font-semibold text-white">FAQs, Testimonials &amp; Careers</div>
+          <p className="mt-1 text-xs text-slate-400">
+            Manage FAQs, approved client testimonials, open roles, and applications.
+          </p>
+        </Link>
+        <Link
+          href="/admin/system"
+          className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-indigo-400/40"
+        >
+          <div className="font-semibold text-white">Navigation, Settings &amp; RBAC</div>
+          <p className="mt-1 text-xs text-slate-400">
+            Configure mega-menu links, site settings, media assets, users, and roles.
+          </p>
+        </Link>
+      </div>
     </section>
   );
 }

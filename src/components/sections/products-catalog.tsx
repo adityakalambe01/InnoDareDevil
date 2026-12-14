@@ -1,22 +1,109 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type FilterKey = "all" | "comms" | "infra";
+export interface PublicProductCard {
+  id: string;
+  name: string;
+  slug: string;
+  summary: string;
+  categoryTag: "comms" | "infra";
+  categoryLabel: string;
+  lifecycleStatus: string;
+  productUrl?: string;
+  sortOrder: number;
+  featured?: boolean;
+}
 
-const FILTERS: { id: FilterKey; label: string }[] = [
-  { id: "all", label: "All Products (4)" },
-  { id: "comms", label: "Messaging & Teams" },
-  { id: "infra", label: "DevOps & Databases" },
+const DEFAULT_PRODUCTS: PublicProductCard[] = [
+  {
+    id: "indichat-organization",
+    name: "IndiChat for Organization",
+    slug: "indichat-organization",
+    summary:
+      "5-in-1 private team workspace consolidating Channels & Huddles, Browser Video Meetings, Shared Docs & Kanban Boards, and Consent-First 12-Digit Screen Help.",
+    categoryTag: "comms",
+    categoryLabel: "Messaging & Teams",
+    lifecycleStatus: "live",
+    productUrl: "https://www.indichat.info/organization",
+    sortOrder: 1,
+    featured: true,
+  },
+  {
+    id: "indichat",
+    name: "IndiChat",
+    slug: "indichat",
+    summary:
+      "Private real-time messaging & calling with Liquid Glass UI, Sent/Delivered/Read ticks, P2P WebRTC HD calls, 24h Moments, Circles, IndiChat ₹ Pay, biometric passkeys, and 60-digit safety checks across 6+ OS.",
+    categoryTag: "comms",
+    categoryLabel: "Messaging & Teams",
+    lifecycleStatus: "live",
+    productUrl: "https://www.indichat.info/",
+    sortOrder: 2,
+  },
+  {
+    id: "server-heartbeat",
+    name: "ServerHeartbeat",
+    slug: "server-heartbeat",
+    summary:
+      "Self-hosted monitoring, DNS & cron hub: HTTP(S)/TCP/SSL & JSON /health probes, multi-resolver DNS propagation & Cloudflare/DO/Porkbun zone control, Dead-Man's Switch /hb/<token>, Docker metrics, HMAC auto-remediation, and mobile OTA.",
+    categoryTag: "infra",
+    categoryLabel: "DevOps & Databases",
+    lifecycleStatus: "live",
+    productUrl: "https://server-heartbeat.innodaredevil.com/",
+    sortOrder: 3,
+  },
+  {
+    id: "git-sql",
+    name: "GitSQL",
+    slug: "git-sql",
+    summary:
+      "Relational SQL databases stored inside your own GitHub repositories—PostgreSQL Wire v3.0 (:5432/:6432), full SQL (JOIN/CTE/MERGE) with 0 external AI dependencies, branch PR diffs, 8-tier RBAC, SHA-256 audit chain, and official Node/Python/Go SDKs.",
+    categoryTag: "infra",
+    categoryLabel: "DevOps & Databases",
+    lifecycleStatus: "live",
+    productUrl: "https://git-sql.innodaredevil.com/",
+    sortOrder: 4,
+  },
 ];
 
-export function ProductsCatalog() {
-  const [filter, setFilter] = useState<FilterKey>("all");
+type CategoryFilter = "all" | "comms" | "infra";
+type SortOption = "order" | "name-asc" | "name-desc";
 
-  const show = (tag: "comms" | "infra") => filter === "all" || filter === tag;
+export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard[] }) {
+  const source = dbProducts && dbProducts.length > 0 ? dbProducts : DEFAULT_PRODUCTS;
+
+  const [category, setCategory] = useState<CategoryFilter>("all");
+  const [lifecycle, setLifecycle] = useState<string>("all");
+  const [sort, setSort] = useState<SortOption>("order");
+  const [query, setQuery] = useState("");
+
+  const lifecycles = useMemo(() => {
+    const set = new Set(source.map((p) => p.lifecycleStatus));
+    return ["all", ...Array.from(set)];
+  }, [source]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = source.filter((p) => {
+      if (category !== "all" && p.categoryTag !== category) return false;
+      if (lifecycle !== "all" && p.lifecycleStatus !== lifecycle) return false;
+      if (q && !p.name.toLowerCase().includes(q) && !p.summary.toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
+
+    return [...list].sort((a, b) => {
+      if (sort === "name-asc") return a.name.localeCompare(b.name);
+      if (sort === "name-desc") return b.name.localeCompare(a.name);
+      return a.sortOrder - b.sortOrder;
+    });
+  }, [source, category, lifecycle, sort, query]);
 
   return (
     <div>
@@ -24,7 +111,7 @@ export function ProductsCatalog() {
         <div>
           <span className="eyebrow-line text-emerald-600">02 // Product Directory</span>
           <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 md:text-[2.5rem]">
-            All Four Live Products.
+            All Live &amp; Cataloged Products.
           </h2>
         </div>
 
@@ -33,241 +120,148 @@ export function ProductsCatalog() {
           role="tablist"
           aria-label="Filter Products"
         >
-          {FILTERS.map((f) => (
+          {[
+            ["all", `All Products (${source.length})`],
+            ["comms", "Messaging & Teams"],
+            ["infra", "DevOps & Databases"],
+          ].map(([id, label]) => (
             <button
-              key={f.id}
+              key={id}
               type="button"
-              onClick={() => setFilter(f.id)}
+              onClick={() => setCategory(id as CategoryFilter)}
               className={cn(
                 "rounded-lg px-3.5 py-1.5 text-[0.84rem] font-semibold transition",
-                filter === f.id
+                category === id
                   ? "bg-slate-950 text-white"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
               )}
             >
-              {f.label}
+              {label}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        {show("comms") && (
-          <motion.article
-            layout
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs"
+      {/* Search, Lifecycle Filter, and Sort Toolbar */}
+      <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search products by name or capability..."
+            aria-label="Search products"
+            className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pl-10 pr-3.5 text-[0.9rem] text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <select
+            value={lifecycle}
+            onChange={(e) => setLifecycle(e.target.value)}
+            aria-label="Filter by lifecycle status"
+            className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-3 text-[0.85rem] font-medium text-slate-800 focus:border-indigo-500 focus:outline-none"
           >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-emerald-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  FLAGSHIP · LIVE ON WEB
-                </span>
-                <span className="font-mono text-[0.72rem] text-emerald-700">
-                  indichat.info/organization
-                </span>
-              </div>
-              <h3 className="mt-4 text-[1.4rem] font-bold text-slate-950">
-                IndiChat for Organization
-              </h3>
-              <p className="mt-2.5 text-[0.93rem] text-slate-600">
-                5-in-1 private team workspace consolidating Channels &amp; Huddles, Browser Video
-                Meetings, Shared Docs &amp; Kanban Boards, and Consent-First 12-Digit Screen Help.
-              </p>
-              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-[0.78rem]">
-                <div className="flex justify-between">
-                  <span className="text-slate-600">session_code</span>
-                  <span className="font-bold text-emerald-600">482 · 910 · 734 · 205</span>
-                </div>
-                <div className="mt-1.5 text-slate-500">
-                  Work/Personal isolation · Zero ads · 1-tap exit
-                </div>
-              </div>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <Link
-                href="/indichat-organization"
-                className="inline-flex h-9 items-center rounded-lg bg-emerald-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-emerald-700"
-              >
-                Inspect Flagship Page →
-              </Link>
-              <a
-                href="https://www.indichat.info/organization"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
-              >
-                Live URL ↗
-              </a>
-            </div>
-          </motion.article>
-        )}
-
-        {show("comms") && (
-          <motion.article
-            id="indichat"
-            layout
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs"
+            {lifecycles.map((lc) => (
+              <option key={lc} value={lc}>
+                {lc === "all" ? "All Lifecycles" : `Status: ${lc}`}
+              </option>
+            ))}
+          </select>
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value as SortOption)}
+            aria-label="Sort products"
+            className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-3 text-[0.85rem] font-medium text-slate-800 focus:border-indigo-500 focus:outline-none"
           >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-full bg-emerald-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-emerald-700">
-                  v1.0 RELEASED · FREE PERSONAL
-                </span>
-                <span className="font-mono text-[0.72rem] text-cyan-700">indichat.info</span>
-              </div>
-              <h3 className="mt-4 text-[1.4rem] font-bold text-slate-950">IndiChat</h3>
-              <p className="mt-2.5 text-[0.93rem] text-slate-600">
-                Private real-time messaging &amp; calling with Liquid Glass UI, Sent/Delivered/Read
-                ticks, P2P WebRTC HD calls, 24h Moments, Circles, IndiChat ₹ Pay, biometric
-                passkeys, and 60-digit safety checks across 6+ OS.
-              </p>
-              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-[0.78rem]">
-                <div className="flex justify-between">
-                  <span className="text-slate-600">delivery.status</span>
-                  <span className="font-bold text-cyan-700">✓✓ READ · ₹1,250 PAY</span>
-                </div>
-                <div className="mt-1.5 text-slate-500">
-                  Win · macOS · Linux · Android · iOS Eval · Web
-                </div>
-              </div>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <a
-                href="https://www.indichat.info/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center rounded-lg bg-indigo-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-indigo-700"
-              >
-                Visit IndiChat ↗
-              </a>
-              <a
-                href="https://www.indichat.info/demo"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
-              >
-                Interactive Demo ↗
-              </a>
-            </div>
-          </motion.article>
-        )}
-
-        {show("infra") && (
-          <motion.article
-            id="server-heartbeat"
-            layout
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-full bg-indigo-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-indigo-700">
-                  LIVE · SELF-HOSTED HUB
-                </span>
-                <span className="font-mono text-[0.72rem] text-sky-700">
-                  server-heartbeat.innodaredevil.com
-                </span>
-              </div>
-              <h3 className="mt-4 text-[1.4rem] font-bold text-slate-950">ServerHeartbeat</h3>
-              <p className="mt-2.5 text-[0.93rem] text-slate-600">
-                Self-hosted monitoring, DNS &amp; cron hub: HTTP(S)/TCP/SSL &amp; JSON /health
-                probes, multi-resolver DNS propagation &amp; Cloudflare/DO/Porkbun zone control,
-                Dead-Man&apos;s Switch /hb/&lt;token&gt;, Docker metrics, HMAC auto-remediation, and
-                mobile OTA.
-              </p>
-              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-[0.78rem]">
-                <div className="flex justify-between">
-                  <span className="text-slate-600">api.health</span>
-                  <span className="font-bold text-sky-700">200 OK · 38.4 ms</span>
-                </div>
-                <svg width="100%" height="24" viewBox="0 0 220 24" className="mt-1.5" aria-hidden="true">
-                  <polyline
-                    fill="none"
-                    stroke="#0284c7"
-                    strokeWidth="2"
-                    points="0,18 35,14 70,15 105,8 140,12 175,6 220,9"
-                  />
-                </svg>
-              </div>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <a
-                href="https://server-heartbeat.innodaredevil.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center rounded-lg bg-indigo-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-indigo-700"
-              >
-                Visit ServerHeartbeat ↗
-              </a>
-              <a
-                href="https://server-heartbeat.innodaredevil.com/status"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
-              >
-                Status Page Demo ↗
-              </a>
-            </div>
-          </motion.article>
-        )}
-
-        {show("infra") && (
-          <motion.article
-            id="git-sql"
-            layout
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-full bg-emerald-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-emerald-700">
-                  LIVE · WIRE v3.0
-                </span>
-                <span className="font-mono text-[0.72rem] text-emerald-700">
-                  git-sql.innodaredevil.com
-                </span>
-              </div>
-              <h3 className="mt-4 text-[1.4rem] font-bold text-slate-950">GitSQL</h3>
-              <p className="mt-2.5 text-[0.93rem] text-slate-600">
-                Relational SQL databases stored inside your own GitHub repositories—PostgreSQL Wire
-                v3.0 (:5432/:6432), full SQL (JOIN/CTE/MERGE) with 0 external AI dependencies,
-                branch PR diffs, 8-tier RBAC, SHA-256 audit chain, and official Node/Python/Go SDKs.
-              </p>
-              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-[0.78rem]">
-                <div className="font-semibold text-emerald-700">
-                  PR #1 feat/multi-currency → main
-                </div>
-                <div className="mt-1 text-slate-500">
-                  1.42 ms JOIN · SHA-256 Audit · Wire :5432
-                </div>
-              </div>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <a
-                href="https://git-sql.innodaredevil.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center rounded-lg bg-indigo-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-indigo-700"
-              >
-                Visit GitSQL ↗
-              </a>
-              <a
-                href="#gitsql-pricing"
-                className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
-              >
-                Workspace Plans ↓
-              </a>
-            </div>
-          </motion.article>
-        )}
+            <option value="order">Sort: Featured Order</option>
+            <option value="name-asc">Sort: Name (A–Z)</option>
+            <option value="name-desc">Sort: Name (Z–A)</option>
+          </select>
+        </div>
       </div>
+
+      {filtered.length === 0 ? (
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-10 text-center">
+          <p className="font-semibold text-slate-900">No products match your current filters.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setCategory("all");
+              setLifecycle("all");
+              setQuery("");
+            }}
+            className="mt-3 text-sm font-semibold text-indigo-600 hover:underline"
+          >
+            Reset filters
+          </button>
+        </div>
+      ) : (
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          {filtered.map((p) => (
+            <motion.article
+              key={p.id}
+              id={p.slug}
+              layout
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs"
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[0.7rem] font-bold uppercase",
+                      p.lifecycleStatus === "live"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-indigo-50 text-indigo-700"
+                    )}
+                  >
+                    {p.lifecycleStatus === "live" && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    )}
+                    {p.featured ? "FLAGSHIP · " : ""}
+                    {p.lifecycleStatus}
+                  </span>
+                  <span className="font-mono text-[0.72rem] text-slate-500">{p.categoryLabel}</span>
+                </div>
+                <h3 className="mt-4 text-[1.4rem] font-bold text-slate-950">{p.name}</h3>
+                <p className="mt-2.5 text-[0.93rem] text-slate-600">{p.summary}</p>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                <Link
+                  href={
+                    p.slug === "indichat-organization"
+                      ? "/indichat-organization"
+                      : dbProducts && dbProducts.length > 0
+                      ? `/products/${p.slug}`
+                      : `/products#${p.slug}`
+                  }
+                  className={cn(
+                    "inline-flex h-9 items-center rounded-lg px-4 text-[0.84rem] font-semibold text-white",
+                    p.featured
+                      ? "bg-emerald-600 hover:bg-emerald-700"
+                      : "bg-indigo-600 hover:bg-indigo-700"
+                  )}
+                >
+                  {p.slug === "indichat-organization" ? "Inspect Flagship Page →" : "Product Details →"}
+                </Link>
+                {p.lifecycleStatus === "live" && p.productUrl && (
+                  <a
+                    href={p.productUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
+                  >
+                    Launch Live App ↗
+                  </a>
+                )}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
