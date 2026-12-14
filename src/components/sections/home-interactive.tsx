@@ -9,7 +9,7 @@ export function HeroStageWindow() {
   const [tab, setTab] = useState<"services" | "proof">("services");
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-white/10 bg-[#0b101b] text-slate-200 shadow-[0_28px_70px_-15px_rgba(9,13,22,0.34)]">
+    <div className="overflow-hidden rounded-[22px] border border-red-500/25 bg-[#0b101b] text-slate-200 shadow-[0_28px_70px_-15px_rgba(9,13,22,0.55)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0f1524] px-5 py-3.5">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
@@ -59,10 +59,10 @@ export function HeroStageWindow() {
               transition={{ duration: 0.18 }}
             >
               <div className="mb-3.5 flex items-center justify-between">
-                <span className="font-mono text-[0.72rem] text-indigo-300">
+                <span className="font-mono text-[0.72rem] text-red-300">
                   PRODUCTION STACK TOPOLOGY
                 </span>
-                <span className="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold text-indigo-200">
+                <span className="rounded-full border border-red-400/35 bg-red-500/15 px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold text-red-200">
                   Full IP Transfer
                 </span>
               </div>
@@ -411,6 +411,159 @@ export function OrgSimulatorWindow() {
           )}
         </AnimatePresence>
       </div>
+    </div>
+  );
+}
+
+const TECH_CATEGORIES = [
+  {
+    id: "frontend",
+    label: "Front-End",
+    items: [
+      { name: "Next.js 16", tag: "SSR / RSC" },
+      { name: "React 19", tag: "UI CORE" },
+      { name: "Angular", tag: "ENTERPRISE" },
+      { name: "TypeScript", tag: "STRICT" },
+      { name: "Vue.js / Nuxt", tag: "WEB" },
+      { name: "Svelte", tag: "FAST UI" },
+      { name: "Tailwind CSS", tag: "DESIGN SYS" },
+      { name: "HTML5 / CSS3", tag: "STANDARDS" },
+    ],
+  },
+  {
+    id: "backend",
+    label: "Back-End",
+    items: [
+      { name: "Node.js", tag: "RUNTIME" },
+      { name: "Python / FastAPI", tag: "AI / API" },
+      { name: "Go", tag: "SYSTEMS" },
+      { name: "NestJS / Express", tag: "SERVICES" },
+      { name: "Java / Spring Boot", tag: "ENTERPRISE" },
+      { name: "GraphQL / REST", tag: "TYPED API" },
+      { name: "WebSockets / RTC", tag: "REAL-TIME" },
+      { name: "Zod / OpenAPI", tag: "CONTRACTS" },
+    ],
+  },
+  {
+    id: "ai",
+    label: "Artificial Intelligence",
+    items: [
+      { name: "OpenAI APIs", tag: "GPT / REASON" },
+      { name: "Anthropic Claude", tag: "AGENTS" },
+      { name: "Google Gemini", tag: "MULTIMODAL" },
+      { name: "LangChain", tag: "PIPELINES" },
+      { name: "LlamaIndex", tag: "RAG INDEX" },
+      { name: "AWS Bedrock", tag: "MANAGED" },
+      { name: "Pinecone / pgvector", tag: "VECTORS" },
+      { name: "PyTorch / HuggingFace", tag: "ML MODELS" },
+    ],
+  },
+  {
+    id: "mobile",
+    label: "Mobile & Desktop",
+    items: [
+      { name: "React Native", tag: "iOS / ANDROID" },
+      { name: "Flutter", tag: "CROSS-OS" },
+      { name: "Electron", tag: "DESKTOP" },
+      { name: "PWA", tag: "OFFLINE WEB" },
+      { name: "Swift / iOS", tag: "NATIVE" },
+      { name: "Kotlin / Android", tag: "NATIVE" },
+    ],
+  },
+  {
+    id: "databases",
+    label: "Databases",
+    items: [
+      { name: "PostgreSQL", tag: "RELATIONAL" },
+      { name: "MongoDB", tag: "DOCUMENT" },
+      { name: "GitSQL Wire", tag: "IN-HOUSE" },
+      { name: "Redis", tag: "CACHE / PUBSUB" },
+      { name: "Supabase", tag: "PG PLATFORM" },
+      { name: "DynamoDB", tag: "SERVERLESS" },
+      { name: "Elasticsearch", tag: "SEARCH" },
+      { name: "MySQL", tag: "SQL" },
+    ],
+  },
+  {
+    id: "qa",
+    label: "Testing & QA",
+    items: [
+      { name: "Playwright", tag: "E2E GATES" },
+      { name: "Cypress", tag: "WEB QA" },
+      { name: "Jest / Vitest", tag: "UNIT / INT" },
+      { name: "Appium", tag: "MOBILE QA" },
+      { name: "JMeter / k6", tag: "LOAD TEST" },
+      { name: "OWASP ZAP", tag: "SECURITY" },
+    ],
+  },
+  {
+    id: "cloud",
+    label: "Cloud & DevOps",
+    items: [
+      { name: "AWS", tag: "CLOUD" },
+      { name: "Google Cloud", tag: "GCP" },
+      { name: "Microsoft Azure", tag: "ENTERPRISE" },
+      { name: "Docker & K8s", tag: "CONTAINERS" },
+      { name: "Terraform", tag: "IAC" },
+      { name: "Cloudflare", tag: "EDGE / DNS" },
+      { name: "GitHub Actions", tag: "CI / CD" },
+      { name: "ServerHeartbeat", tag: "PROBES" },
+    ],
+  },
+] as const;
+
+export function TechStackTabs() {
+  const [activeId, setActiveId] = useState<(typeof TECH_CATEGORIES)[number]["id"]>("frontend");
+  const current = TECH_CATEGORIES.find((c) => c.id === activeId) ?? TECH_CATEGORIES[0];
+
+  return (
+    <div>
+      <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Technology Categories">
+        {TECH_CATEGORIES.map((cat) => {
+          const isActive = cat.id === activeId;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveId(cat.id)}
+              className={cn(
+                "rounded-full border px-4 py-2 font-mono text-[0.78rem] font-semibold transition",
+                isActive
+                  ? "border-red-600 bg-slate-950 text-white shadow-[0_8px_20px_-6px_rgba(239,68,68,0.35)] dark:border-red-500 dark:bg-red-600"
+                  : "border-slate-300 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-950 dark:border-white/15 dark:bg-[#0d111a] dark:text-slate-300 dark:hover:border-white/40 dark:hover:text-white"
+              )}
+            >
+              {cat.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current.id}
+          role="tabpanel"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.16 }}
+          className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+        >
+          {current.items.map((item) => (
+            <div
+              key={item.name}
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-xs dark:border-white/10 dark:bg-[#0d111a] dark:hover:border-indigo-400/60"
+            >
+              <span className="text-[0.9rem] font-semibold text-slate-950 dark:text-white">{item.name}</span>
+              <span className="font-mono text-[0.68rem] font-semibold text-slate-500 dark:text-slate-400">
+                {item.tag}
+              </span>
+            </div>
+          ))}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

@@ -140,7 +140,7 @@ export function PublicNav() {
               ID
             </span>
             <span>
-              Inno<span className="text-indigo-600 dark:text-indigo-400">Dare</span>Devil
+              Inno<span className="text-indigo-600 dark:text-indigo-400">Dare</span><span className="text-red-600 dark:text-red-400">Devil</span>
             </span>
           </Link>
 

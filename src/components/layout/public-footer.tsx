@@ -14,7 +14,7 @@ export function PublicFooter() {
                 ID
               </span>
               <span>
-                Inno<span className="text-indigo-600 dark:text-indigo-400">Dare</span>Devil
+                Inno<span className="text-indigo-600 dark:text-indigo-400">Dare</span><span className="text-red-600 dark:text-red-400">Devil</span>
               </span>
             </Link>
             <p className="mt-4 max-w-[330px] text-[0.9rem] leading-[1.65] text-slate-600 dark:text-slate-400">

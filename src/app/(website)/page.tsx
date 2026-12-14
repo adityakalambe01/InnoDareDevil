@@ -2,16 +2,76 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cloud, Code2, Cpu, LayoutGrid, ShieldCheck, Users } from "lucide-react";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
-import { HeroStageWindow, OrgSimulatorWindow } from "@/components/sections/home-interactive";
+import { HeroStageWindow, OrgSimulatorWindow, TechStackTabs } from "@/components/sections/home-interactive";
 import { ContactScopingForm } from "@/components/sections/contact-scoping-form";
 import { FaqAccordion } from "@/components/sections/faq-accordion";
 import { getHomeContent } from "@/features/public-content/queries";
 
 export const metadata: Metadata = {
-  title: "InnoDareDevil | Software, AI Engineering & Flagship Platforms",
+  title: "InnoDareDevil | Fearless Software, AI Engineering & Flagship Platforms",
   description:
-    "InnoDareDevil partners with startups and enterprises to engineer custom software, AI systems, SaaS, and cloud platforms—proven by IndiChat for Organization, IndiChat, ServerHeartbeat, and GitSQL.",
+    "InnoDareDevil — Innovative, Challenge-Ready, Fearless Engineering. Custom software, AI systems, SaaS, and cloud platforms proven by IndiChat for Organization, IndiChat, ServerHeartbeat, and GitSQL.",
 };
+
+const MARQUEE_ITEMS = [
+  { label: "IndiChat Organization", dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]" },
+  { label: "IndiChat E2EE", dot: "bg-sky-400 shadow-[0_0_8px_#38bdf8]" },
+  { label: "ServerHeartbeat", dot: "bg-sky-400 shadow-[0_0_8px_#38bdf8]" },
+  { label: "GitSQL Wire v3.0", dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]" },
+  { label: "Next.js 16 + React", dot: "bg-red-500 shadow-[0_0_8px_#ef4444]" },
+  { label: "TypeScript Strict", dot: "bg-red-500 shadow-[0_0_8px_#ef4444]" },
+  { label: "OpenAI · Claude · Gemini", dot: "bg-indigo-400 shadow-[0_0_8px_#818cf8]" },
+  { label: "MongoDB · PostgreSQL", dot: "bg-red-500 shadow-[0_0_8px_#ef4444]" },
+  { label: "Docker · Kubernetes", dot: "bg-amber-400 shadow-[0_0_8px_#fbbf24]" },
+  { label: "WebRTC P2P · E2EE", dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]" },
+  { label: "Playwright E2E + OWASP", dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]" },
+];
+
+const INDUSTRIES_LIST = [
+  { name: "Artificial Intelligence", tag: "RAG / AGENTS", href: "/services#ai" },
+  { name: "B2B SaaS", tag: "MULTI-TENANT", href: "/services#saas" },
+  { name: "FinTech & Lending", tag: "LEDGER", href: "/industries" },
+  { name: "Enterprise Comms", tag: "E2EE / RTC", href: "/services#realtime" },
+  { name: "Healthcare & MedTech", tag: "COMPLIANCE", href: "/industries" },
+  { name: "E-Commerce & Retail", tag: "HIGH SCALE", href: "/industries" },
+  { name: "EdTech & AI LMS", tag: "ADAPTIVE", href: "/industries" },
+  { name: "Cloud FinOps", tag: "TELEMETRY", href: "/services#cloud" },
+  { name: "Insurance Tech", tag: "WORKFLOW", href: "/industries" },
+  { name: "LegalTech & Docs", tag: "E-SIGN", href: "/industries" },
+  { name: "PropTech & Real Estate", tag: "CRM OPS", href: "/industries" },
+  { name: "DevTools & Databases", tag: "WIRE / CLI", href: "/products#git-sql" },
+  { name: "Logistics & Supply", tag: "TRACKING", href: "/industries" },
+  { name: "Media & Streaming", tag: "LOW LATENCY", href: "/services#realtime" },
+  { name: "Cybersecurity", tag: "ZERO TRUST", href: "/services#cloud" },
+  { name: "Manufacturing", tag: "IOT / ERP", href: "/industries" },
+];
+
+const DEFAULT_FAQS = [
+  {
+    q: "What does InnoDareDevil specialize in?",
+    a: "We engineer custom web & mobile products, multi-tenant SaaS platforms, citation-backed Applied AI/RAG systems, real-time WebRTC/E2EE apps, and Cloud/DevOps infrastructure—proven by our 4 live in-house platforms.",
+  },
+  {
+    q: "What engagement models do you offer?",
+    a: "You can engage us for a Dedicated Engineering Squad (embedded in your sprints), Fixed-Scope MVP/Product Delivery, or an Architecture & AI Acceleration Sprint.",
+  },
+  {
+    q: "How quickly can a dedicated squad start?",
+    a: "Once technical scoping is aligned, we allocate senior builders and start repository setup within 48 hours.",
+  },
+  {
+    q: "Do you sign an NDA, and who owns the source code & IP?",
+    a: "Yes—we sign a mutual NDA from day one, and you retain 100% ownership of all source code, database schemas, cloud accounts, and intellectual property.",
+  },
+  {
+    q: "How do you guarantee code quality and security?",
+    a: "Every build uses strict TypeScript, Zod schema validation at API boundaries, RBAC & CSRF protections, peer code reviews, and automated Playwright E2E regression gates.",
+  },
+  {
+    q: "Can we adopt IndiChat for Organization for our company?",
+    a: "Yes! IndiChat for Organization is live on the web with channels, huddles, browser video meetings, live docs/Kanban, and consent-first 12-digit IT help. Visit our IndiChat Org spotlight page or contact us for team rollout.",
+  },
+];
 
 export default async function HomePage() {
   let dbServices: Array<{ id: string; title: string; slug: string; summary: string; sortOrder: number }> = [];
@@ -60,56 +120,79 @@ export default async function HomePage() {
 
   return (
     <main id="top" className="flex-1">
-      {/* SECTION 00: STUDIO HERO */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-[radial-gradient(ellipse_65%_50%_at_85%_10%,rgba(79,70,229,0.08),transparent_70%),linear-gradient(180deg,#ffffff_0%,#f8fafc_100%)] py-14 dark:border-white/10 dark:bg-[radial-gradient(ellipse_65%_50%_at_85%_10%,rgba(99,102,241,0.14),transparent_70%),linear-gradient(180deg,#07090f_0%,#0b101a_100%)] md:py-20">
+      {/* SECTION 00: FEARLESS HERO (INNO · DARE · DEVIL) */}
+      <section className="devil-home-hero py-16 text-slate-950 dark:text-white md:py-20">
         <div className="mx-auto max-w-[1260px] px-6">
           <div className="grid items-center gap-10 lg:grid-cols-[1.06fr_0.94fr]">
             <Reveal>
               <div className="mb-5 flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-[0.72rem] font-bold tracking-[0.04em] text-indigo-700 dark:border-indigo-400/30 dark:bg-indigo-500/15 dark:text-indigo-200">
-                  INNODAREDEVIL // DARE TO INNOVATE. BUILD BEYOND.
+                <span className="rounded-full border border-red-200 bg-red-50 px-3 py-1 font-mono text-[0.72rem] font-bold tracking-[0.04em] text-red-700 dark:border-red-400/40 dark:bg-red-500/15 dark:text-red-300">
+                  INNO · DARE · DEVIL // FEARLESS ENGINEERING
                 </span>
                 <Link
                   href="/indichat-organization"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[0.72rem] font-bold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[0.72rem] font-bold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
                 >
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse dark:bg-emerald-400" />
                   Flagship: IndiChat Organization →
                 </Link>
               </div>
 
-              <h1 className="text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-slate-950 sm:text-[3.35rem] lg:text-[3.85rem]">
+              <h1 className="text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-slate-950 dark:text-white sm:text-[3.35rem] lg:text-[3.95rem]">
                 Engineering
                 <br />
                 Software &amp; AI
                 <br />
-                <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-500 bg-clip-text text-transparent">
-                  Built to Scale.
+                <span className="bg-gradient-to-r from-red-600 via-indigo-600 to-amber-500 bg-clip-text text-transparent dark:from-white dark:via-red-300 dark:to-amber-400">
+                  Without Fear.
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-[560px] text-[1.05rem] leading-[1.68] text-slate-600">
-                We partner with startups and enterprises to architect custom web, SaaS, AI, and
-                cloud platforms—proven every day by the live production software we build and
-                operate in-house.
+              <div className="mt-4 flex flex-wrap items-center gap-2.5 text-[1.15rem] font-bold text-slate-800 dark:text-slate-200 sm:text-[1.35rem]">
+                <span>We build</span>
+                <span className="hero-rotator">
+                  <span className="hero-rotator-track">
+                    <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
+                      Applied AI &amp; RAG Systems
+                    </span>
+                    <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
+                      Multi-Tenant SaaS Platforms
+                    </span>
+                    <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
+                      Real-Time E2EE Workspaces
+                    </span>
+                    <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
+                      Cloud &amp; DevOps Telemetry
+                    </span>
+                    <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
+                      Custom Product MVPs
+                    </span>
+                  </span>
+                </span>
+              </div>
+
+              <p className="mt-4 max-w-[560px] text-[1.02rem] leading-[1.68] text-slate-600 dark:text-slate-400">
+                Innovative by craft, ready for any technical challenge, and fearless in execution.
+                We partner with ambitious founders and enterprises to ship production systems—backed
+                by 4 live platforms we operate ourselves.
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  href="/contact"
-                  className="inline-flex h-11 items-center rounded-[11px] bg-indigo-600 px-5 text-[0.92rem] font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                <a
+                  href="#inquiry"
+                  className="inline-flex h-11 items-center rounded-[11px] bg-gradient-to-r from-red-600 to-red-700 px-5 text-[0.92rem] font-semibold text-white shadow-[0_10px_28px_-6px_rgba(239,68,68,0.55)] transition hover:-translate-y-0.5 hover:brightness-110"
                 >
-                  Scope Your Project →
-                </Link>
+                  Build With Us →
+                </a>
                 <Link
                   href="/services"
-                  className="inline-flex h-11 items-center rounded-[11px] border border-slate-300 bg-white px-5 text-[0.92rem] font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+                  className="inline-flex h-11 items-center rounded-[11px] border border-slate-300 bg-white px-5 text-[0.92rem] font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
                 >
                   Explore Services →
                 </Link>
                 <Link
                   href="/indichat-organization"
-                  className="inline-flex h-11 items-center rounded-[11px] bg-emerald-600 px-5 text-[0.92rem] font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+                  className="inline-flex h-11 items-center rounded-[11px] bg-emerald-600 px-5 text-[0.92rem] font-bold text-white shadow-sm transition hover:bg-emerald-500 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
                 >
                   Highlight: IndiChat Org →
                 </Link>
@@ -123,43 +206,177 @@ export default async function HomePage() {
 
           {/* KPI STRIP */}
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <div className="font-mono text-[0.7rem] font-bold text-indigo-600">01 // FOCUS</div>
-              <div className="mt-1 text-[1.15rem] font-bold text-slate-950">
-                Custom Software &amp; AI
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-red-300 dark:border-white/10 dark:bg-[#0d0f18]/90 dark:backdrop-blur-md dark:hover:border-red-500/40">
+              <div className="font-mono text-[0.7rem] font-bold text-red-600 dark:text-red-300">
+                01 // LIVE PROOF
               </div>
-              <div className="mt-0.5 text-[0.8rem] text-slate-600">
-                Full-stack, SaaS, RAG &amp; real-time infra
+              <div className="mt-1 text-[1.15rem] font-bold text-slate-950 dark:text-white">
+                4 Live Products
               </div>
-            </div>
-            <div className="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-xs">
-              <div className="font-mono text-[0.7rem] font-bold text-emerald-700">
-                02 // FLAGSHIP HIGHLIGHT
-              </div>
-              <div className="mt-1 text-[1.15rem] font-bold text-emerald-700">
-                IndiChat Org (5-in-1)
-              </div>
-              <div className="mt-0.5 text-[0.8rem] text-slate-600">
-                Unified E2EE team suite on Web + Roadmap
-              </div>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <div className="font-mono text-[0.7rem] font-bold text-indigo-600">
-                03 // PROOF OF CRAFT
-              </div>
-              <div className="mt-1 text-[1.15rem] font-bold text-slate-950">4 Live Products</div>
-              <div className="mt-0.5 text-[0.8rem] text-slate-600">
+              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-slate-400">
                 IndiChat Org, IndiChat, Heartbeat &amp; GitSQL
               </div>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <div className="font-mono text-[0.7rem] font-bold text-indigo-600">
+            <div className="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-xs dark:border-emerald-400/35 dark:from-emerald-500/15 dark:to-[#0d0f18]">
+              <div className="font-mono text-[0.7rem] font-bold text-emerald-700 dark:text-emerald-300">
+                02 // FLAGSHIP HIGHLIGHT
+              </div>
+              <div className="mt-1 text-[1.15rem] font-bold text-emerald-700 dark:text-emerald-300">
+                IndiChat Org (5-in-1)
+              </div>
+              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-slate-300">
+                Unified E2EE team suite on Web + Roadmap
+              </div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-amber-300 dark:border-white/10 dark:bg-[#0d0f18]/90 dark:backdrop-blur-md dark:hover:border-amber-400/40">
+              <div className="font-mono text-[0.7rem] font-bold text-amber-600 dark:text-amber-300">
+                03 // VELOCITY
+              </div>
+              <div className="mt-1 text-[1.15rem] font-bold text-slate-950 dark:text-white">
+                48-Hr Kickoff
+              </div>
+              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-slate-400">
+                Dedicated squads &amp; rapid architecture scoping
+              </div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-300 dark:border-white/10 dark:bg-[#0d0f18]/90 dark:backdrop-blur-md dark:hover:border-indigo-400/40">
+              <div className="font-mono text-[0.7rem] font-bold text-indigo-600 dark:text-indigo-300">
                 04 // GUARANTEE
               </div>
-              <div className="mt-1 text-[1.15rem] font-bold text-slate-950">NDA &amp; 100% IP</div>
-              <div className="mt-0.5 text-[0.8rem] text-slate-600">
-                Full repository &amp; schema ownership
+              <div className="mt-1 text-[1.15rem] font-bold text-slate-950 dark:text-white">
+                NDA &amp; 100% IP
               </div>
+              <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-slate-400">
+                Full repository, infra &amp; schema ownership
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 01: ECOSYSTEM & LIVE PLATFORM TRUST MARQUEE */}
+      <section className="overflow-hidden border-b border-slate-200 bg-slate-50 py-6 dark:border-white/10 dark:bg-[#0a0b12]">
+        <div className="mb-3.5 text-center font-mono text-[0.72rem] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
+          Live Production Platforms &amp; Core Engineering Standards
+        </div>
+        <div className="trust-marquee">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+            <span
+              key={`${item.label}-${i}`}
+              className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-2 font-mono text-[0.78rem] font-semibold text-slate-800 shadow-2xs dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
+            >
+              <span className={`h-2 w-2 rounded-full ${item.dot}`} />
+              {item.label}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 02: THE INNO · DARE · DEVIL ETHOS TRIAD */}
+      <section className="bg-white py-20 md:py-24">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <Reveal>
+              <span className="eyebrow-line eyebrow-crimson">01 // Why InnoDareDevil</span>
+              <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.6rem]">
+                Innovative. Challenge-Ready.
+                <br />
+                Fearless Like Lucifer.
+              </h2>
+            </Reveal>
+            <p className="max-w-[460px] text-[0.98rem] text-slate-600">
+              Our name is our engineering code. We don&apos;t hide behind layers of account managers
+              or safe templates—we take on the hardest systems and ship them.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            <div className="relative overflow-hidden rounded-[20px] border border-indigo-200 bg-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-indigo-400 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0d0f18] dark:to-[#07080d] dark:text-white dark:hover:border-indigo-400/60">
+              <span className="inline-block rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-indigo-700 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-200">
+                01 // INNO — INNOVATIVE
+              </span>
+              <h3 className="mt-4 text-[1.35rem] font-bold">Invent What Others Only Pitch</h3>
+              <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600 dark:text-slate-400">
+                From Git-backed relational SQL wire protocols to 5-in-1 E2EE team workspaces and
+                citation-grounded RAG engines, we engineer original software—not cookie-cutter
+                clones.
+              </p>
+              <span className="pointer-events-none absolute right-4 -bottom-3 select-none text-[4.2rem] font-black tracking-tighter text-indigo-950/[0.04] dark:text-white/[0.04]">
+                INNO
+              </span>
+            </div>
+
+            <div className="relative overflow-hidden rounded-[20px] border border-amber-200 bg-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-amber-400 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0d0f18] dark:to-[#07080d] dark:text-white dark:hover:border-amber-400/60">
+              <span className="inline-block rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-300">
+                02 // DARE — READY FOR CHALLENGES
+              </span>
+              <h3 className="mt-4 text-[1.35rem] font-bold">Bring Your Hardest Brief</h3>
+              <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600 dark:text-slate-400">
+                Legacy monolith rescue, multi-tenant RBAC isolation, low-latency WebRTC, or
+                zero-downtime data migrations—we step up when timelines and stakes are high.
+              </p>
+              <span className="pointer-events-none absolute right-4 -bottom-3 select-none text-[4.2rem] font-black tracking-tighter text-amber-950/[0.04] dark:text-white/[0.04]">
+                DARE
+              </span>
+            </div>
+
+            <div className="relative overflow-hidden rounded-[20px] border border-red-200 bg-gradient-to-br from-red-50/70 to-white p-7 text-slate-950 shadow-xs transition hover:-translate-y-1 hover:border-red-400 dark:border-red-500/25 dark:from-[#120b10] dark:to-[#07080d] dark:text-white dark:hover:border-red-500/75 dark:hover:shadow-[0_22px_50px_-14px_rgba(239,68,68,0.28)]">
+              <span className="inline-block rounded-full border border-red-200 bg-red-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-700 dark:border-red-400/40 dark:bg-red-500/15 dark:text-red-300">
+                03 // DEVIL — FEARLESS EXECUTION
+              </span>
+              <h3 className="mt-4 text-[1.35rem] font-bold">Zero Fear. Pure Ownership.</h3>
+              <p className="mt-2.5 text-[0.92rem] leading-relaxed text-slate-600 dark:text-slate-400">
+                Unshakeable under production pressure. Direct senior builders, radical honesty on
+                architecture trade-offs, strict security boundaries, and 100% IP in your hands.
+              </p>
+              <span className="pointer-events-none absolute right-4 -bottom-3 select-none text-[4.2rem] font-black tracking-tighter text-red-600/[0.06]">
+                DEVIL
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            <div className="rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs">
+              <div className="flex items-center justify-between gap-2">
+                <strong className="text-[1.05rem] font-bold text-slate-950">
+                  4 Live Production Systems
+                </strong>
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-emerald-700">
+                  PROVEN
+                </span>
+              </div>
+              <p className="mt-2.5 text-[0.88rem] text-slate-600">
+                We run our own SaaS, E2EE messaging, SQL wire, and uptime telemetry products in
+                production.
+              </p>
+            </div>
+            <div className="rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs">
+              <div className="flex items-center justify-between gap-2">
+                <strong className="text-[1.05rem] font-bold text-slate-950">
+                  NDA &amp; 100% IP Ownership
+                </strong>
+                <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-red-700">
+                  CONTRACTUAL
+                </span>
+              </div>
+              <p className="mt-2.5 text-[0.88rem] text-slate-600">
+                Mutual NDA before scoping and full source, database schema, and cloud ownership from
+                commit one.
+              </p>
+            </div>
+            <div className="rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs">
+              <div className="flex items-center justify-between gap-2">
+                <strong className="text-[1.05rem] font-bold text-slate-950">
+                  Playwright &amp; OWASP Gates
+                </strong>
+                <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 font-mono text-[0.68rem] font-bold text-indigo-700">
+                  VERIFIED
+                </span>
+              </div>
+              <p className="mt-2.5 text-[0.88rem] text-slate-600">
+                Strict TypeScript, Zod validation, CSRF/RBAC enforcement, and automated E2E
+                regression suites.
+              </p>
             </div>
           </div>
         </div>
@@ -427,7 +644,60 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 02: FLAGSHIP PRODUCT SPOTLIGHT (INDICHAT FOR ORGANIZATION) */}
+      {/* SECTION 04: INDUSTRIES & DOMAINS */}
+      <section id="industries" className="bg-white py-20 md:py-24">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <Reveal>
+              <span className="eyebrow-line eyebrow-crimson">03 // Industries</span>
+              <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.6rem]">
+                Your Industry, Our Fearless Execution.
+              </h2>
+            </Reveal>
+            <p className="max-w-[450px] text-[0.98rem] text-slate-600">
+              Every sector has strict compliance, latency, and UX demands. We pair domain-aware
+              architecture with battle-tested code.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+            {INDUSTRIES_LIST.map((ind) => (
+              <Link
+                key={ind.name}
+                href={ind.href}
+                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-[0.9rem] font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:border-red-500 hover:shadow-sm"
+              >
+                <span>{ind.name}</span>
+                <span className="font-mono text-[0.68rem] font-semibold text-slate-500">
+                  {ind.tag}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 05: INTERACTIVE TABBED TECHNOLOGY STACK */}
+      <section id="tech-stack" className="bg-slate-50 py-20 md:py-24">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <Reveal>
+              <span className="eyebrow-line">04 // Technology Stack</span>
+              <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.6rem]">
+                Technologies &amp; Platforms We Command.
+              </h2>
+            </Reveal>
+            <p className="max-w-[450px] text-[0.98rem] text-slate-600">
+              From modern TypeScript front-ends and AI agent frameworks to relational wire protocols
+              and Kubernetes clusters.
+            </p>
+          </div>
+
+          <TechStackTabs />
+        </div>
+      </section>
+
+      {/* SECTION 06: FLAGSHIP PRODUCT SPOTLIGHT (INDICHAT FOR ORGANIZATION) */}
       <section id="products" className="bg-[#07090f] py-20 text-white md:py-24">
         <div className="mx-auto max-w-[1260px] px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -688,14 +958,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 03: DELIVERY & CROSS-LINKS */}
-      <section className="bg-white py-20 md:py-24">
+      {/* SECTION 07: HOW WE WORK (4 FEARLESS STEPS) + INLINE DEVIL CTA BANNER */}
+      <section id="how-we-work" className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-[1260px] px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <Reveal>
-              <span className="eyebrow-line">03 // How We Deliver</span>
+              <span className="eyebrow-line eyebrow-crimson">06 // How We Work</span>
               <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.6rem]">
-                Built Around Clarity &amp; Ownership.
+                Get Started in 4 Fearless Steps.
               </h2>
             </Reveal>
             <Link
@@ -708,21 +978,23 @@ export default async function HomePage() {
 
           <StaggerGroup className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["PHASE 01", "Discovery & NDA", "Technical scoping, compliance boundaries, and mutual NDA before code.", false],
-              ["PHASE 02", "Schema & Design", "Typed APIs, database indexes, RBAC matrix, and UI component blueprints.", false],
-              ["PHASE 03", "Iterative Sprints", "Continuous live previews, strict TypeScript checks, and peer reviews.", false],
-              ["PHASE 04", "QA & Handover", "Playwright E2E validation, telemetry, and 100% repository ownership.", true],
-            ].map(([phase, title, desc, emerald]) => (
-              <StaggerItem key={String(phase)}>
+              ["STEP 01", "Share Requirements", "Tell us your product goals, technical constraints, and compliance needs under mutual NDA.", "crimson"],
+              ["STEP 02", "Meet Your Squad", "We pair you directly with senior full-stack, AI, and cloud engineers matched to your stack.", "indigo"],
+              ["STEP 03", "Build & Ship Sprints", "Rapid typed schemas, continuous live previews, strict TypeScript checks, and weekly demos.", "indigo"],
+              ["STEP 04", "Scale & Own 100% IP", "Playwright E2E validation, telemetry watchdogs, and complete repository ownership.", "emerald"],
+            ].map(([step, title, desc, tone]) => (
+              <StaggerItem key={String(step)}>
                 <div className="h-full rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs">
                   <span
                     className={
-                      emerald
-                        ? "inline-block rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-emerald-700"
-                        : "inline-block rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-indigo-700"
+                      tone === "crimson"
+                        ? "inline-block rounded-full border border-red-200 bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-red-700"
+                        : tone === "emerald"
+                          ? "inline-block rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-emerald-700"
+                          : "inline-block rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-indigo-700"
                     }
                   >
-                    {phase}
+                    {step}
                   </span>
                   <h3 className="mt-4 text-[1.12rem] font-bold text-slate-950">{title}</h3>
                   <p className="mt-2 text-[0.9rem] text-slate-600">{desc}</p>
@@ -731,63 +1003,264 @@ export default async function HomePage() {
             ))}
           </StaggerGroup>
 
-          <div className="mt-7 grid gap-6 md:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-slate-50 p-7">
-              <div>
-                <span className="eyebrow-line">Work &amp; Case Studies</span>
-                <h3 className="mt-3 text-[1.25rem] font-bold text-slate-950">
-                  Architecture Breakdowns &amp; Sample Blueprints
-                </h3>
-                <p className="mt-2 text-[0.92rem] text-slate-600">
-                  Explore deep dives on IndiChat Organization, ServerHeartbeat, GitSQL, and labeled
-                  client SaaS reference stacks.
-                </p>
-                {dbProjects.length > 0 && (
-                  <ul className="mt-4 space-y-2">
-                    {dbProjects.map((proj) => (
-                      <li key={proj.id}>
-                        <Link
-                          href={`/portfolio/${proj.slug}`}
-                          className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:underline"
-                        >
-                          {proj.title}
-                          {proj.isSample && (
-                            <span className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[0.65rem] text-amber-800">
-                              Sample
-                            </span>
-                          )}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-              <Link
-                href="/work"
-                className="mt-6 inline-flex h-9 items-center self-start rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-100"
-              >
-                Browse Work →
-              </Link>
+          <div className="cta-banner-devil mt-8 flex flex-wrap items-center justify-between gap-6 rounded-[24px] p-7 text-white md:p-9">
+            <div>
+              <span className="inline-block rounded-full border border-red-400/40 bg-red-500/15 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-300">
+                48-HOUR SQUAD ALLOCATION
+              </span>
+              <h3 className="mt-3 text-[1.45rem] font-extrabold md:text-[1.85rem]">
+                Ready to Build Without Fear?
+              </h3>
+              <p className="mt-1.5 max-w-[560px] text-[0.95rem] text-slate-300">
+                Bring your hardest product challenge. We&apos;ll scope the architecture and assemble
+                your squad in 48 hours.
+              </p>
             </div>
+            <a
+              href="#inquiry"
+              className="inline-flex h-11 items-center rounded-[11px] bg-gradient-to-r from-red-600 to-red-700 px-6 text-[0.92rem] font-semibold text-white shadow-[0_10px_28px_-6px_rgba(239,68,68,0.55)] transition hover:-translate-y-0.5 hover:brightness-110"
+            >
+              Start Scoping Now →
+            </a>
+          </div>
+        </div>
+      </section>
 
-            <div className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-slate-50 p-7">
-              <div>
-                <span className="eyebrow-line">Engineering Insights</span>
-                <h3 className="mt-3 text-[1.25rem] font-bold text-slate-950">
-                  Technical Perspectives from Our Builders
-                </h3>
-                <p className="mt-2 text-[0.92rem] text-slate-600">
-                  Read technical notes on 5-in-1 E2EE team tooling, Git-native SQL schemas, and
-                  Next.js + MongoDB security.
-                </p>
-              </div>
-              <Link
-                href="/insights"
-                className="mt-6 inline-flex h-9 items-center self-start rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-100"
+      {/* SECTION 08: CASE STUDIES & ARCHITECTURE BLUEPRINTS */}
+      <section id="case-studies" className="bg-slate-50 py-20 md:py-24">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <Reveal>
+              <span className="eyebrow-line">07 // Case Studies &amp; Blueprints</span>
+              <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.6rem]">
+                Real Architecture. Verified Impact.
+              </h2>
+            </Reveal>
+            <Link
+              href="/work"
+              className="inline-flex h-9 items-center self-start rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 transition hover:bg-slate-100"
+            >
+              Explore All Blueprints →
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                tag: "E2EE WORKSPACE",
+                read: "6 min read",
+                title: "IndiChat Organization: Unifying 5 Team Tools in 1 Private App",
+                desc: "Combining channels, huddles, browser video with waiting rooms, live docs/Kanban, and consent-first 12-digit IT help under one E2EE roof.",
+                href: "/indichat-organization",
+                tone: "emerald",
+              },
+              {
+                tag: "DEVTOOLS / SQL",
+                read: "7 min read",
+                title: "GitSQL: PostgreSQL Wire v3.0 Protocol Over GitHub Repositories",
+                desc: "Implementing :5432/:6432 wire compatibility, PR-based schema diffs, and 8-tier RBAC so teams query Git repos like standard Postgres.",
+                href: "/products#git-sql",
+                tone: "indigo",
+              },
+              {
+                tag: "OBSERVABILITY",
+                read: "5 min read",
+                title: "ServerHeartbeat: Multi-Resolver DNS & Self-Hosted Probe Telemetry",
+                desc: "Unified HTTP/TCP/SSL probes, Cloudflare/DigitalOcean/Porkbun DNS automation, and cron watchdogs with sub-40ms check pipelines.",
+                href: "/products#server-heartbeat",
+                tone: "crimson",
+              },
+              {
+                tag: "SAAS BLUEPRINT",
+                read: "8 min read",
+                title: "Multi-Tenant B2B SaaS Reference Stack with Zod & Audit Trails",
+                desc: "A hardened Next.js + MongoDB/PostgreSQL blueprint featuring strict tenant isolation, SHA-256 audit logs, and Playwright CI gates.",
+                href: "/work",
+                tone: "indigo",
+              },
+            ].map((cs) => (
+              <article
+                key={cs.title}
+                className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-7 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300"
               >
-                Read Insights →
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={
+                        cs.tone === "emerald"
+                          ? "rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-emerald-700"
+                          : cs.tone === "crimson"
+                            ? "rounded-full bg-red-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-red-700"
+                            : "rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-indigo-700"
+                      }
+                    >
+                      {cs.tag}
+                    </span>
+                    <span className="font-mono text-[0.72rem] text-slate-500">{cs.read}</span>
+                  </div>
+                  <h3 className="mt-3.5 text-[1.2rem] font-bold text-slate-950">{cs.title}</h3>
+                  <p className="mt-2 text-[0.9rem] text-slate-600">{cs.desc}</p>
+                </div>
+                <Link
+                  href={cs.href}
+                  className="mt-5 inline-flex h-9 items-center self-start rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-100"
+                >
+                  Inspect Case Study →
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          {dbProjects.length > 0 && (
+            <div className="mt-7 rounded-[18px] border border-slate-200 bg-white p-7">
+              <span className="eyebrow-line">Published Portfolio</span>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {dbProjects.map((proj) => (
+                  <Link
+                    key={proj.id}
+                    href={`/portfolio/${proj.slug}`}
+                    className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-indigo-600 hover:border-indigo-300 hover:underline"
+                  >
+                    {proj.title}
+                    {proj.isSample && (
+                      <span className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[0.65rem] text-amber-800">
+                        Sample
+                      </span>
+                    )}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* SECTION 09: DEDICATED REMOTE SQUADS & INQUIRY SCOPING */}
+      <section id="inquiry" className="bg-[#050509] py-20 text-white md:py-24">
+        <div className="mx-auto mb-10 max-w-[1260px] px-6">
+          <div className="flex flex-wrap items-center justify-between gap-7">
+            <div>
+              <span className="eyebrow-line eyebrow-crimson-dark">
+                08 // Dedicated Remote Squads
+              </span>
+              <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-white md:text-[2.5rem]">
+                Build Your Fearless Engineering Team in 48 Hours.
+              </h2>
+              <p className="mt-2.5 max-w-[620px] text-[1rem] text-slate-400">
+                Skip months of recruiting friction. Plug senior full-stack, AI, and cloud builders
+                directly into your Slack, GitHub, and sprint cadence.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex h-11 items-center rounded-[11px] bg-gradient-to-r from-red-600 to-red-700 px-6 text-[0.92rem] font-semibold text-white transition hover:brightness-110"
+            >
+              Open Full Contact Page →
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["48-Hr Fast Onboarding", "Matched with senior builders who ship from week one."],
+              ["NDA Protected Contract", "Mutual confidentiality signed before technical discovery."],
+              ["100% IP-Rights Ownership", "Every line of code, model prompt, and schema is yours."],
+              ["Flexible Engagement", "Dedicated squad, fixed-scope MVP, or architecture sprint."],
+              ["Timezone Compatibility", "Daily overlap for US, EU, UK, and APAC teams."],
+              ["Zero-Fear QA Gates", "Playwright E2E, strict types, and OWASP checks included."],
+            ].map(([title, desc]) => (
+              <div
+                key={title}
+                className="rounded-xl border border-white/10 bg-white/[0.04] p-4"
+              >
+                <strong className="block text-[0.92rem] text-white">{title}</strong>
+                <span className="mt-1 block text-[0.8rem] text-slate-400">{desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <ContactScopingForm source="homepage-inquiry" />
+      </section>
+
+      {/* SECTION 10: FAQ ACCORDION (2-COLUMN STICKY) */}
+      <section id="faq" className="bg-white py-20 md:py-24">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <span className="eyebrow-line eyebrow-crimson">09 // FAQ</span>
+              <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.5rem]">
+                Frequently Asked Questions.
+              </h2>
+              <p className="mt-3 max-w-[420px] text-[0.98rem] text-slate-600">
+                Everything founders and CTOs ask before kicking off a build with InnoDareDevil.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 transition hover:bg-slate-50"
+              >
+                Contact Us to Know More →
               </Link>
             </div>
+            <FaqAccordion items={dbFaqs.length > 0 ? dbFaqs : DEFAULT_FAQS} />
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 11: ENGINEERING INSIGHTS */}
+      <section id="insights" className="bg-slate-50 py-20 md:py-24">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="eyebrow-line">10 // Engineering Insights</span>
+              <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-950 md:text-[2.5rem]">
+                Technical Perspectives From Our Builders.
+              </h2>
+            </div>
+            <Link
+              href="/insights"
+              className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-100"
+            >
+              Read All Insights →
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              {
+                tag: "E2EE WORKSPACE",
+                title: "Why We Built 5 Team Tools Into One E2EE App",
+                desc: "Separating personal chats from work while unifying channels, WebRTC meetings, live docs/Kanban, and consent-first 12-digit IT help.",
+                href: "/insights",
+              },
+              {
+                tag: "DATABASE WIRE",
+                title: "Running PostgreSQL Wire v3.0 Over GitHub Repos",
+                desc: "How GitSQL brings PR-based schema diffs, branch isolation, and 8-tier RBAC to standard :5432/:6432 SQL clients.",
+                href: "/insights",
+              },
+              {
+                tag: "SECURITY & AI",
+                title: "Zero-Fear Production Guardrails for Next.js & RAG",
+                desc: "Why Zod boundary validation, HTTP-only cookies, cited RAG retrieval, and Playwright E2E gates prevent costly regressions.",
+                href: "/insights",
+              },
+            ].map((post) => (
+              <Link
+                key={post.title}
+                href={post.href}
+                className="flex flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300"
+              >
+                <div>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 font-mono text-[0.68rem] font-bold text-slate-700">
+                    {post.tag}
+                  </span>
+                  <h3 className="mt-3.5 text-[1.08rem] font-bold text-slate-950">{post.title}</h3>
+                  <p className="mt-2 text-[0.88rem] text-slate-600">{post.desc}</p>
+                </div>
+                <span className="mt-4 font-mono text-[0.76rem] font-semibold text-indigo-600">
+                  Read Perspective →
+                </span>
+              </Link>
+            ))}
           </div>
 
           {dbTestimonials.length > 0 && (
@@ -795,9 +1268,11 @@ export default async function HomePage() {
               {dbTestimonials.map((t) => (
                 <blockquote
                   key={t.id}
-                  className="rounded-[18px] border border-slate-200 bg-slate-50 p-6"
+                  className="rounded-[18px] border border-slate-200 bg-white p-6"
                 >
-                  <p className="text-[0.94rem] leading-relaxed text-slate-700">&ldquo;{t.quote}&rdquo;</p>
+                  <p className="text-[0.94rem] leading-relaxed text-slate-700">
+                    &ldquo;{t.quote}&rdquo;
+                  </p>
                   <footer className="mt-4 font-mono text-[0.76rem] font-semibold text-slate-900">
                     {t.authorName}
                     {t.authorRole || t.companyName
@@ -808,37 +1283,28 @@ export default async function HomePage() {
               ))}
             </div>
           )}
-
-          {dbFaqs.length > 0 && (
-            <div className="mt-10">
-              <h3 className="mb-4 text-[1.25rem] font-bold text-slate-950">
-                Frequently Asked Questions
-              </h3>
-              <FaqAccordion items={dbFaqs} />
-            </div>
-          )}
         </div>
       </section>
 
-      {/* SECTION 04: CLOSING CTA & INQUIRY SCOPING */}
-      <section id="inquiry" className="bg-[#07090f] py-20 text-white">
-        <div className="mx-auto mb-14 flex max-w-[1260px] flex-wrap items-center justify-between gap-7 px-6">
+      {/* SECTION 12: CLOSING CTA */}
+      <section className="bg-[#07090f] py-20 text-white">
+        <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-7 px-6">
           <div>
-            <span className="eyebrow-line eyebrow-line-dark">04 // Start a Conversation</span>
+            <span className="eyebrow-line eyebrow-crimson-dark">11 // Dare to Build Beyond</span>
             <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-white md:text-[2.5rem]">
               Have an Ambitious Product in Mind?
             </h2>
             <p className="mt-2.5 max-w-[600px] text-[1rem] text-slate-400">
-              Partner with InnoDareDevil for custom software and AI engineering—or bring IndiChat
-              for Organization to your company.
+              Partner with InnoDareDevil for fearless custom software and AI engineering—or bring
+              IndiChat for Organization to your company.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center rounded-[11px] bg-indigo-600 px-6 text-[0.92rem] font-semibold text-white transition hover:bg-indigo-500"
+              className="inline-flex h-11 items-center rounded-[11px] bg-gradient-to-r from-red-600 to-red-700 px-6 text-[0.92rem] font-semibold text-white transition hover:brightness-110"
             >
-              Open Full Contact Page →
+              Start Project Scoping →
             </Link>
             <Link
               href="/about"
@@ -848,7 +1314,6 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <ContactScopingForm source="homepage-inquiry" />
       </section>
     </main>
   );
