@@ -60,9 +60,9 @@ export function LuciferEmbers({ className }: { className?: string }) {
 }
 
 const SIZE_CLASSES = {
-  sm: { box: "h-24 w-24", visage: "h-16 w-16" },
-  md: { box: "h-36 w-36", visage: "h-24 w-24" },
-  lg: { box: "h-44 w-44", visage: "h-32 w-32" },
+  sm: { box: "h-24 w-24", visage: "h-16 w-16", boxPx: 96, visagePx: 64 },
+  md: { box: "h-36 w-36", visage: "h-24 w-24", boxPx: 144, visagePx: 96 },
+  lg: { box: "h-44 w-44", visage: "h-32 w-32", boxPx: 176, visagePx: 128 },
 } as const;
 
 export function LuciferEmblem({
@@ -84,8 +84,9 @@ export function LuciferEmblem({
 
   return (
     <div
+      style={{ width: dims.boxPx, height: dims.boxPx }}
       className={cn(
-        "relative flex items-center justify-center select-none",
+        "relative flex shrink-0 items-center justify-center select-none",
         dims.box,
         className
       )}
@@ -174,6 +175,9 @@ export function LuciferEmblem({
       <motion.svg
         aria-hidden="true"
         viewBox="0 0 160 160"
+        width={dims.visagePx}
+        height={dims.visagePx}
+        style={{ width: dims.visagePx, height: dims.visagePx }}
         animate={{ y: [0, -3, 0, 2, 0] }}
         transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
         className={cn(
