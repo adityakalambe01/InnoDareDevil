@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Clock, Mail, ShieldCheck, Wrench } from "lucide-react";
+import { Clock, Mail, ShieldCheck } from "lucide-react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { LuciferLogoMark, LuciferWordmark } from "@/components/ui/lucifer-brand";
+import { LuciferEmblem } from "@/components/ui/lucifer-emblem";
 
 export function MaintenanceView({
   message = "We are performing scheduled infrastructure upgrades to keep InnoDareDevil fast, secure, and reliable. Thank you for your patience.",
@@ -51,10 +52,8 @@ export function MaintenanceView({
             )}
           </div>
 
-          <div className="mt-7 flex items-start gap-4">
-            <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-red-200 bg-red-50 text-red-600 dark:border-red-500/45/30 dark:bg-red-500/15 dark:text-red-300 sm:flex">
-              <Wrench className="h-5 w-5" />
-            </div>
+          <div className="mt-7 flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+            <LuciferEmblem size="md" showEmbers className="shrink-0" />
             <div>
               <h1 className="text-[2rem] font-extrabold leading-[1.12] tracking-[-0.04em] text-slate-950 dark:text-white sm:text-[2.6rem]">
                 We&apos;ll be right back.

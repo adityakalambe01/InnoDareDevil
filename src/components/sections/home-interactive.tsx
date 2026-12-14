@@ -10,12 +10,12 @@ export function HeroStageWindow() {
   const [tab, setTab] = useState<"services" | "proof">("services");
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-red-500/25 bg-[#0b101b] text-slate-200 shadow-[0_28px_70px_-15px_rgba(9,13,22,0.55)]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0f1524] px-5 py-3.5">
+    <div className="overflow-hidden rounded-[22px] border border-red-500/30 bg-[#0b0408] text-zinc-200 shadow-[0_28px_70px_-15px_rgba(220,38,38,0.28)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-red-500/20 bg-[#14070d] px-5 py-3.5">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
         </div>
         <div className="flex items-center gap-1.5" role="tablist" aria-label="Studio Blueprint Switcher">
           <button
@@ -40,8 +40,8 @@ export function HeroStageWindow() {
             className={cn(
               "rounded-lg px-3 py-1.5 font-mono text-[0.72rem] font-semibold transition",
               tab === "proof"
-                ? "bg-emerald-600 text-white shadow-sm"
-                : "text-slate-400 hover:bg-white/5 hover:text-white"
+                ? "bg-gradient-to-r from-red-600 to-orange-600 text-white shadow-sm"
+                : "text-zinc-400 hover:bg-red-500/10 hover:text-white"
             )}
           >
             Live Proof (4)

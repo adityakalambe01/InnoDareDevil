@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cloud, Code2, Cpu, LayoutGrid, ShieldCheck, Users } from "lucide-react";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
+import { LuciferEmblem } from "@/components/ui/lucifer-emblem";
 import { HeroStageWindow, OrgSimulatorWindow, TechStackTabs } from "@/components/sections/home-interactive";
 import { ContactScopingForm } from "@/components/sections/contact-scoping-form";
 import { FaqAccordion } from "@/components/sections/faq-accordion";
@@ -200,7 +201,24 @@ export default async function HomePage() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <HeroStageWindow />
+              <div className="space-y-4">
+                <div className="lucifer-panel flex items-center gap-4 rounded-[20px] border border-red-200 bg-white/90 px-5 py-3.5 shadow-xs dark:border-red-500/30 dark:bg-[#0b0408]/95">
+                  <LuciferEmblem size="sm" showEmbers className="shrink-0" />
+                  <div className="min-w-0">
+                    <div className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-red-600 dark:text-orange-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-pulse" />
+                      Lucifer Core · Live Engine
+                    </div>
+                    <div className="mt-0.5 text-[1.02rem] font-extrabold tracking-tight text-slate-950 dark:text-white">
+                      Fearless Engineering Without Compromise
+                    </div>
+                    <p className="mt-0.5 text-[0.78rem] text-slate-600 dark:text-zinc-400">
+                      4 live platforms · E2EE workspaces · Zero-trust architecture
+                    </p>
+                  </div>
+                </div>
+                <HeroStageWindow />
+              </div>
             </Reveal>
           </div>
 

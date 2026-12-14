@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LuciferLogoMark, LuciferWordmark } from "@/components/ui/lucifer-brand";
+import { LuciferEmblem } from "@/components/ui/lucifer-emblem";
 
 export default function NotFound() {
   return (
@@ -28,10 +29,12 @@ export default function NotFound() {
       </svg>
 
       <div className="relative z-10 flex max-w-lg flex-col items-center">
-        <div className="mb-6 flex items-center gap-2.5">
-          <LuciferLogoMark className="h-10 w-10 rounded-xl" />
+        <div className="mb-4 flex items-center gap-2.5">
+          <LuciferLogoMark className="h-9 w-9 rounded-xl" />
           <LuciferWordmark className="text-lg" />
         </div>
+
+        <LuciferEmblem size="md" showEmbers className="mb-4" />
 
         <span className="inline-flex items-center gap-2 rounded-full border border-red-300 bg-red-50 px-3.5 py-1 font-mono text-[0.72rem] font-bold uppercase tracking-[0.18em] text-red-700 dark:border-red-500/35 dark:bg-red-500/15 dark:text-red-300">
           <span className="h-1.5 w-1.5 rounded-full bg-orange-400 animate-pulse" />
