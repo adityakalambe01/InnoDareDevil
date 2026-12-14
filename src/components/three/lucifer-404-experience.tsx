@@ -30,6 +30,8 @@ export function Lucifer404Experience() {
 
   const handleDescendIntoHell = useCallback(() => {
     setAbyssMessage(true);
+    audioRef.current?.triggerHellRoar();
+    audioRef.current?.triggerWingSpread();
     audioRef.current?.triggerShockwave();
     audioRef.current?.triggerThunder();
   }, []);
@@ -91,9 +93,23 @@ export function Lucifer404Experience() {
           <LuciferWordmark className="text-lg text-slate-950 dark:text-white" />
         </Link>
 
-        <LuciferEmblem size="md" showEmbers className="mb-3" />
+        <div
+          onClick={handleDescendIntoHell}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") handleDescendIntoHell();
+          }}
+          aria-label="Summon Lucifer roar"
+          className="cursor-pointer"
+        >
+          <LuciferEmblem size="md" showEmbers className="mb-3" />
+        </div>
 
-        <div className="bg-gradient-to-b from-red-600 via-red-500 to-amber-500 bg-clip-text font-mono text-[5.2rem] font-black leading-none tracking-[-0.06em] text-transparent drop-shadow-[0_0_32px_rgba(220,38,38,0.45)] dark:from-white dark:via-red-300 dark:to-red-700 sm:text-[7rem]">
+        <div
+          style={{ fontSize: "clamp(4.5rem, 12vw, 7.5rem)" }}
+          className="bg-gradient-to-b from-red-600 via-red-500 to-amber-500 bg-clip-text font-mono font-black leading-none tracking-[-0.06em] text-transparent drop-shadow-[0_0_32px_rgba(220,38,38,0.55)] dark:from-white dark:via-red-300 dark:to-red-700"
+        >
           404
         </div>
 
@@ -132,7 +148,7 @@ export function Lucifer404Experience() {
           <button
             type="button"
             onClick={handleDescendIntoHell}
-            className="inline-flex h-12 items-center rounded-[12px] border border-red-300 bg-white px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-red-700 transition hover:-translate-y-0.5 hover:border-red-500 hover:bg-red-50 dark:border-red-500/45 dark:bg-black/65 dark:text-red-200 dark:backdrop-blur-md dark:hover:border-red-400 dark:hover:bg-red-950/60 dark:hover:text-white"
+            className="inline-flex h-12 items-center rounded-[12px] border border-red-500/50 bg-[#12060a] px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-red-200 shadow-[0_0_20px_rgba(220,38,38,0.2)] transition hover:-translate-y-0.5 hover:border-red-400 hover:bg-red-950/70 hover:text-white"
           >
             DESCEND INTO HELL
           </button>
