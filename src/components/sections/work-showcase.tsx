@@ -49,8 +49,8 @@ export function WorkCaseFrame() {
             className={cn(
               "rounded-xl px-4 py-2 font-mono text-[0.78rem] font-semibold transition",
               active === t.id
-                ? "bg-slate-950 text-white shadow-xs dark:bg-red-600 dark:text-white"
-                : "text-slate-600 hover:bg-white hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                ? "bg-gradient-to-r from-red-600 to-orange-600 text-white shadow-[0_0_14px_rgba(220,38,38,0.35)]"
+                : "text-slate-600 hover:bg-red-50 hover:text-red-700 dark:text-zinc-300 dark:hover:bg-red-500/10 dark:hover:text-white"
             )}
           >
             {t.label}
@@ -68,14 +68,14 @@ export function WorkCaseFrame() {
             className="grid lg:grid-cols-2"
           >
             <div className="p-8">
-              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-emerald-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-red-300/80 bg-red-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-700 dark:border-red-500/35 dark:bg-red-500/15 dark:text-red-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-pulse dark:bg-orange-400" />
                 LIVE PRODUCT · FLAGSHIP
               </span>
               <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950 dark:text-white">
                 Unifying 5 Organization Tools in One E2EE Hub
               </h3>
-              <p className="mt-3 text-[0.94rem] leading-relaxed text-slate-600 dark:text-slate-400">
+              <p className="mt-3 text-[0.94rem] leading-relaxed text-slate-600 dark:text-zinc-400">
                 Conserves team velocity and privacy by merging Channels &amp; Huddles, Browser Video
                 Meetings, Shared Docs &amp; Kanban Boards, and Consent-First 12-Digit Screen Help
                 inside one workspace isolated from personal chats.
@@ -83,7 +83,7 @@ export function WorkCaseFrame() {
               <div className="mt-6 flex flex-wrap gap-2.5">
                 <Link
                   href="/indichat-organization"
-                  className="inline-flex h-9 items-center rounded-lg bg-emerald-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-emerald-700"
+                  className="inline-flex h-9 items-center rounded-lg bg-gradient-to-r from-red-600 to-orange-600 px-4 text-[0.84rem] font-semibold text-white shadow-[0_0_16px_rgba(220,38,38,0.3)] transition hover:from-red-500 hover:to-orange-500"
                 >
                   Inspect Suite Page →
                 </Link>
@@ -91,18 +91,18 @@ export function WorkCaseFrame() {
                   href="https://www.indichat.info/organization"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10"
+                  className="inline-flex h-9 items-center rounded-lg border border-red-200 bg-white px-4 text-[0.84rem] font-semibold text-red-700 transition hover:bg-red-50 dark:border-red-500/25 dark:bg-[#12060a] dark:text-zinc-100 dark:hover:border-red-500/50 dark:hover:bg-red-950/40"
                 >
                   Live URL ↗
                 </a>
               </div>
             </div>
-            <div className="bg-[#090d16] p-8 text-slate-200">
-              <div className="eyebrow-line eyebrow-line-dark text-emerald-400">TOPOLOGY NOTES</div>
-              <div className="mt-4 grid gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 font-mono text-[0.8rem]">
-                <div><strong className="text-emerald-300">Meetings:</strong> Browser guest link → Host Waiting Room → Admit</div>
-                <div><strong className="text-emerald-300">IT Help:</strong> 12-digit code → Explicit Approve → 1-tap exit</div>
-                <div><strong className="text-emerald-300">Rollout:</strong> Web Live · Desktop/Mobile in dev · Recaps upcoming</div>
+            <div className="bg-[#0b0408] p-8 text-zinc-200">
+              <div className="eyebrow-line eyebrow-crimson-dark">TOPOLOGY NOTES</div>
+              <div className="mt-4 grid gap-3 rounded-xl border border-red-500/20 bg-[#14070d]/90 p-4 font-mono text-[0.8rem]">
+                <div><strong className="text-orange-300">Meetings:</strong> Browser guest link → Host Waiting Room → Admit</div>
+                <div><strong className="text-orange-300">IT Help:</strong> 12-digit code → Explicit Approve → 1-tap exit</div>
+                <div><strong className="text-orange-300">Rollout:</strong> Web Live · Desktop/Mobile in dev · Recaps upcoming</div>
               </div>
             </div>
           </motion.div>
@@ -137,12 +137,12 @@ export function WorkCaseFrame() {
                 Open ServerHeartbeat ↗
               </a>
             </div>
-            <div className="bg-[#090d16] p-8 text-slate-200">
-              <div className="eyebrow-line eyebrow-line-dark">TOPOLOGY NOTES</div>
-              <div className="mt-4 grid gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 font-mono text-[0.8rem]">
-                <div><strong className="text-sky-300">Probes:</strong> HTTP · TCP · SSL · /health JSON dependency checks</div>
-                <div><strong className="text-sky-300">Config:</strong> Declarative heartbeat.yaml + Prometheus /metrics</div>
-                <div><strong className="text-sky-300">Mobile:</strong> Self-hosted APK / IPA OTA release distribution</div>
+            <div className="bg-[#0b0408] p-8 text-zinc-200">
+              <div className="eyebrow-line eyebrow-crimson-dark">TOPOLOGY NOTES</div>
+              <div className="mt-4 grid gap-3 rounded-xl border border-red-500/20 bg-[#14070d]/90 p-4 font-mono text-[0.8rem]">
+                <div><strong className="text-orange-300">Probes:</strong> HTTP · TCP · SSL · /health JSON dependency checks</div>
+                <div><strong className="text-orange-300">Config:</strong> Declarative heartbeat.yaml + Prometheus /metrics</div>
+                <div><strong className="text-orange-300">Mobile:</strong> Self-hosted APK / IPA OTA release distribution</div>
               </div>
             </div>
           </motion.div>
@@ -157,7 +157,7 @@ export function WorkCaseFrame() {
             className="grid lg:grid-cols-2"
           >
             <div className="p-8">
-              <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-emerald-700">
+              <span className="inline-block rounded-full border border-red-300/80 bg-red-50 px-3 py-1 font-mono text-[0.7rem] font-bold text-red-700 dark:border-red-500/35 dark:bg-red-500/15 dark:text-red-300">
                 LIVE PRODUCT · DATA INFRA
               </span>
               <h3 className="mt-4 text-[1.5rem] font-bold text-slate-950 dark:text-white">
@@ -177,12 +177,12 @@ export function WorkCaseFrame() {
                 Open GitSQL ↗
               </a>
             </div>
-            <div className="bg-[#090d16] p-8 text-slate-200">
-              <div className="eyebrow-line eyebrow-line-dark text-emerald-400">TOPOLOGY NOTES</div>
-              <div className="mt-4 grid gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 font-mono text-[0.8rem]">
-                <div><strong className="text-emerald-300">Security:</strong> 8-tier RBAC + SHA-256 tamper-evident audit chain</div>
-                <div><strong className="text-emerald-300">Branching:</strong> Three-way schema PR conflict detection</div>
-                <div><strong className="text-emerald-300">Deploy:</strong> Managed, Docker/K8s, or Air-Gapped On-Premise</div>
+            <div className="bg-[#0b0408] p-8 text-zinc-200">
+              <div className="eyebrow-line eyebrow-crimson-dark">TOPOLOGY NOTES</div>
+              <div className="mt-4 grid gap-3 rounded-xl border border-red-500/20 bg-[#14070d]/90 p-4 font-mono text-[0.8rem]">
+                <div><strong className="text-orange-300">Security:</strong> 8-tier RBAC + SHA-256 tamper-evident audit chain</div>
+                <div><strong className="text-orange-300">Branching:</strong> Three-way schema PR conflict detection</div>
+                <div><strong className="text-orange-300">Deploy:</strong> Managed, Docker/K8s, or Air-Gapped On-Premise</div>
               </div>
             </div>
           </motion.div>

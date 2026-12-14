@@ -55,23 +55,23 @@ export default async function ProductsPage() {
 
   return (
     <main id="top" className="flex-1">
-      {/* Dark Page Hero */}
-      <section className="lucifer-hero-glow bg-[#050205] py-16 text-white md:py-22">
+      {/* Lucifer Page Hero */}
+      <section className="lucifer-hero-glow border-b border-red-200/70 bg-gradient-to-b from-white to-red-50/30 py-16 text-slate-950 dark:bg-[#050205] dark:text-white md:py-22">
         <div className="mx-auto max-w-[1260px] px-6">
-          <nav className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-400" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-white">Home</Link>
+          <nav className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-500 dark:text-zinc-400" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-slate-950 dark:hover:text-white">Home</Link>
             <span>/</span>
-            <span className="text-slate-200">Products</span>
+            <span className="text-slate-900 dark:text-zinc-200">Products</span>
           </nav>
-          <span className="eyebrow-line eyebrow-line-dark">01 // Live In-House Platforms</span>
-          <h1 className="mt-3 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-white md:text-[3.5rem]">
+          <span className="eyebrow-line eyebrow-crimson">01 // Live In-House Platforms</span>
+          <h1 className="mt-3 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-slate-950 dark:text-white md:text-[3.5rem]">
             Products Built &amp;
             <br />
-            <span className="bg-gradient-to-r from-red-400 via-orange-400 to-amber-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
               Shipped In-House.
             </span>
           </h1>
-          <p className="mt-4 max-w-[680px] text-[1.04rem] leading-relaxed text-slate-400">
+          <p className="mt-4 max-w-[680px] text-[1.04rem] leading-relaxed text-slate-600 dark:text-zinc-300">
             Our four live platforms serve as real-world proof of InnoDareDevil&apos;s product
             architecture—spanning E2EE company collaboration, consumer messaging, infrastructure
             telemetry, and GitHub-backed SQL databases.

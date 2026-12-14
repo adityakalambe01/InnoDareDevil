@@ -32,31 +32,31 @@ const ORG_FAQS = [
 export default function IndiChatOrganizationPage() {
   return (
     <main id="top" className="flex-1">
-      {/* Dark Hero */}
-      <section className="lucifer-hero-glow bg-[#050205] py-16 text-white md:py-24">
+      {/* Lucifer Hero */}
+      <section className="lucifer-hero-glow border-b border-red-200/70 bg-gradient-to-b from-white to-red-50/30 py-16 text-slate-950 dark:bg-[#050205] dark:text-white md:py-24">
         <div className="mx-auto max-w-[1260px] px-6">
-          <nav className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-400" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-white">Home</Link>
+          <nav className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-500 dark:text-zinc-400" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-slate-950 dark:hover:text-white">Home</Link>
             <span>/</span>
-            <Link href="/products" className="hover:text-white">Products</Link>
+            <Link href="/products" className="hover:text-slate-950 dark:hover:text-white">Products</Link>
             <span>/</span>
-            <span className="text-slate-200">IndiChat for Organization</span>
+            <span className="text-slate-900 dark:text-zinc-200">IndiChat for Organization</span>
           </nav>
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1 font-mono text-[0.72rem] font-semibold text-emerald-300">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-red-300 bg-red-50 px-3.5 py-1 font-mono text-[0.72rem] font-semibold text-red-700 dark:border-red-500/35 dark:bg-red-500/15 dark:text-red-300">
+            <span className="h-2 w-2 rounded-full bg-orange-500 animate-pulse dark:bg-orange-400" />
             FLAGSHIP HIGHLIGHT // https://www.indichat.info/organization
           </span>
 
-          <h1 className="mt-5 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-white md:text-[3.5rem]">
+          <h1 className="mt-5 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-slate-950 dark:text-white md:text-[3.5rem]">
             Everything Your Team Needs
             <br />
             in{" "}
-            <span className="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-orange-400 dark:to-amber-300">
               One Private App.
             </span>
           </h1>
-          <p className="mt-5 max-w-[680px] text-[1.05rem] leading-relaxed text-slate-400">
+          <p className="mt-5 max-w-[680px] text-[1.05rem] leading-relaxed text-slate-600 dark:text-zinc-300">
             Instead of paying for and switching between separate chat, voice, video meeting,
             document, task, and remote IT help tools, IndiChat for Organization brings your whole
             company together inside one clean, ad-free E2EE workspace.
@@ -67,7 +67,7 @@ export default function IndiChatOrganizationPage() {
               href="https://www.indichat.info/organization"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center rounded-[11px] bg-emerald-600 px-5 text-[0.92rem] font-semibold text-white hover:bg-emerald-500"
+              className="inline-flex h-11 items-center rounded-[11px] bg-gradient-to-r from-red-600 to-orange-600 px-5 text-[0.92rem] font-semibold text-white shadow-[0_0_20px_rgba(220,38,38,0.35)] transition hover:from-red-500 hover:to-orange-500"
             >
               Visit indichat.info/organization ↗
             </a>
@@ -75,13 +75,13 @@ export default function IndiChatOrganizationPage() {
               href="https://www.indichat.info/demo"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center rounded-[11px] border border-white/20 bg-white/5 px-5 text-[0.92rem] font-semibold text-white hover:bg-white/10"
+              className="inline-flex h-11 items-center rounded-[11px] border border-red-200 bg-white px-5 text-[0.92rem] font-semibold text-red-700 transition hover:bg-red-50 dark:border-red-500/30 dark:bg-[#12060a] dark:text-white dark:hover:border-red-500/60 dark:hover:bg-red-950/40"
             >
               Try Interactive Demo ↗
             </a>
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center rounded-[11px] bg-red-600 px-5 text-[0.92rem] font-semibold text-white hover:bg-red-500"
+              className="inline-flex h-11 items-center rounded-[11px] bg-red-600 px-5 text-[0.92rem] font-semibold text-white transition hover:bg-red-500"
             >
               Inquire About Team Rollout →
             </Link>
@@ -96,11 +96,13 @@ export default function IndiChatOrganizationPage() {
             ].map(([num, title, sub]) => (
               <div
                 key={title}
-                className="rounded-[18px] border border-red-500/20 bg-[#0b0408] p-5"
+                className="lucifer-panel rounded-[18px] border border-red-200 bg-white p-5 dark:border-red-500/25"
               >
-                <div className="text-[1.65rem] font-bold text-emerald-400">{num}</div>
-                <div className="mt-1 text-[0.92rem] font-semibold text-white">{title}</div>
-                <div className="text-[0.78rem] text-slate-400">{sub}</div>
+                <div className="bg-gradient-to-r from-red-600 to-orange-500 bg-clip-text text-[1.65rem] font-bold text-transparent dark:from-red-400 dark:to-amber-300">
+                  {num}
+                </div>
+                <div className="mt-1 text-[0.92rem] font-semibold text-slate-950 dark:text-white">{title}</div>
+                <div className="text-[0.78rem] text-slate-600 dark:text-zinc-400">{sub}</div>
               </div>
             ))}
           </div>
@@ -112,7 +114,7 @@ export default function IndiChatOrganizationPage() {
         <div className="mx-auto max-w-[1260px] px-6">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
-              <span className="eyebrow-line text-emerald-600">
+              <span className="eyebrow-line eyebrow-crimson">
                 01 // Interactive Suite Walkthrough
               </span>
               <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 md:text-[2.5rem]">
@@ -126,10 +128,10 @@ export default function IndiChatOrganizationPage() {
           </div>
 
           <Reveal className="mt-10">
-            <div className="rounded-[24px] border border-emerald-500/30 bg-gradient-to-br from-[#0c141d] via-[#0a0f18] to-[#081512] p-6 text-white md:p-10">
+            <div className="rounded-[24px] border border-red-200 bg-gradient-to-br from-[#fff5f5] via-white to-[#fff7ed] p-6 text-slate-950 shadow-[0_18px_45px_-20px_rgba(220,38,38,0.2)] dark:border-red-500/35 dark:bg-[radial-gradient(ellipse_60%_70%_at_90%_20%,rgba(220,38,38,0.22),transparent_65%),linear-gradient(135deg,#0b0408_0%,#15060c_55%,#090306_100%)] dark:text-white dark:shadow-[0_0_45px_rgba(220,38,38,0.16)] md:p-10">
               <div className="grid items-start gap-8 lg:grid-cols-2">
                 <div className="grid gap-3">
-                  <h3 className="mb-1 text-[1.2rem] font-bold text-white">
+                  <h3 className="mb-1 text-[1.2rem] font-bold text-slate-950 dark:text-white">
                     Five Tools Replaced Inside One App
                   </h3>
                   {[
@@ -141,14 +143,14 @@ export default function IndiChatOrganizationPage() {
                   ].map(([num, title, desc]) => (
                     <div
                       key={num}
-                      className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3"
+                      className="flex items-start gap-3 rounded-xl border border-red-200/70 bg-white/80 px-4 py-3 dark:border-red-500/20 dark:bg-[#14070d]/90"
                     >
-                      <span className="font-mono text-[0.82rem] font-bold text-emerald-400">
+                      <span className="font-mono text-[0.82rem] font-bold text-red-600 dark:text-orange-400">
                         {num}
                       </span>
                       <div>
-                        <strong className="text-[0.92rem] text-white">{title}</strong>
-                        <div className="mt-0.5 text-[0.8rem] text-slate-400">{desc}</div>
+                        <strong className="text-[0.92rem] text-slate-950 dark:text-white">{title}</strong>
+                        <div className="mt-0.5 text-[0.8rem] text-slate-600 dark:text-zinc-400">{desc}</div>
                       </div>
                     </div>
                   ))}
@@ -164,7 +166,7 @@ export default function IndiChatOrganizationPage() {
       {/* Honest Rollout Status */}
       <section className="bg-slate-50 py-20">
         <div className="mx-auto max-w-[1260px] px-6">
-          <span className="eyebrow-line text-emerald-600">02 // Honest Rollout Status</span>
+          <span className="eyebrow-line eyebrow-crimson">02 // Honest Rollout Status</span>
           <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 md:text-[2.5rem]">
             Available Today vs. Active Roadmap.
           </h2>

@@ -205,28 +205,28 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
               layout
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col justify-between rounded-[20px] border border-slate-200 bg-white p-7 shadow-xs dark:border-red-500/20 dark:bg-[#0b0408]"
+              className="lucifer-panel flex flex-col justify-between rounded-[20px] border border-red-200 bg-white p-7 shadow-xs dark:border-red-500/20 dark:bg-[#0b0408]"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
                     className={cn(
-                      "inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[0.7rem] font-bold uppercase",
+                      "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[0.7rem] font-bold uppercase",
                       p.lifecycleStatus === "live"
-                        ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-                        : "bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300"
+                        ? "border-red-300/80 bg-red-50 text-red-700 dark:border-red-500/35 dark:bg-red-500/15 dark:text-red-300"
+                        : "border-orange-300/80 bg-orange-50 text-orange-700 dark:border-orange-500/35 dark:bg-orange-500/15 dark:text-orange-300"
                     )}
                   >
                     {p.lifecycleStatus === "live" && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-pulse dark:bg-orange-400" />
                     )}
                     {p.featured ? "FLAGSHIP · " : ""}
                     {p.lifecycleStatus}
                   </span>
-                  <span className="font-mono text-[0.72rem] text-slate-500 dark:text-slate-400">{p.categoryLabel}</span>
+                  <span className="font-mono text-[0.72rem] text-slate-500 dark:text-zinc-400">{p.categoryLabel}</span>
                 </div>
                 <h3 className="mt-4 text-[1.4rem] font-bold text-slate-950 dark:text-white">{p.name}</h3>
-                <p className="mt-2.5 text-[0.93rem] text-slate-600 dark:text-slate-400">{p.summary}</p>
+                <p className="mt-2.5 text-[0.93rem] text-slate-600 dark:text-zinc-400">{p.summary}</p>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-2.5">
@@ -239,9 +239,9 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
                       : `/products#${p.slug}`
                   }
                   className={cn(
-                    "inline-flex h-9 items-center rounded-lg px-4 text-[0.84rem] font-semibold text-white",
+                    "inline-flex h-9 items-center rounded-lg px-4 text-[0.84rem] font-semibold text-white transition",
                     p.featured
-                      ? "bg-emerald-600 hover:bg-emerald-700"
+                      ? "bg-gradient-to-r from-red-600 to-orange-600 shadow-[0_0_16px_rgba(220,38,38,0.3)] hover:from-red-500 hover:to-orange-500"
                       : "bg-red-600 hover:bg-red-500"
                   )}
                 >
@@ -252,7 +252,7 @@ export function ProductsCatalog({ dbProducts }: { dbProducts?: PublicProductCard
                     href={p.productUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10"
+                    className="inline-flex h-9 items-center rounded-lg border border-red-200 bg-white px-4 text-[0.84rem] font-semibold text-red-700 transition hover:bg-red-50 dark:border-red-500/25 dark:bg-[#12060a] dark:text-zinc-100 dark:hover:border-red-500/50 dark:hover:bg-red-950/40"
                   >
                     Launch Live App ↗
                   </a>

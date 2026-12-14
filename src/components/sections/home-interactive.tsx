@@ -244,12 +244,12 @@ export function OrgSimulatorWindow() {
   const [tab, setTab] = useState<(typeof ORG_TABS)[number]["id"]>("channels");
 
   return (
-    <div className="overflow-hidden rounded-[20px] border border-emerald-400/35 bg-[#0a0f1a] text-slate-200 shadow-2xl">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0e1523] px-4 py-3">
+    <div className="overflow-hidden rounded-[20px] border border-red-500/35 bg-[#0b0408] text-zinc-200 shadow-[0_18px_45px_-18px_rgba(220,38,38,0.35)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-red-500/20 bg-[#14070d] px-4 py-3">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
         </div>
         <div className="flex flex-wrap gap-1" role="tablist" aria-label="IndiChat Organization Interactive Modules">
           {ORG_TABS.map((t) => (
@@ -262,8 +262,8 @@ export function OrgSimulatorWindow() {
               className={cn(
                 "rounded-lg px-2.5 py-1.5 font-mono text-[0.7rem] font-semibold transition",
                 tab === t.id
-                  ? "bg-emerald-600 text-white"
-                  : "text-slate-400 hover:bg-white/5 hover:text-white"
+                  ? "bg-gradient-to-r from-red-600 to-orange-600 text-white shadow-[0_0_12px_rgba(220,38,38,0.4)]"
+                  : "text-zinc-400 hover:bg-red-500/10 hover:text-white"
               )}
             >
               {t.label}
@@ -283,30 +283,30 @@ export function OrgSimulatorWindow() {
               transition={{ duration: 0.16 }}
               className="grid gap-3 sm:grid-cols-[130px_1fr]"
             >
-              <div className="border-white/10 pr-3 text-[0.78rem] sm:border-r">
-                <div className="mb-2 font-mono text-[0.68rem] text-slate-400">WORK ROOMS</div>
-                <div className="rounded-md bg-emerald-500/15 px-2.5 py-1.5 font-semibold text-emerald-300">
+              <div className="border-red-500/20 pr-3 text-[0.78rem] sm:border-r">
+                <div className="mb-2 font-mono text-[0.68rem] text-zinc-400">WORK ROOMS</div>
+                <div className="rounded-md bg-red-500/20 px-2.5 py-1.5 font-semibold text-red-300">
                   # product-launch
                 </div>
-                <div className="px-2.5 py-1.5 text-slate-400"># design-review</div>
-                <div className="px-2.5 py-1.5 text-slate-400"># customer-care</div>
-                <div className="mt-3 rounded-md border border-dashed border-white/15 px-2.5 py-1.5 text-[0.7rem] text-slate-400">
+                <div className="px-2.5 py-1.5 text-zinc-400"># design-review</div>
+                <div className="px-2.5 py-1.5 text-zinc-400"># customer-care</div>
+                <div className="mt-3 rounded-md border border-dashed border-red-500/25 px-2.5 py-1.5 text-[0.7rem] text-zinc-400">
                   Personal Split 🔒
                 </div>
               </div>
               <div className="grid gap-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <strong className="text-[0.9rem] text-white">#product-launch</strong>
-                  <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold text-emerald-300">
+                  <span className="rounded-full border border-orange-400/35 bg-red-500/15 px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold text-orange-300">
                     ● Huddle Live (4)
                   </span>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-[0.83rem]">
-                  <strong className="text-emerald-300">Design Lead:</strong> Uploaded Q4 rollout
-                  specs and pinned checklist. <span className="text-slate-400">· 3 replies</span>
+                <div className="rounded-xl border border-red-500/20 bg-[#14070d]/90 p-3 text-[0.83rem]">
+                  <strong className="text-orange-300">Design Lead:</strong> Uploaded Q4 rollout
+                  specs and pinned checklist. <span className="text-zinc-400">· 3 replies</span>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-[0.83rem]">
-                  <strong className="text-sky-300">Platform Eng:</strong> Waiting rooms &amp;
+                <div className="rounded-xl border border-red-500/20 bg-[#14070d]/90 p-3 text-[0.83rem]">
+                  <strong className="text-red-300">Platform Eng:</strong> Waiting rooms &amp;
                   captions verified. Dropping into the channel audio huddle now.
                 </div>
               </div>
