@@ -1,70 +1,172 @@
-import { Badge } from "@/components/ui/badge";
-import { ContentCard } from "@/components/sections/content-card";
-import { PageHeading } from "@/components/sections/page-heading";
-import { SearchField } from "@/components/ui/search-field";
-import { Pagination } from "@/components/ui/pagination";
-import { EmptyState } from "@/components/ui/states";
-import { listActiveProductCategories, listPublishedProducts } from "@/features/public-content/queries";
-import { pageCount } from "@/lib/pagination";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Reveal } from "@/components/motion/reveal";
+import { ProductsCatalog } from "@/components/sections/products-catalog";
 
-type SearchParams = Record<string, string | string[] | undefined>;
-const labels: Record<string, string> = {
-  concept: "Concept",
-  "in-development": "In Development",
-  upcoming: "Upcoming",
-  beta: "Beta",
-  live: "Live",
-  discontinued: "Discontinued",
+export const metadata: Metadata = {
+  title: "Products Portfolio",
+  description:
+    "Explore InnoDareDevil's live product suite: IndiChat for Organization (flagship highlight), IndiChat, ServerHeartbeat, and GitSQL.",
 };
 
-function first(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value;
-}
+const SUITE_MODULES = [
+  ["01. Channels & Huddles", "Topic rooms + instant audio"],
+  ["02. Video Meetings", "Waiting rooms & captions"],
+  ["03. Docs & Boards", "Live co-editing & Kanban"],
+  ["04. Remote Help", "12-digit consent codes"],
+  ["05. Company Safety", "1-click device sign-out"],
+  ["06. Future Roadmap", "Native apps & recaps"],
+];
 
-function safePage(value: string | undefined) {
-  return value && /^\d+$/.test(value) && Number(value) <= 10_000 ? Number(value) : 1;
-}
+const GITSQL_PLANS = [
+  ["Developer Free", "$0/mo", "Up to 3", "5 GB", "3 seats · Full SQL editor & schema branching"],
+  ["Pro Cloud", "$29/mo", "Up to 15", "100 GB + snapshots", "15 seats · 8-tier RBAC, Wire bridge & TLS"],
+  ["Team Scale", "$99/mo", "Up to 50", "500 GB + SQL backups", "50 seats · Custom RBAC, SHA-256 audit chain & webhooks"],
+  ["Enterprise Dedicated", "$499/mo", "Up to 250", "2 TB dedicated", "250 seats · TOTP MFA, IP allowlist & custom SLAs"],
+];
 
-export const metadata = { title: "Products", description: "Explore InnoDareDevil products and digital platforms." };
-
-export default async function ProductsPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const params = await searchParams;
-  const q = first(params.q)?.slice(0, 100) ?? "";
-  const category = first(params.category)?.slice(0, 120) ?? "";
-  const page = safePage(first(params.page));
-  const [data, categories] = await Promise.all([
-    listPublishedProducts({ page, limit: 12, q, category }),
-    listActiveProductCategories(),
-  ]);
-
+export default function ProductsPage() {
   return (
-    <main className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <PageHeading eyebrow="Products" title="Ideas taking product form." description="Browse offerings by their real development stage. Concept and in-development products are clearly labeled." />
-      <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-white/45">{data.total} published {data.total === 1 ? "product" : "products"}</p>
-        <SearchField action="/products" query={q} placeholder="Search products" />
-      </div>
-      <nav aria-label="Filter products by category" className="mt-5 flex flex-wrap gap-2">
-        <a className={`rounded-full border px-3 py-1.5 text-sm ${!category ? "border-violet-300/50 bg-violet-300/10 text-white" : "border-white/10 text-white/60 hover:text-white"}`} href={`/products${q ? `?q=${encodeURIComponent(q)}` : ""}`}>All products</a>
-        {categories.map((item) => <a className={`rounded-full border px-3 py-1.5 text-sm ${category === item.slug ? "border-violet-300/50 bg-violet-300/10 text-white" : "border-white/10 text-white/60 hover:text-white"}`} href={`/products?category=${encodeURIComponent(item.slug)}${q ? `&q=${encodeURIComponent(q)}` : ""}`} key={item.id}>{item.name}</a>)}
-      </nav>
-      {data.items.length ? (
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.items.map((product) => (
-            <ContentCard
-              badge={<Badge tone={product.lifecycleStatus === "live" ? "green" : product.lifecycleStatus === "beta" ? "blue" : "amber"}>{labels[product.lifecycleStatus] ?? product.lifecycleStatus}</Badge>}
-              href={`/products/${product.slug}`}
-              key={product._id.toString()}
-              title={product.name}
-            >
-              {product.summary}
-            </ContentCard>
-          ))}
+    <main id="top" className="flex-1">
+      {/* Dark Page Hero */}
+      <section className="bg-[#07090f] py-16 text-white md:py-22">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <nav className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-400" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-white">Home</Link>
+            <span>/</span>
+            <span className="text-slate-200">Products</span>
+          </nav>
+          <span className="eyebrow-line eyebrow-line-dark">01 // Live In-House Platforms</span>
+          <h1 className="mt-3 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-white md:text-[3.5rem]">
+            Products Built &amp;
+            <br />
+            <span className="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">
+              Shipped In-House.
+            </span>
+          </h1>
+          <p className="mt-4 max-w-[680px] text-[1.04rem] leading-relaxed text-slate-400">
+            Our four live platforms serve as real-world proof of InnoDareDevil&apos;s product
+            architecture—spanning E2EE company collaboration, consumer messaging, infrastructure
+            telemetry, and GitHub-backed SQL databases.
+          </p>
         </div>
-      ) : (
-        <div className="mt-8"><EmptyState title={q ? "No products match that search" : "Products are being prepared"} description={q ? "Try a broader term." : "Published product details will appear here, with their development status."} /></div>
-      )}
-      <div className="mt-10"><Pagination currentPage={page} totalPages={pageCount(data.total, data.limit)} hrefForPage={(nextPage) => `/products?page=${nextPage}&q=${encodeURIComponent(q)}${category ? `&category=${encodeURIComponent(category)}` : ""}`} /></div>
+      </section>
+
+      {/* Flagship Spotlight Banner */}
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <Reveal>
+            <div className="rounded-[24px] border border-emerald-500/30 bg-gradient-to-br from-[#0b131d] via-[#0a0f18] to-[#081512] p-7 text-white md:p-10">
+              <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 font-mono text-[0.7rem] font-semibold text-emerald-300">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                    FLAGSHIP HIGHLIGHT · LIVE ON WEB + ACTIVE ROADMAP
+                  </span>
+                  <h2 className="mt-4 text-[1.9rem] font-bold md:text-[2.3rem]">
+                    IndiChat for Organization
+                  </h2>
+                  <p className="mt-3 text-[0.95rem] leading-[1.7] text-slate-300">
+                    One private app unifying five workplace tools:{" "}
+                    <strong className="text-white">Channels &amp; 1-Click Voice Huddles</strong>,{" "}
+                    <strong className="text-white">Browser Video Meetings &amp; Breakouts</strong>,{" "}
+                    <strong className="text-white">Live Docs, Kanban Boards &amp; Calendars</strong>,{" "}
+                    <strong className="text-white">Consent-First 12-Digit Remote Help</strong>, and{" "}
+                    <strong className="text-white">Strict Work/Personal Isolation</strong>.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <Link
+                      href="/indichat-organization"
+                      className="inline-flex h-11 items-center rounded-[11px] bg-emerald-600 px-5 text-[0.9rem] font-semibold text-white hover:bg-emerald-500"
+                    >
+                      Explore Organization Guide →
+                    </Link>
+                    <a
+                      href="https://www.indichat.info/organization"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 items-center rounded-[11px] border border-white/20 bg-white/5 px-5 text-[0.9rem] font-semibold text-white hover:bg-white/10"
+                    >
+                      Visit indichat.info/organization ↗
+                    </a>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                  <div className="mb-3 font-mono text-[0.72rem] text-emerald-300">
+                    6 VERIFIED SUITE MODULES
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {SUITE_MODULES.map(([title, sub]) => (
+                      <div
+                        key={title}
+                        className="rounded-lg border border-white/10 bg-white/[0.04] p-3"
+                      >
+                        <strong className="block text-[0.86rem] text-white">{title}</strong>
+                        <div className="mt-0.5 text-[0.75rem] text-slate-400">{sub}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Filterable Product Catalog */}
+      <section className="bg-slate-50 py-16 md:py-20">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <ProductsCatalog />
+        </div>
+      </section>
+
+      {/* GitSQL Workspace Plans */}
+      <section id="gitsql-pricing" className="bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="eyebrow-line">03 // GitSQL Plans</span>
+              <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 md:text-[2.4rem]">
+                GitSQL Transparent Workspace Tiers.
+              </h2>
+            </div>
+            <a
+              href="https://git-sql.innodaredevil.com/#pricing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-4 text-[0.84rem] font-semibold text-slate-900 hover:bg-slate-50"
+            >
+              View on GitSQL ↗
+            </a>
+          </div>
+
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <table className="w-full min-w-[680px] text-left text-[0.9rem]">
+              <thead className="border-b border-slate-200 bg-slate-50 font-mono text-[0.75rem] uppercase text-slate-500">
+                <tr>
+                  <th className="px-5 py-3.5">Plan</th>
+                  <th className="px-5 py-3.5">Monthly</th>
+                  <th className="px-5 py-3.5">Git-Backed DBs</th>
+                  <th className="px-5 py-3.5">GitHub Storage</th>
+                  <th className="px-5 py-3.5">Seats &amp; Governance</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {GITSQL_PLANS.map(([plan, price, dbs, storage, seats]) => (
+                  <tr key={plan} className="hover:bg-slate-50/70">
+                    <td className="px-5 py-4 font-bold text-slate-950">{plan}</td>
+                    <td className="px-5 py-4 font-mono font-semibold text-indigo-600">{price}</td>
+                    <td className="px-5 py-4 text-slate-700">{dbs}</td>
+                    <td className="px-5 py-4 text-slate-700">{storage}</td>
+                    <td className="px-5 py-4 text-slate-600">{seats}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

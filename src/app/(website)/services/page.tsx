@@ -1,60 +1,149 @@
-import { EmptyState } from "@/components/ui/states";
-import { PageHeading } from "@/components/sections/page-heading";
-import { ContentCard } from "@/components/sections/content-card";
-import { SearchField } from "@/components/ui/search-field";
-import { Pagination } from "@/components/ui/pagination";
-import { listPublishedServices } from "@/features/public-content/queries";
-import { listActiveServiceCategories } from "@/features/public-content/queries";
-import { pageCount } from "@/lib/pagination";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ServicesGrid } from "@/components/sections/services-grid";
 
-type SearchParams = Record<string, string | string[] | undefined>;
+export const metadata: Metadata = {
+  title: "Engineering Services",
+  description:
+    "Explore InnoDareDevil custom software engineering, SaaS architecture, applied AI/RAG, cloud DevOps, real-time E2EE, and dedicated squad services.",
+};
 
-function first(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value;
-}
+const ENGAGEMENT_ROWS = [
+  [
+    "Best Fit",
+    "MVPs, v1 launches, SaaS modules, platform rebuilds",
+    "Continuous roadmap delivery & embedded engineering",
+    "Pre-launch hardening, RBAC/DB review & Core Web Vitals",
+  ],
+  [
+    "Deliverables",
+    "Milestone staging previews, typed APIs & automated tests",
+    "Daily/weekly PRs inside your repositories & sprint cadence",
+    "Prioritized remediation report + hardening pull requests",
+  ],
+  [
+    "Ownership",
+    "Mutual NDA + 100% client source & infra ownership",
+    "Mutual NDA + 100% client source & infra ownership",
+    "Mutual NDA + confidential review artifacts",
+  ],
+];
 
-function safePage(value: string | undefined) {
-  return value && /^\d+$/.test(value) && Number(value) <= 10_000 ? Number(value) : 1;
-}
-
-export const metadata = { title: "Services", description: "Explore InnoDareDevil software, AI, and digital product services." };
-
-export default async function ServicesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const params = await searchParams;
-  const q = first(params.q)?.slice(0, 100) ?? "";
-  const category = first(params.category)?.slice(0, 120) ?? "";
-  const page = safePage(first(params.page));
-  const [data, categories] = await Promise.all([
-    listPublishedServices({ page, limit: 12, q, category }),
-    listActiveServiceCategories(),
-  ]);
-  const totalPages = pageCount(data.total, data.limit);
-
+export default function ServicesPage() {
   return (
-    <main className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <PageHeading eyebrow="Capabilities" title="Services built around ambitious ideas." description="Software engineering, AI, and emerging technologies for products that need to scale." />
-      <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-white/45">{data.total} published {data.total === 1 ? "service" : "services"}</p>
-        <SearchField action="/services" query={q} placeholder="Search services" />
-      </div>
-      <nav aria-label="Filter services by category" className="mt-5 flex flex-wrap gap-2">
-        <a className={`rounded-full border px-3 py-1.5 text-sm ${!category ? "border-violet-300/50 bg-violet-300/10 text-white" : "border-white/10 text-white/60 hover:text-white"}`} href={`/services${q ? `?q=${encodeURIComponent(q)}` : ""}`}>All services</a>
-        {categories.map((item) => <a className={`rounded-full border px-3 py-1.5 text-sm ${category === item.slug ? "border-violet-300/50 bg-violet-300/10 text-white" : "border-white/10 text-white/60 hover:text-white"}`} href={`/services?category=${encodeURIComponent(item.slug)}${q ? `&q=${encodeURIComponent(q)}` : ""}`} key={item.id}>{item.name}</a>)}
-      </nav>
-      {data.items.length ? (
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.items.map((service) => (
-            <ContentCard href={`/services/${service.slug}`} key={service._id.toString()} title={service.title}>
-              {service.summary}
-            </ContentCard>
-          ))}
+    <main id="top" className="flex-1">
+      <section className="border-b border-slate-200 bg-gradient-to-b from-white to-slate-50 py-16 md:py-22">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <nav className="mb-5 flex items-center gap-2 font-mono text-[0.76rem] text-slate-500" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-slate-950">Home</Link>
+            <span>/</span>
+            <span className="text-slate-900">Services</span>
+          </nav>
+          <span className="eyebrow-line">01 // Engineering Capabilities</span>
+          <h1 className="mt-3 text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-slate-950 md:text-[3.5rem]">
+            Full-Lifecycle Software &amp;
+            <br />
+            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+              AI Engineering.
+            </span>
+          </h1>
+          <p className="mt-4 max-w-[660px] text-[1.05rem] text-slate-600">
+            We partner with startups and enterprises to design, engineer, test, and scale software
+            products—grounded in strict security boundaries and clean code ownership.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex h-11 items-center rounded-[11px] bg-indigo-600 px-5 text-[0.92rem] font-semibold text-white hover:bg-indigo-700"
+            >
+              Scope Your Build →
+            </Link>
+            <a
+              href="#engagement"
+              className="inline-flex h-11 items-center rounded-[11px] border border-slate-300 bg-white px-5 text-[0.92rem] font-semibold text-slate-900 hover:bg-slate-50"
+            >
+              Compare Engagement Models ↓
+            </a>
+          </div>
         </div>
-      ) : (
-        <div className="mt-8"><EmptyState title={q ? "No services match that search" : "Services are being prepared"} description={q ? "Try a broader term." : "Published service details will appear here."} /></div>
-      )}
-      <div className="mt-10">
-        <Pagination currentPage={page} totalPages={totalPages} hrefForPage={(nextPage) => `/services?page=${nextPage}&q=${encodeURIComponent(q)}${category ? `&category=${encodeURIComponent(category)}` : ""}`} />
-      </div>
+      </section>
+
+      <section className="bg-slate-50 py-16 md:py-20">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <ServicesGrid />
+        </div>
+      </section>
+
+      <section id="engagement" className="bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-[1260px] px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="eyebrow-line">03 // Engagement Comparison</span>
+              <h2 className="mt-3 text-[2rem] font-extrabold tracking-[-0.03em] text-slate-950 md:text-[2.4rem]">
+                Predictable Collaboration Models.
+              </h2>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex h-9 items-center rounded-lg bg-indigo-600 px-4 text-[0.84rem] font-semibold text-white hover:bg-indigo-700"
+            >
+              Request Scoping Call →
+            </Link>
+          </div>
+
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <table className="w-full min-w-[720px] text-left text-[0.9rem]">
+              <thead className="border-b border-slate-200 bg-slate-50 font-mono text-[0.74rem] uppercase text-slate-500">
+                <tr>
+                  <th className="px-5 py-3.5">Dimension</th>
+                  <th className="px-5 py-3.5">Milestone Platform Build</th>
+                  <th className="px-5 py-3.5">Dedicated Product Squad</th>
+                  <th className="px-5 py-3.5">Architecture &amp; Security Audit</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {ENGAGEMENT_ROWS.map(([dim, a, b, c]) => (
+                  <tr key={dim} className="hover:bg-slate-50/70">
+                    <td className="px-5 py-4 font-bold text-slate-950">{dim}</td>
+                    <td className="px-5 py-4 text-slate-700">{a}</td>
+                    <td className="px-5 py-4 text-slate-700">{b}</td>
+                    <td className="px-5 py-4 text-slate-700">{c}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#07090f] py-16 text-white">
+        <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-6 px-6">
+          <div>
+            <span className="eyebrow-line eyebrow-line-dark">Proof of Craft</span>
+            <h2 className="mt-3 text-[1.9rem] font-extrabold md:text-[2.3rem]">
+              See Our Engineering Running Live.
+            </h2>
+            <p className="mt-2 max-w-[600px] text-slate-400">
+              Explore how we apply these architectures inside IndiChat for Organization, IndiChat,
+              ServerHeartbeat, and GitSQL.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/indichat-organization"
+              className="inline-flex h-11 items-center rounded-[11px] bg-emerald-600 px-5 text-[0.9rem] font-semibold text-white hover:bg-emerald-500"
+            >
+              Highlight: IndiChat Organization →
+            </Link>
+            <Link
+              href="/products"
+              className="inline-flex h-11 items-center rounded-[11px] border border-white/20 bg-white/5 px-5 text-[0.9rem] font-semibold text-white hover:bg-white/10"
+            >
+              View All Products →
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
